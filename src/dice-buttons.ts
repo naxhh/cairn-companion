@@ -36,10 +36,13 @@ export function appendTextWithDiceButton(
 	showAdvantage = false
 ) {
 	const s = plugin.strings();
-	for (const { text: segment, label, formulas } of splitDiceText(text)) {
-		el.createSpan({ text: segment });
+	for (const { label, separator, formulas } of splitDiceText(text)) {
+		const group = el.createSpan({ cls: "cairn-dice-group" });
+		group.createSpan({ text: label });
+		if (formulas.length === 0) continue;
+		const buttons = group.createSpan({ cls: "cairn-dice-buttons" });
 		for (const formula of formulas) {
-			const btn = el.createEl("button", {
+			const btn = buttons.createEl("button", {
 				text: "🎲",
 				cls: "cairn-dice-btn",
 				attr: { "aria-label": s.dice.rollAria(formula) },
@@ -49,6 +52,7 @@ export function appendTextWithDiceButton(
 				void plugin.diceRoller.roll(rollOutput, formula, label, plugin.settings.graphicalDice);
 			};
 		}
-		if (showAdvantage && formulas.length > 0) appendAdvantageButtons(el, plugin, rollOutput, label);
+		if (showAdvantage) appendAdvantageButtons(buttons, plugin, rollOutput, label);
+		if (separator) buttons.createSpan({ text: separator });
 	}
 }
