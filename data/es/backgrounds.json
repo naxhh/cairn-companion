@@ -1,5 +1,6 @@
 [
   {
+    "id": "barber-surgeon",
     "name": "Barbero Cirujano",
     "description": "Caminas en la delgada línea entre quien sana y provoca sufrimiento. Conoces la fragilidad de la carne, pero también los secretos que se esconden en su interior.",
     "gear": [
@@ -13,6 +14,7 @@
     ]
   },
   {
+    "id": "kettlewright",
     "name": "Calderero",
     "description": "Se te conoce por el olor a metal fundido y el tintineo de la hojalata. No eres un simple comerciante, sino un artesano del fuego y el metal.",
     "gear": [
@@ -26,6 +28,7 @@
     ]
   },
   {
+    "id": "fieldwarden",
     "name": "Campero",
     "description": "Protector de la cosecha, defensor contra plagas, ladrones y bestias. Un puesto de gran honor, siempre y cuando no te maten antes.",
     "gear": [
@@ -39,6 +42,7 @@
     ]
   },
   {
+    "id": "mountebank",
     "name": "Charlatán",
     "description": "Tu ingenio es tu arma más afilada, una fachada tu escudo más fuerte. Pero cuando fallas, lo pierdes todo.",
     "gear": [
@@ -51,6 +55,7 @@
     ]
   },
   {
+    "id": "cutpurse",
     "name": "Cortabolsas",
     "description": "Habitas el espacio gris entre los que tienen poder y los que no. Encuentras oportunidades donde otros solo ven caos.",
     "gear": [
@@ -64,6 +69,7 @@
     ]
   },
   {
+    "id": "beast-handler",
     "name": "Domador de Bestias",
     "description": "Solo tú puedes caminar entre las criaturas salvajes, sin miedo y al mando para ordenarles qué hacer.",
     "gear": [
@@ -77,6 +83,7 @@
     ]
   },
   {
+    "id": "hexenbane",
     "name": "Erradicador de Brujería",
     "description": "Eres un mero dígito en la infalible mano de la justicia. Vas donde otros temen pisar, íntegro y tenaz.",
     "gear": [
@@ -90,6 +97,7 @@
     ]
   },
   {
+    "id": "scrivener",
     "name": "Escriba",
     "description": "Copias textos antiguos e iluminas manuscritos, grabando las voces de los ingeniosos, los grandes y los poderosos.",
     "gear": [
@@ -103,6 +111,7 @@
     ]
   },
   {
+    "id": "fletchwind",
     "name": "Flechaveloz",
     "description": "Atacas desde lejos, pero eso no te convierte en cobarde. Haces música con la cuerda de tu arco: una advertencia, la silenciosa promesa de una muerte rápida.",
     "gear": [
@@ -116,6 +125,7 @@
     ]
   },
   {
+    "id": "bonekeeper",
     "name": "Guardahuesos",
     "description": "Eres el protector de los que ya no están. Escuchas los últimos susurros de los muertos cuando descienden bajo la fría e inquebrantable tierra.",
     "gear": [
@@ -128,6 +138,7 @@
     ]
   },
   {
+    "id": "marchguard",
     "name": "Guardia Fronterizo",
     "description": "Hiciste un juramento de sangre para patrullar la frontera y proteger el reino. Una vez hecho, el juramento no puede romperse.",
     "gear": [
@@ -140,6 +151,7 @@
     ]
   },
   {
+    "id": "foundling",
     "name": "Huérfano",
     "description": "Una marca de nacimiento extraña, un olor peculiar: de alguna manera, el toque de otro lugar aún persiste. Dondequiera que estés, tienes dificultades para encajar.",
     "gear": [
@@ -153,6 +165,7 @@
     ]
   },
   {
+    "id": "outrider",
     "name": "Jinete Escolta",
     "description": "Tus ingresos provienen de proteger caravanas, rastrear fugitivos o prestar tu espada a una causa. Tu camino no es solitario: siempre tendrás a tu caballo a tu lado.",
     "gear": [
@@ -166,6 +179,7 @@
     ]
   },
   {
+    "id": "jongleur",
     "name": "Juglar",
     "description": "¿Qué inspira más al alma que una canción, una estrofa y una buena actuación? ¿Por qué practicar durante años lo arcano cuando ya tienes la verdadera magia dentro de ti?",
     "gear": [
@@ -179,6 +193,7 @@
     ]
   },
   {
+    "id": "prowler",
     "name": "Merodeador",
     "description": "Eres un espectro en la noche, una sombra fugaz que se desliza junto a su presa, invisible. Sabes que un día no te saldrás con la tuya. Lo esperas con ansias.",
     "gear": [
@@ -192,6 +207,7 @@
     ]
   },
   {
+    "id": "greenwise",
     "name": "Naturalista",
     "description": "Te adentras en las profundidades del Bosque, desentrañando sus secretos entre ramas ásperas y hojas susurrantes. No solo eres un erudito, también eres su confidente.",
     "gear": [
@@ -205,6 +221,7 @@
     ]
   },
   {
+    "id": "aurifex",
     "name": "Orífice",
     "description": "Eres un artesano de lo arcano, un forjador de las fuerzas sutiles. En el crisol de tu taller, las leyes que rigen este mundo se deforman para adaptarse a tus necesidades.",
     "gear": [
@@ -217,6 +234,7 @@
     ]
   },
   {
+    "id": "fungal-forager",
     "name": "Recolector Fúngico",
     "description": "Sigues los susurros de la tierra profunda, el pulso rítmico del bosque de micelio que crece bajo la superficie. La oscuridad no te causa terror. Además, te encantan las setas.",
     "gear": [
@@ -229,6 +247,7 @@
     ]
   },
   {
+    "id": "half-witch",
     "name": "Semibruja",
     "description": "Nacida tanto en el mundo de los mortales como del que no se ve a simple vista, eres enigmática para unos y aterradora para otros.",
     "gear": [
@@ -242,6 +261,7 @@
     ]
   },
   {
+    "id": "rill-runner",
     "name": "Surcador de Arroyos",
     "description": "Cantas las historias que se cuentan sobre los ríos y lagos, tus talentos calman a amigos y elementos por igual. Has visto más que la mayoría, pero nunca parece ser suficiente para ti.",
     "gear": [

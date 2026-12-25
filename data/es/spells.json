@@ -1,500 +1,600 @@
 [
   {
+    "id": "adhere",
     "name": "Adherir",
     "cost": "1 Fatiga",
     "description": "Un objeto está cubierto de una baba extremadamente pegajosa. Los objetos adyacentes se adhieren al libro con gran fuerza."
   },
   {
+    "id": "anchor",
     "name": "Anclar",
     "cost": "1 Fatiga",
     "description": "De tus brazos brota un fuerte cable que se fija a dos puntos situados a menos de 15 metros a cada lado. Si se tira de una cuerda a través del lazo de hierro de su espina, se vuelve tan pesado como un elefante."
   },
   {
+    "id": "animate-object",
     "name": "Animar Objeto",
     "cost": "1 Fatiga",
     "description": "Un objeto obedece tus órdenes lo mejor que puede. Moldeable como la arcilla. De sus hojas brotan risas infantiles."
   },
   {
+    "id": "anthropomorphize",
     "name": "Antropomorfizar",
     "cost": "1 Fatiga",
     "description": "El animal adquiere inteligencia humana o apariencia humana durante un día. Gime, ronronea y gruñe según el trato que reciba."
   },
   {
+    "id": "arcane-eye",
     "name": "Ojo Arcano",
     "cost": "1 Fatiga",
     "description": "Puedes ver a través de un mágico globo ocular flotante que vuela a tu antojo. Necesita un chorrito de agua para abrirse."
   },
   {
+    "id": "astral-prison",
     "name": "Prisión Astral",
     "cost": "1 Fatiga",
     "description": "Un objeto se congela en el tiempo y el espacio dentro de una coraza de cristal invulnerable. Silenciosos, abstractos, los rostros gritan de angustia en su interior."
   },
   {
+    "id": "attract",
     "name": "Atraer",
     "cost": "1 Fatiga",
     "description": "Dos objetos se atraen magnéticamente con fuerza si se acercan a menos de 3 metros. Las brújulas cercanas giran inútilmente."
   },
   {
+    "id": "auditory-illusion",
     "name": "Ilusión Sonora",
     "cost": "1 Fatiga",
     "description": "Creas sonidos ilusorios que parecen proceder de una dirección de tu elección. Produce sonidos aleatorios y ocasionalmente inoportunos a lo largo del día."
   },
   {
+    "id": "babble",
     "name": "Balbucear",
     "cost": "1 Fatiga",
     "description": "Una criatura debe repetir en voz alta y clara todo lo que piensas. De lo contrario, enmudece. Cuando el texto se lee en voz alta, las palabras de los demás se vuelven ininteligibles."
   },
   {
+    "id": "bait-flower",
     "name": "Flor Señuelo",
     "cost": "1 Fatiga",
     "description": "Del suelo brota una planta que emana olor a carne en descomposición. Atrae a las moscas."
   },
   {
+    "id": "beast-form",
     "name": "Forma Bestial",
     "cost": "1 Fatiga",
     "description": "Tú y tus posesiones os transformáis en un animal mundano. Cubierto de espeso pelaje, sus bordes están forrados de pequeños dientes."
   },
   {
+    "id": "befuddle",
     "name": "Confundir",
     "cost": "1 Fatiga",
     "description": "Una criatura de tu elección es incapaz de formar nuevos recuerdos a corto plazo mientras dure el hechizo. Su contenido cambia cada vez que se abre."
   },
   {
+    "id": "body-swap",
     "name": "Trueque Corporal",
     "cost": "1 Fatiga",
     "description": "Cambias de cuerpo con una criatura que toques. Si un cuerpo muere, el otro también muere. La portada muestra una imagen de la última criatura que lo leyó."
   },
   {
+    "id": "charm",
     "name": "Encanto",
     "cost": "1 Fatiga",
     "description": "Una criatura que puedes ver te trata como a un amigo. Cálido al tacto y huele a rosas."
   },
   {
+    "id": "command",
     "name": "Comando",
     "cost": "1 Fatiga",
     "description": "Un objetivo obedece una única orden de tres palabras que no le causa daño. Se diluye con el tiempo, hasta que finalmente desaparece para siempre."
   },
   {
+    "id": "comprehend",
     "name": "Comprender",
     "cost": "1 Fatiga",
     "description": "Llegas a dominar todas las lenguas durante un breve periodo de tiempo. Gotea letras, manchando todo lo que toca."
   },
   {
+    "id": "cone-of-foam",
     "name": "Cono de Espuma",
     "cost": "1 Fatiga",
     "description": "Una espuma densa sale de la mano y cubre el objetivo. Esponjoso y húmedo con un residuo jabonoso."
   },
   {
+    "id": "control-plants",
     "name": "Plantas de Control",
     "cost": "1 Fatiga",
     "description": "Las plantas y árboles cercanos te obedecen y adquieren la capacidad de moverse a paso lento. Las hojas crecen a lo largo del lomo y huele ligeramente a podredumbre."
   },
   {
+    "id": "control-weather",
     "name": "Control del Tiempo",
     "cost": "1 Fatiga",
     "description": "Puede alterar el tipo de clima a voluntad, pero no lo controla de otro modo. Muy resistente al fuego y al agua."
   },
   {
+    "id": "cure-wounds",
     "name": "Curar Heridas",
     "cost": "1 Fatiga",
     "description": "Restaura 1d4 FUE al día a una criatura que puedas tocar. Huele a vinagre y tomillo. Se vuelve rojo tras su uso."
   },
   {
+    "id": "deafen",
     "name": "Ensordecer",
     "cost": "1 Fatiga",
     "description": "Todas las criaturas cercanas están ensordecidas. Los instrumentos cercanos suenan de vez en cuando, como en señal de protesta."
   },
   {
+    "id": "detect-magic",
     "name": "Detectar Magia",
     "cost": "1 Fatiga",
     "description": "Puedes ver u oír auras mágicas cercanas. Se calienta al tacto si se usa magia cerca."
   },
   {
+    "id": "disassemble",
     "name": "Desarmar",
     "cost": "1 Fatiga",
     "description": "Cualquiera de las partes de tu cuerpo puede separarse y volver a unirse a voluntad, sin causar dolor ni daños. Puedes seguir controlándolas. Regenera las páginas rotas o desfiguradas."
   },
   {
+    "id": "disguise",
     "name": "Disfraz",
     "cost": "1 Fatiga",
     "description": "Puedes alterar la apariencia de un personaje a voluntad siempre que siga siendo humanoide. Los intentos de duplicar a otros personajes parecerán extraños. La superficie es un espejo perfecto."
   },
   {
+    "id": "displace",
     "name": "Desplazar",
     "cost": "1 Fatiga",
     "description": "Un objeto parece estar a 4 metros de su posición real. A veces se introducen en su interior trozos de cuerda, ropa y hojas."
   },
   {
+    "id": "earthquake",
     "name": "Terremoto",
     "cost": "1 Fatiga",
     "description": "El suelo empieza a temblar violentamente. Las estructuras pueden sufrir daños o derrumbarse. La arena se desliza por las esquinas, aparentemente sin parar."
   },
   {
+    "id": "elasticity",
     "name": "Elasticidad",
     "cost": "1 Fatiga",
     "description": "Tu cuerpo puede estirarse hasta 3 metros. Huele a caramelo y es muy flexible."
   },
   {
+    "id": "elemental-wall",
     "name": "Muro Elemental",
     "cost": "1 Fatiga",
     "description": "Un muro de hielo o fuego de 15 m de largo y 10 de alto se eleva desde el suelo. La piel y las sustancias más calientes se adhieren a ella después de su uso."
   },
   {
+    "id": "filch",
     "name": "Hurto",
     "cost": "1 Fatiga",
     "description": "Un objeto visible se teletransporta a tus manos. En ocasiones, la preciada posesión de un aliado puede encontrarse escondida entre sus tapas."
   },
   {
+    "id": "fish-lung",
     "name": "Pulmón de Pez",
     "cost": "1 Fatiga",
     "description": "Un objetivo puede respirar bajo el agua hasta que vuelva a salir a la superficie. Huele mucho a mar. Atrae a los animales salvajes."
   },
   {
+    "id": "flare",
     "name": "Antorcha",
     "cost": "1 Fatiga",
     "description": "Una brillante bola de energía dispara una estela de luz hacia el cielo, revelando tu ubicación a amigos o enemigos. Brilla débilmente en completa oscuridad."
   },
   {
+    "id": "fog-cloud",
     "name": "Banco de Niebla",
     "cost": "1 Fatiga",
     "description": "Una densa niebla se extiende a tu alrededor. Cuando se sumerge en agua, el libro acaba convirtiendo todo el líquido en vapor."
   },
   {
+    "id": "frenzy",
     "name": "Frenesí",
     "cost": "1 Fatiga",
     "description": "Una criatura cercana estalla en un frenesí de violencia. Cubierta áspera, de papel de lija, que destroza cualquier libro que toca."
   },
   {
+    "id": "gate",
     "name": "Puerta",
     "cost": "1 Fatiga",
     "description": "Se abre un portal a un plano cualquiera. En el centro se abre un gran agujero que termina en un vacío. Los objetos que caen dentro no se vuelven a ver."
   },
   {
+    "id": "gravity-shift",
     "name": "Cambio Gravitatorio",
     "cost": "1 Fatiga",
     "description": "Puedes cambiar la dirección de la gravedad, pero sólo para ti. Se adhiere al objeto más grande cercano."
   },
   {
+    "id": "greed",
     "name": "Codicia",
     "cost": "1 Fatiga",
     "description": "Una criatura desarrolla el impulso irrefrenable de poseer un objeto visible de tu elección. La cubierta cambia según el propietario, insinuando sutilmente sus deseos más profundos."
   },
   {
+    "id": "haste",
     "name": "Aprisa",
     "cost": "1 Fatiga",
     "description": "Tu velocidad de movimiento se triplica. Las páginas se voltean bruscamente mientras están abiertas. Puede causar cortes de papel."
   },
   {
+    "id": "hatred",
     "name": "Odio",
     "cost": "1 Fatiga",
     "description": "Una criatura desarrolla un profundo odio hacia otra criatura o grupo y desea destruirlos. La exposición prolongada al libro puede provocar sospechas, paranoia y desconfianza hacia los demás."
   },
   {
+    "id": "hear-whispers",
     "name": "Oír Susurros",
     "cost": "1 Fatiga",
     "description": "Se oyen claramente los sonidos débiles. Después, la voz del lector se amplifica durante un breve periodo de tiempo."
   },
   {
+    "id": "hover",
     "name": "Flotar",
     "cost": "1 Fatiga",
     "description": "Un objeto flota, sin fricción, a 60 centímetros del suelo. Puede sostener hasta un humanoide. Flota si se suelta."
   },
   {
+    "id": "hypnotize",
     "name": "Hipnotizar",
     "cost": "1 Fatiga",
     "description": "Una criatura entra en trance y responderá con la verdad a una pregunta de sí o no que le hagas. Sus cubiertas están decoradas con llamativas espirales."
   },
   {
+    "id": "icy-touch",
     "name": "Toque Helado",
     "cost": "1 Fatiga",
     "description": "Una gruesa capa de hielo se extiende por una superficie tocada, de hasta 3 metros de radio. Se requieren guantes. No inflamable."
   },
   {
+    "id": "identify-owner",
     "name": "Identificar Propietario",
     "cost": "1 Fatiga",
     "description": "Aparecen letras sobre el objeto que tocas, que deletrean el nombre de los propietarios del objeto, si los hay. En el interior del libro figura el nombre de su anterior propietario."
   },
   {
+    "id": "illuminate",
     "name": "Iluminar",
     "cost": "1 Fatiga",
     "description": "Una luz flotante se mueve según tus órdenes. Al sostenerlas bajo la luz, las páginas se convierten en un prisma de vibrantes arco iris."
   },
   {
+    "id": "invisible-tether",
     "name": "Atadura Invisible",
     "cost": "1 Fatiga",
     "description": "Dos objetos a menos de 3 metros de distancia no pueden separarse más de 3 metros. Sus páginas no están unidas por pegamento o hilo, pero se mantienen unidas."
   },
   {
+    "id": "knock",
     "name": "Golpear",
     "cost": "1 Fatiga",
     "description": "Una cerradura mundana o mágica cercana se abre con fuerza. Cerrado. Un nuevo propietario «produce» la llave después de su próxima comida."
   },
   {
+    "id": "leap",
     "name": "Salto",
     "cost": "1 Fatiga",
     "description": "Saltas hasta 3 metros de altura, una vez. Cuando se lanza, sigue adelante."
   },
   {
+    "id": "liquid-air",
     "name": "Aire Líquido",
     "cost": "1 Fatiga",
     "description": "El aire a tu alrededor se vuelve nadable. Flota por voluntad propia, rebotando en lo que toca."
   },
   {
+    "id": "magic-dampener",
     "name": "Atenuador mágico",
     "cost": "1 Fatiga",
     "description": "Todos los efectos mágicos cercanos ven reducida su eficacia a la mitad. Las reliquias situadas a menos de 30 m del libro de hechizos no pueden recargarse."
   },
   {
+    "id": "manse",
     "name": "Mansión",
     "cost": "1 Fatiga",
     "description": "Una casa de campo robusta y amueblada aparece durante horas. Puedes permitir y prohibir la entrada a voluntad. Si se deja dentro, tanto el libro como la cabaña desaparecen para siempre."
   },
   {
+    "id": "marble-craze",
     "name": "Locura Marmórea",
     "cost": "1 Fatiga",
     "description": "Tus bolsillos están llenos de canicas y se rellenarán cada 30 segundos. Cuando se sacude, emite un juguetón sonido de traqueteo."
   },
   {
+    "id": "masquerade",
     "name": "Mascarada",
     "cost": "1 Fatiga",
     "description": "El aspecto y la voz de un personaje se vuelven idénticos a los de un personaje que toques. El uso prolongado hace que el propietario desarrolle tics inconscientes pero perceptibles."
   },
   {
+    "id": "miniaturize",
     "name": "Miniaturizar",
     "cost": "1 Fatiga",
     "description": "Una criatura que tocas se reduce al tamaño de un ratón. El texto es ridícula y cómicamente grande."
   },
   {
+    "id": "mirror-image",
     "name": "Imagen Especular",
     "cost": "1 Fatiga",
     "description": "Aparece un duplicado ilusorio de ti mismo que está bajo tu control. Con el tiempo, el propietario empieza a preguntarse quién es el original y quién el duplicado."
   },
   {
+    "id": "mirrorwalk",
     "name": "Sendaespejo",
     "cost": "1 Fatiga",
     "description": "Un espejo se convierte en una puerta a otro espejo en el que te has mirado hoy. No se abre a menos que el propietario golpee amablemente la cubierta."
   },
   {
+    "id": "multiarm",
     "name": "Multibrazo",
     "cost": "1 Fatiga",
     "description": "Ganas temporalmente un brazo extra. Tras su uso, el lanzador sufre el síndrome del miembro fantasma durante un día."
   },
   {
+    "id": "night-sphere",
     "name": "Esfera Nocturna",
     "cost": "1 Fatiga",
     "description": "Aparece ante ti una esfera de oscuridad de 15 metros de ancho que muestra el cielo nocturno. Muestra una constelación destacada en su portada."
   },
   {
+    "id": "objectify",
     "name": "Objetivar",
     "cost": "1 Fatiga",
     "description": "Te conviertes en cualquier objeto inanimado entre el tamaño de un piano de cola y una manzana. El dueño sufre una intensa pareidolia durante días tras su uso."
   },
   {
+    "id": "ooze-form",
     "name": "Forma Rezumante",
     "cost": "1 Fatiga",
     "description": "Te conviertes en una gelatina viviente. Gotea lentamente un ácido que acaba devorando todo lo que toca."
   },
   {
+    "id": "pacify",
     "name": "Pacificar",
     "cost": "1 Fatiga",
     "description": "Una criatura cercana a ti tiene aversión a la violencia. Huele a jazmín e incienso. Atrae a los niños."
   },
   {
+    "id": "passage",
     "name": "Pasaje",
     "cost": "1 Fatiga",
     "description": "Crea un camino temporal a través de madera, piedra o ladrillo. Un objeto que se deje caer encima del libro cae inevitablemente por el otro lado."
   },
   {
+    "id": "phobia",
     "name": "Fobia",
     "cost": "1 Fatiga",
     "description": "Una criatura cercana se aterroriza con un objeto de tu elección. Con el tiempo, el arte abstracto e inquietante empieza a llenar sus páginas."
   },
   {
+    "id": "pit",
     "name": "Foso",
     "cost": "1 Fatiga",
     "description": "En el suelo se abre un foso de 3 metros de ancho y 3 metros de profundidad. Un foso puede guardarse con seguridad en su lomo."
   },
   {
+    "id": "primal-surge",
     "name": "Oleada Primigenia",
     "cost": "1 Fatiga",
     "description": "Una criatura evoluciona rápidamente hacia una versión futura de su especie. El propietario es perseguido por extrañas visiones de sus propios antepasados."
   },
   {
+    "id": "push-pull",
     "name": "Empujar/Tirar",
     "cost": "1 Fatiga",
     "description": "Un objeto de cualquier tamaño es atraído directamente hacia ti o empujado directamente lejos de ti con la fuerza de un hombre. Cualquier fuerza en contra del libro se amplifica cómicamente."
   },
   {
+    "id": "raise-dead",
     "name": "Levantar a un muerto",
     "cost": "1 Fatiga",
     "description": "Un esqueleto se levanta del suelo para servirte. Son increíblemente estúpidos y solo pueden obedecer órdenes sencillas. El propietario se siente cada vez más fascinado por los huesos después de cada uso."
   },
   {
+    "id": "raise-spirit",
     "name": "Elevar el espíritu",
     "cost": "1 Fatiga",
     "description": "El espíritu de un cadáver cercano se manifiesta y responderá a 1 pregunta. Las respuestas (pero no sus preguntas) quedan inscritas para siempre en sus páginas."
   },
   {
+    "id": "read-mind",
     "name": "Leer Mente",
     "cost": "1 Fatiga",
     "description": "Puedes oír los pensamientos superficiales de las criaturas cercanas. La posesión prolongada puede hacer que el lector confunda los pensamientos de los demás con los suyos propios."
   },
   {
+    "id": "repel",
     "name": "Repeler",
     "cost": "1 Fatiga",
     "description": "Dos objetos se repelen magnéticamente en un radio de 3 metros. Cerrado por dos potentes correas que se abren en momentos inoportunos."
   },
   {
+    "id": "scry",
     "name": "Escudriñar",
     "cost": "1 Fatiga",
     "description": "Puedes ver a través de los ojos de una criatura que has tocado hoy. Los ojos del propietario se vuelven de color blanco lechoso durante una hora después de su uso."
   },
   {
+    "id": "sculpt-elements",
     "name": "Esculpir Elementos",
     "cost": "1 Fatiga",
     "description": "La materia inanimada se comporta como la arcilla en tus manos. Se descompone lentamente al contacto con la madera o la tela. Entiérrelo en la tierra o sumérjalo en agua para renovarlo."
   },
   {
+    "id": "sense",
     "name": "Sentido",
     "cost": "1 Fatiga",
     "description": "Elige un tipo de objeto (llave, oro, flecha, jarra, etc.). Puedes percibir el ejemplar más cercano. El propietario anterior del libro siempre conoce la ubicación actual del libro."
   },
   {
+    "id": "shield",
     "name": "Escudo",
     "cost": "1 Fatiga",
     "description": "Una criatura a la que toques queda protegida de ataques mundanos durante un minuto. Lleva una cota de malla oxidada y pesa bastante. Si se sujeta, proporciona +1 de Armadura."
   },
   {
+    "id": "shroud",
     "name": "Mortaja",
     "cost": "1 Fatiga",
     "description": "Una criatura que tocas es invisible hasta que se mueve. Invisible para cualquiera que no sea el propietario actual del libro."
   },
   {
+    "id": "shuffle",
     "name": "Barajar",
     "cost": "1 Fatiga",
     "description": "Dos criaturas que puedes ver instantáneamente cambian de lugar. Si ha sido robado pero aún no se ha leído, reaparece donde su propietario lo dejó por última vez."
   },
   {
+    "id": "skillful-repair",
     "name": "Reparación Hábil",
     "cost": "1 Fatiga",
     "description": "Realizas pequeñas reparaciones en un objeto inerte. Cosidas a partir de la vitela de cien libros, no hay dos páginas iguales."
   },
   {
+    "id": "sleep",
     "name": "Dormir",
     "cost": "1 Fatiga",
     "description": "Una criatura que puedes ver cae en un sueño ligero. Suave como una almohada, pero sólo produce un sueño irregular."
   },
   {
+    "id": "slick",
     "name": "Escurridizo",
     "cost": "1 Fatiga",
     "description": "Todas las superficies en un radio de 10 metros se vuelven extremadamente resbaladizas. Se necesitan guantes para manipularlo, no sea que el libro se caiga de la forma más cómica."
   },
   {
+    "id": "smoke-form",
     "name": "Forma de Humo",
     "cost": "1 Fatiga",
     "description": "Tu cuerpo se convierte en un humo vivo que puedes controlar. Huele a hoguera. Las páginas no se pueden quemar, pero son muy sensibles a la humedad."
   },
   {
+    "id": "sniff",
     "name": "Oler",
     "cost": "1 Fatiga",
     "description": "Se pueden oler hasta los rastros más tenues de aromas. Expresa un fuerte olor detectable sólo por su dueño."
   },
   {
+    "id": "snuff",
     "name": "Apagar",
     "cost": "1 Fatiga",
     "description": "La fuente de cualquier luz mundana que puedas ver se apaga al instante. Si se dejan en un lugar durante mucho tiempo, las fuentes de luz cercanas acaban por atenuarse y, finalmente, se apagan."
   },
   {
+    "id": "sort",
     "name": "Ordenar",
     "cost": "1 Fatiga",
     "description": "Los objetos inanimados se ordenan según las categorías que establezcas. Se endereza cuando se cae o se lanza."
   },
   {
+    "id": "spellsaw",
     "name": "Hechizosierra",
     "cost": "1 Fatiga",
     "description": "Una hoja giratoria sale volando de tu pecho y arrasa con cualquier planta que encuentre a su paso. Por lo demás, es inofensiva. Envuelto en cuero teñido, debe engrasarse al menos una vez al mes."
   },
   {
+    "id": "spider-climb",
     "name": "Escalada de Araña",
     "cost": "1 Fatiga",
     "description": "Puedes trepar superficies como una araña. Las telarañas nuevas deben apartarse antes de cada uso. Son difíciles de quitar."
   },
   {
+    "id": "swarm",
     "name": "Enjambre",
     "cost": "1 Fatiga",
     "description": "Te conviertes en un enjambre de cuervos, ratas o pirañas. Solo se te puede dañar con ataques de ráfaga. Se divide fácilmente en una docena de partes distintas que se acercan lentamente con el tiempo."
   },
   {
+    "id": "target-lure",
     "name": "Señuelo Objetivo",
     "cost": "1 Fatiga",
     "description": "Un objeto que tocas se convierte en objetivo de cualquier hechizo cercano. Atrae todo tipo de criaturas mágicas, fugas de hechizos y adivinación."
   },
   {
+    "id": "telekinesis",
     "name": "Telequinesis",
     "cost": "1 Fatiga",
     "description": "Puedes trasladar mentalmente 1 objeto de menos de 15 kg. El propietario puede invocar el libro sólo mediante una orden mental (salvación VOL o quedar privado después)."
   },
   {
+    "id": "telepathy",
     "name": "Telepatía",
     "cost": "1 Fatiga",
     "description": "Dos criaturas pueden escuchar los pensamientos de la otra, por muy lejos que estén. El poseedor puede oír (pero no responder) a los pensamientos de quien lo poseyó por última vez, y viceversa."
   },
   {
+    "id": "teleport",
     "name": "Teletransporte",
     "cost": "1 Fatiga",
     "description": "Un objeto o persona que puedes ver se transporta de un lugar a otro en un radio de 15 metros. Puede destruirse para crear un portal a otra dimensión."
   },
   {
+    "id": "thicket",
     "name": "Espesura",
     "cost": "1 Fatiga",
     "description": "De repente brota una espesura de árboles y maleza densa de hasta 15 metros de ancho. Envuelto en lianas que deben destruirse de nuevo con cada uso."
   },
   {
+    "id": "time-control",
     "name": "Control del Tiempo (Dilatación)",
     "cost": "1 Fatiga",
     "description": "El tiempo en una burbuja de 15 metros se ralentiza o aumenta un 10% durante 30 segundos. Alterna su apariencia como imposiblemente antigua o como recién escrita."
   },
   {
+    "id": "true-sight",
     "name": "Visión Verdadera",
     "cost": "1 Fatiga",
     "description": "Ves a través de todas las ilusiones cercanas. No se puede ocultar con magia y sobresale como un pulgar dolorido."
   },
   {
+    "id": "upwell",
     "name": "Subida",
     "cost": "1 Fatiga",
     "description": "Aparece un manantial de agua de mar. Encuadernaciones de cuero endurecido cubiertas de sal y percebes vivos."
   },
   {
+    "id": "vision",
     "name": "Visión",
     "cost": "1 Fatiga",
     "description": "Controlas completamente lo que ve una criatura. Un inquietante ojo sin párpado adorna la portada."
   },
   {
+    "id": "visual-illusion",
     "name": "Ilusión Óptica",
     "cost": "1 Fatiga",
     "description": "Aparece una ilusión silenciosa, inmóvil y del tamaño de la habitación que elijas. Lleno de páginas ricas y coloridas muy parecidas a un cuento infantil."
   },
   {
+    "id": "ward",
     "name": "Pabellón",
     "cost": "1 Fatiga",
     "description": "Aparece en el suelo un círculo plateado de 15 metros de diámetro. Elige una especie que no pueda cruzarlo. Las cubiertas están decoradas con extrañas criaturas de otro mundo con miles de ojos."
   },
   {
+    "id": "web",
     "name": "Telaraña",
     "cost": "1 Fatiga",
     "description": "Tus muñecas disparan gruesas telarañas. El texto es extraño, pero de algún modo inteligible, porque es el lenguaje de los sueños."
   },
   {
+    "id": "widget",
     "name": "Artilugio",
     "cost": "1 Fatiga",
     "description": "Una versión primitiva de una herramienta o elemento dibujado aparece ante ti y desaparece al cabo de poco tiempo. Huele a hierro y óxido, a sudor y esfuerzo. De lo más profundo de sus páginas emanan débiles sonidos de duro trabajo."
   },
   {
+    "id": "wizard-mark",
     "name": "Marca del Mago",
     "cost": "1 Fatiga",
     "description": "Tu dedo puede disparar un chorro de pintura de color octarino. Esta pintura solo es visible para ti y puede verse a cualquier distancia, incluso a través de objetos sólidos. En el interior de la portada hay un pequeño bolsillo que contiene un fino bloc de papel con el nombre y la fecha de fallecimiento de todos los propietarios anteriores."
   },
   {
+    "id": "x-ray-vision",
     "name": "Visión de Rayos X",
     "cost": "1 Fatiga",
     "description": "Puedes ver a través de las paredes, la suciedad, la ropa, etc. La exposición prolongada puede provocar caída del cabello, visión borrosa y fatiga."

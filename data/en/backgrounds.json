@@ -1,5 +1,6 @@
 [
   {
+    "id": "aurifex",
     "name": "Aurifex",
     "description": "You are an artisan of the arcane, a smith of subtle forces. In the crucible of your workshop, the laws that govern this world are warped to suit your needs.",
     "gear": [
@@ -12,6 +13,7 @@
     ]
   },
   {
+    "id": "barber-surgeon",
     "name": "Barber-Surgeon",
     "description": "You walk the line between healer and harrower, knowing the frailty of the flesh but also the secrets that lie within. With the right tools, life and death are merely words.",
     "gear": [
@@ -25,6 +27,7 @@
     ]
   },
   {
+    "id": "beast-handler",
     "name": "Beast Handler",
     "description": "You alone can walk among the creatures of the wild, fearless and in control. You share a connection with animals that others can only dream of... so long as you don't become their snack.",
     "gear": [
@@ -38,6 +41,7 @@
     ]
   },
   {
+    "id": "bonekeeper",
     "name": "Bonekeeper",
     "description": "You are a shepherd to the departed. You listen to the final whispers of the dead as they descend into the cold, unyielding earth. You know that to fully celebrate the gift of life, we must honor its finale as well.",
     "gear": [
@@ -50,6 +54,7 @@
     ]
   },
   {
+    "id": "cutpurse",
     "name": "Cutpurse",
     "description": "You live in the grey space between those who have power and those who don’t. You find opportunity where others see only chaos. With nimble fingers, you unburden both the richest merchant and the lowliest guard.",
     "gear": [
@@ -63,6 +68,7 @@
     ]
   },
   {
+    "id": "fieldwarden",
     "name": "Fieldwarden",
     "description": "Protectors of the harvest, defense against pests, thieves, and beasts. A position of great honor, while it lasts: many guardians do not live out their natural lives. Roll a second time on the Bonds table.",
     "gear": [
@@ -76,6 +82,7 @@
     ]
   },
   {
+    "id": "fletchwind",
     "name": "Fletchwind",
     "description": "You strike from afar, but that does not make you a coward. You are a musician, the song of your bowstring naught but a warning, singing the silent promise of a quick death.",
     "gear": [
@@ -89,6 +96,7 @@
     ]
   },
   {
+    "id": "foundling",
     "name": "Foundling",
     "description": "An odd birthmark, a strange smell: somehow, the touch of elsewhere still lingers. Wherever you are, you have trouble fitting in. Roll on the Omens table (even if you're not the youngest player), but keep the results private for now.",
     "gear": [
@@ -102,6 +110,7 @@
     ]
   },
   {
+    "id": "fungal-forager",
     "name": "Fungal Forager",
     "description": "You follow the whisperings of the deep earth, the rhythmic pulse of the mycelium forest that grows beneath the surface. The dark holds no terror for you. Also, you really love mushrooms.",
     "gear": [
@@ -114,6 +123,7 @@
     ]
   },
   {
+    "id": "greenwise",
     "name": "Greenwise",
     "description": "You delve deep into the Wood, prying its secrets from between rough boughs and whispering leaves. To this verdant kingdom, you are no mere scholar but its confidant as well.",
     "gear": [
@@ -127,6 +137,7 @@
     ]
   },
   {
+    "id": "half-witch",
     "name": "Half Witch",
     "description": "Born of both the mortal world and the unseen, you are an enigma to some and feared by many. Yours is the tale of what happens when two worlds collide.",
     "gear": [
@@ -140,6 +151,7 @@
     ]
   },
   {
+    "id": "hexenbane",
     "name": "Hexenbane",
     "description": "You are a mere digit on the unerring hand of justice. You go where others fear to tread, unyielding and unbroken.",
     "gear": [
@@ -153,6 +165,7 @@
     ]
   },
   {
+    "id": "jongleur",
     "name": "Jongleur",
     "description": "What inspires the soul more than song, words, and spectacle? Why practice for years to master the arcane when you've already got real magic inside?",
     "gear": [
@@ -166,6 +179,7 @@
     ]
   },
   {
+    "id": "kettlewright",
     "name": "Kettlewright",
     "description": "You are known by the smell of molten metal and the jingle of tin. You are no mere merchant but an artisan of fire and metal.",
     "gear": [
@@ -179,6 +193,7 @@
     ]
   },
   {
+    "id": "marchguard",
     "name": "Marchguard",
     "description": "Bound by blood Oath to patrol the border and protect the realm. Once sworn, the Oath cannot be broken. The Guard always finds their own.",
     "gear": [
@@ -191,6 +206,7 @@
     ]
   },
   {
+    "id": "mountebank",
     "name": "Mountebank",
     "description": "Wits are your sharpest weapon, a facade your strongest shield. But when you do lose, you lose badly.",
     "gear": [
@@ -204,6 +220,7 @@
     ]
   },
   {
+    "id": "outrider",
     "name": "Outrider",
     "description": "Your coin comes from escorting caravans, tracking fugitives, or lending your blade to a cause. You've been a savior, an executioner, a hero, and even a villain. Yours is not a solitary path, however: you'll always have your horse.",
     "gear": [
@@ -217,6 +234,7 @@
     ]
   },
   {
+    "id": "prowler",
     "name": "Prowler",
     "description": "You are a specter in the night, a fleeting shadow that slips by its prey, unseen. Each kill is a test of cunning and animal determination, a contest between life and death. You know that one day you will lose. You look forward to it.",
     "gear": [
@@ -230,6 +248,7 @@
     ]
   },
   {
+    "id": "rill-runner",
     "name": "Rill Runner",
     "description": "You sing the stories of rivers and lakes, your talents soothing friends and the elements alike. You've seen more than most, but somehow it never seems to be enough.",
     "gear": [
@@ -243,6 +262,7 @@
     ]
   },
   {
+    "id": "scrivener",
     "name": "Scrivener",
     "description": "You copy ancient texts and illuminate manuscripts, recording the voices of the clever, the great, and the powerful. You will prove that the pen truly is mightier than the sword.",
     "gear": [

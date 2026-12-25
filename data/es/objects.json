@@ -1,18 +1,22 @@
 [
   {
+    "id": "caltrops",
     "name": "Abrojos",
     "cost": "10 mo"
   },
   {
+    "id": "fire-oil",
     "name": "Aceite de fuego",
     "cost": "10 mo"
   },
   {
+    "id": "miracle-oil",
     "name": "Aceite milagroso",
     "uses": 2,
     "description": "Una mezcla maloliente y resbaladiza."
   },
   {
+    "id": "halberd",
     "name": "Alabarda",
     "damage": "1d10",
     "cost": "20 mo",
@@ -21,6 +25,7 @@
     ]
   },
   {
+    "id": "animal-feed",
     "name": "Alimento para animales",
     "cost": "10 mo",
     "uses": 3,
@@ -29,21 +34,25 @@
     ]
   },
   {
+    "id": "room-and-board",
     "name": "Alojamiento y comida",
     "cost": "30 mo",
     "description": "Por noche."
   },
   {
+    "id": "black-tar",
     "name": "Alquitrán",
     "uses": 3,
     "description": "Versátil: tanto pegajoso como altamente inflamable."
   },
   {
+    "id": "amadou",
     "name": "Amadou",
     "uses": 3,
     "description": "Un hongo bermellón que arde con bastante facilidad."
   },
   {
+    "id": "footpads-friend",
     "name": "Amigo de la Pisada",
     "quality": [
       "Reliquia"
@@ -51,6 +60,7 @@
     "description": "Zapatos de piel suave que se adaptan a cualquier tamaño de pie. Dejan tras de sí huellas que se dispersan y giran de forma confusa, haciendo casi imposible su rastreo."
   },
   {
+    "id": "crow-shaped-amulet",
     "name": "Amuleto con forma de cuervo",
     "quality": [
       "Insignificante"
@@ -58,6 +68,7 @@
     "description": "Puedes formular una pregunta a los muertos, pero ganarás una Fatiga por cada uso."
   },
   {
+    "id": "heirloom-amulet",
     "name": "Amuleto, reliquia familiar",
     "quality": [
       "Insignificante"
@@ -65,6 +76,7 @@
     "description": "Brilla en presencia de magia. Lo único que te queda de una familia que nunca conociste."
   },
   {
+    "id": "pain-band",
     "name": "Anillo de dolor",
     "quality": [
       "Insignificante",
@@ -74,6 +86,7 @@
     "recharge": "úsalo estando completamente sano; pierdes 1 punto de FUE permanentemente"
   },
   {
+    "id": "ring-of-the-snake",
     "name": "Anillo de la Serpiente",
     "uses": "1 carga",
     "quality": [
@@ -84,6 +97,7 @@
     "description": "Un anillo de serpiente de hierro forjado. Póntelo en el dedo y sumérgete en un sueño tan profundo que la mayoría pensará que estás muerto. Si te quitas el anillo, despertarás renovado. Si no, el efecto desaparecerá al cabo de un mes."
   },
   {
+    "id": "catring",
     "name": "Anillo felino",
     "uses": 2,
     "description": "Puedes trepar por las paredes y caer con seguridad.",
@@ -93,20 +107,24 @@
     ]
   },
   {
+    "id": "antitoxin",
     "name": "Antitoxina",
     "cost": "20 mo"
   },
   {
+    "id": "torch",
     "name": "Antorcha",
     "cost": "5 mo",
     "uses": 3
   },
   {
+    "id": "aqua-vita",
     "name": "Aqua vitae",
     "uses": 1,
     "description": "Purifica cualquier líquido, convirtiéndolo en agua pura. Beberla cura 1d6 de FUE."
   },
   {
+    "id": "bow",
     "name": "Arco",
     "damage": "1d6",
     "cost": "20 mo",
@@ -115,11 +133,13 @@
     ]
   },
   {
+    "id": "striped-bamboo-bow",
     "name": "Arco de bambú estriado",
     "damage": "1d6",
     "description": "Plegable, solo ocupa un espacio en el Inventario (pero se usa con las dos manos)."
   },
   {
+    "id": "white-ash-bow",
     "name": "Arco de fresno blanco",
     "damage": "1d6",
     "quality": [
@@ -128,6 +148,7 @@
     "description": "Puede usarse como escudo en combate cuerpo a cuerpo (+1 de Armadura)."
   },
   {
+    "id": "wych-elm-bow",
     "name": "Arco de olmo montano",
     "damage": "1d6",
     "quality": [
@@ -136,6 +157,7 @@
     "description": "Protege al portador de venenos y toxinas siempre que lo lleve en la mano."
   },
   {
+    "id": "stone-pine-bow",
     "name": "Arco de pino piñonero",
     "damage": "1d6",
     "quality": [
@@ -145,6 +167,7 @@
     "description": "Segrega una carga de savia pegajosa al día; la savia es altamente explosiva."
   },
   {
+    "id": "sessile-oak-bow",
     "name": "Arco de roble albar",
     "damage": "1d8",
     "quality": [
@@ -153,6 +176,7 @@
     "description": "Si al golpear con él causas Daño Crítico, arrancas algo del blanco."
   },
   {
+    "id": "western-yew-bow",
     "name": "Arco de tejo del oeste",
     "damage": "1d6",
     "quality": [
@@ -161,6 +185,7 @@
     "description": "Puede blandirse como arma contundente (1d6). Ruidoso."
   },
   {
+    "id": "weathered-longbow",
     "name": "Arco largo desgastado",
     "damage": "1d8",
     "quality": [
@@ -169,6 +194,7 @@
     "description": "Perteneció a un viejo cazador."
   },
   {
+    "id": "plate",
     "name": "Armadura completa",
     "armor": "3",
     "cost": "60 mo",
@@ -177,6 +203,7 @@
     ]
   },
   {
+    "id": "padded-leather",
     "name": "Armadura de cuero acolchado",
     "armor": "1",
     "aliases": [
@@ -185,21 +212,25 @@
     "description": "Cuero grueso y acolchado que amortigua golpes sin restar agilidad."
   },
   {
+    "id": "boiled-leather",
     "name": "Armadura de cuero hervido",
     "armor": "1",
     "description": "Cuero endurecido al fuego, ligero y silencioso."
   },
   {
+    "id": "bathing-goods",
     "name": "Artículos de baño",
     "cost": "5 mo",
     "description": "Jabón, perfume, etc."
   },
   {
+    "id": "carriage-seat",
     "name": "Asiento en carruaje",
     "cost": "5 mo",
     "description": "Coste por trayecto."
   },
   {
+    "id": "blood-pail",
     "name": "Balde con sangre",
     "quality": [
       "Voluminoso",
@@ -209,6 +240,7 @@
     "recharge": "llénalo de nuevo con la sangre de un guerrero moribundo"
   },
   {
+    "id": "crossbow",
     "name": "Ballesta",
     "damage": "1d8",
     "cost": "30 mo",
@@ -217,6 +249,7 @@
     ]
   },
   {
+    "id": "everbloom-band",
     "name": "Banda siempre floreciente",
     "quality": [
       "Insignificante"
@@ -224,10 +257,12 @@
     "description": "Un collar de flores que nunca se marchitan. En caso de Daño Crítico, las flores se deshacen en polvo, pero actúas como si tu Salvación hubiera tenido éxito (sigues perdiendo los puntos de FUE)."
   },
   {
+    "id": "card-deck",
     "name": "Baraja de cartas",
     "cost": "5 mo"
   },
   {
+    "id": "wonder-bar",
     "name": "Barra Maravilla",
     "uses": "1 carga",
     "quality": [
@@ -237,26 +272,31 @@
     "description": "Al pulsar el interruptor situado en el lateral de esta barra de hierro, queda congelada, incluso en el aire. Una vez congelada, no se puede mover por ninguna fuerza hasta que se pulse el interruptor."
   },
   {
+    "id": "herbs-pouch",
     "name": "Bolsa de hierbas",
     "uses": 3,
     "description": "Restaura 1 de FUE al consumirse."
   },
   {
+    "id": "salt-pouch",
     "name": "Bolsa de sal",
     "description": "La sal aleja a ciertas cosas del Bosque, o eso dicen."
   },
   {
+    "id": "seed-bomb",
     "name": "Bomba de semillas",
     "damage": "1d6 (Estallido)",
     "uses": 3,
     "description": "Un saco de lona lleno de semillas que explotan al golpearlo con algo."
   },
   {
+    "id": "smoke-pellets",
     "name": "Bombas de humo",
     "uses": 3,
     "description": "Crean una cortina de humo espesa al instante."
   },
   {
+    "id": "pneuma-pump",
     "name": "Bombeador de aliento",
     "quality": [
       "Voluminoso"
@@ -264,24 +304,29 @@
     "description": "Pulmones de acero portátiles. Permiten realizar intervenciones quirúrgicas para salvar vidas o respirar bajo el agua."
   },
   {
+    "id": "reinforced-spiked-boots",
     "name": "Botas con pinchos",
     "damage": "1d8",
     "description": "Romper cabezas es tan fácil como quebrar hielo o estiércol. Viajar es un poco más lento, pero es más fácil."
   },
   {
+    "id": "water-shoes",
     "name": "Botas de agua",
     "description": "Altas y encauchadas, mantienen los pies secos al vadear."
   },
   {
+    "id": "spiked-boots",
     "name": "Botas de escalada",
     "cost": "15 mo"
   },
   {
+    "id": "cusped-falchion",
     "name": "Bracamarte",
     "damage": "1d8",
     "description": "Arma recuperada de unos ladrones de cosechas derrotados."
   },
   {
+    "id": "iron-bracers",
     "name": "Brazaletes de hierro",
     "armor": "1",
     "quality": [
@@ -290,6 +335,7 @@
     "description": "Protección improvisada de un espíritu del bosque derrotado."
   },
   {
+    "id": "brigandine",
     "name": "Brigantina",
     "armor": "1",
     "cost": "20 mo",
@@ -298,19 +344,23 @@
     ]
   },
   {
+    "id": "sproutcup",
     "name": "Brotecopa",
     "uses": 1,
     "description": "Ingiérelo para reducirte al tamaño de un ratón durante una hora (de forma intermitente)."
   },
   {
+    "id": "compass",
     "name": "Brújula",
     "cost": "75 mo"
   },
   {
+    "id": "oath-compass",
     "name": "Brújula de juramento",
     "description": "No apunta al norte, sino al integrante de la Guardia más cercano."
   },
   {
+    "id": "pocket-leyfinder",
     "name": "Buscador de Líneas Ley",
     "quality": [
       "Insignificante"
@@ -318,30 +368,36 @@
     "description": "Apunta hacia las Líneas Ley cercanas y otras fuentes de poder arcano. Si lo pierdes, el castigo es la muerte."
   },
   {
+    "id": "staff",
     "name": "Báculo",
     "damage": "1d6",
     "cost": "5 mo"
   },
   {
+    "id": "gnarled-staff",
     "name": "Báculo nudoso",
     "damage": "1d8",
     "description": "Regalo de despedida de un druida."
   },
   {
+    "id": "healing-unguent",
     "name": "Bálsamo curativo",
     "uses": 1,
     "description": "Restaura 1d4 de FUE al aplicarse."
   },
   {
+    "id": "heartroot-salve",
     "name": "Bálsamo de esencia de corazón",
     "uses": 1,
     "description": "Restaura 1d4 de FUE al aplicarse sobre una herida."
   },
   {
+    "id": "drowse-balm",
     "name": "Bálsamo somnoliento",
     "description": "Una barra de cera; si se hierve en agua, el vapor actúa como agente somnífero."
   },
   {
+    "id": "horse",
     "name": "Caballo",
     "cost": "75 mo",
     "quality": [
@@ -349,15 +405,18 @@
     ]
   },
   {
+    "id": "chain",
     "name": "Cadena",
     "cost": "10 mo",
     "description": "3 metros."
   },
   {
+    "id": "quicksilver-chain",
     "name": "Cadena de azogue",
     "description": "Sin ella, quien se transforma en lobo no puede volver a su forma original."
   },
   {
+    "id": "gossip-box",
     "name": "Caja de Chismes",
     "uses": "1 carga",
     "quality": [
@@ -367,14 +426,17 @@
     "description": "Gira la manivela para reproducir cualquier sonido emitido en el día anterior en tu ubicación actual. Cada manivela retrocede una hora."
   },
   {
+    "id": "lodestone",
     "name": "Calamita",
     "description": "Extrae del cuerpo elementos peligrosos y actúa como una poderosa fuerza magnética."
   },
   {
+    "id": "iron-pot",
     "name": "Caldero de hierro",
     "description": "Para hervir, destilar o preparar remedios sobre el fuego."
   },
   {
+    "id": "harbingers-bell",
     "name": "Campana del Heraldo",
     "uses": "1 carga",
     "quality": [
@@ -384,10 +446,12 @@
     "description": "Cuélgala a la altura del pecho para que suene cuando el peligro sea inminente."
   },
   {
+    "id": "glowsnail",
     "name": "Caracol brillante",
     "description": "Emite una bioluminiscencia tenue. Se alimenta con una ración cada dos días."
   },
   {
+    "id": "cart",
     "name": "Carreta",
     "cost": "30 mo",
     "quality": [
@@ -397,11 +461,13 @@
     "description": "Debe empujarse con ambas manos."
   },
   {
+    "id": "river-twine",
     "name": "Carrete de hilo de pesca",
     "uses": 5,
     "description": "Cada zambullida en el río garantiza una captura, aunque puede que lo que captures no sea agradable."
   },
   {
+    "id": "wagon",
     "name": "Carromato",
     "cost": "200 mo",
     "quality": [
@@ -410,14 +476,17 @@
     ]
   },
   {
+    "id": "spyglass",
     "name": "Catalejo",
     "cost": "40 mo"
   },
   {
+    "id": "fishing-rod",
     "name": "Caña de pescar",
     "cost": "10 mo"
   },
   {
+    "id": "phoenix-ash",
     "name": "Ceniza de Fénix",
     "uses": "1 uso",
     "quality": [
@@ -426,20 +495,24 @@
     "description": "Se rocía sobre un cadáver para resucitarlo. Vuelven con plena salud, pero sin recordar su vida pasada."
   },
   {
+    "id": "rebirth-ash",
     "name": "Cenizas revitalizantes",
     "uses": 3,
     "description": "Restos de un espíritu de los árboles. Reaviva la llama de un fuego extinguido o devuelve a la vida a una criatura muerta hace instantes."
   },
   {
+    "id": "woundwax",
     "name": "Cera para heridas",
     "uses": 2,
     "description": "Únicamente cura heridas químicas o causadas por fuego. Al hacerlo restaura la FUE por completo."
   },
   {
+    "id": "silk-moth-shawl",
     "name": "Chal de seda de polilla",
     "description": "Manta resistente a la intemperie; también puede apagar un fuego sin sufrir daños."
   },
   {
+    "id": "barbed-epaulets",
     "name": "Charreteras de púas",
     "armor": 1,
     "quality": [
@@ -448,6 +521,7 @@
     "description": "Hombreras con pinchos que envenenan a cualquiera que las toque (salvación de FUE o pierde el conocimiento)."
   },
   {
+    "id": "stonewax-gum",
     "name": "Chicle de Cera de Piedra",
     "uses": "3 usos",
     "quality": [
@@ -457,10 +531,12 @@
     "description": "Mastica y luego escupe. El chicle se endurecerá y se estirará, formando un sello perfecto e irrompible."
   },
   {
+    "id": "chisel",
     "name": "Cincel",
     "cost": "5 mo"
   },
   {
+    "id": "piebald-cob",
     "name": "Cob Pío (caballo)",
     "quality": [
       "+4 espacios"
@@ -468,10 +544,12 @@
     "description": "Inteligente; puede entender órdenes sencillas e incluso tiene instinto para el peligro."
   },
   {
+    "id": "chest",
     "name": "Cofre",
     "cost": "25 mo"
   },
   {
+    "id": "rivertooth",
     "name": "Colmillo firme (caballo)",
     "quality": [
       "+6 espacios"
@@ -479,6 +557,7 @@
     "description": "Impresionantemente fuerte, capaz de transportar cargas pesadas (solo +2 espacios si transporta a dos personas)."
   },
   {
+    "id": "stone-eater",
     "name": "Comepiedras",
     "uses": "1 uso",
     "quality": [
@@ -487,16 +566,19 @@
     "description": "Ciempiés del tamaño de un roedor que consume y digiere piedra, capaz de excavar un pequeño túnel en menos de una hora. Puede usarse más de una vez, pero solo si puedes atraparlo (DES 18)."
   },
   {
+    "id": "outdoor-comfort",
     "name": "Comodidades para exteriores",
     "cost": "10 mo",
     "description": "Manta, hamaca, etc."
   },
   {
+    "id": "containers",
     "name": "Contenedores",
     "cost": "10 mo",
     "description": "Saco, odre de agua o vino, etc."
   },
   {
+    "id": "assassins-goblets",
     "name": "Copas de Asesino",
     "quality": [
       "Reliquia"
@@ -504,10 +586,12 @@
     "description": "Un par de frágiles copas de vino. Cualquier líquido vertido en una se intercambia con la otra."
   },
   {
+    "id": "wolfsbane-wreath",
     "name": "Corona de acónito",
     "description": "Efectiva contra hombres lobo."
   },
   {
+    "id": "tupshead-crown",
     "name": "Corona de Carnero",
     "armor": 1,
     "quality": [
@@ -517,14 +601,17 @@
     "description": "Un hermoso yelmo con cabeza de carnero tallado en resistente roble alpino. Los cuernos pueden usarse como armas (1d6+1d6)."
   },
   {
+    "id": "fence-cutters",
     "name": "Cortacadenas",
     "description": "Herramienta robada de una casa de verano noble."
   },
   {
+    "id": "sewing-kit",
     "name": "Costurero",
     "cost": "20 mo"
   },
   {
+    "id": "chainmail",
     "name": "Cota de malla",
     "armor": "2",
     "cost": "40 mo",
@@ -533,6 +620,7 @@
     ]
   },
   {
+    "id": "stage-mail",
     "name": "Cota de malla de atrezo",
     "armor": "1",
     "quality": [
@@ -541,11 +629,13 @@
     "description": "Recuerdo de un accidente en el escenario que dejó una cicatriz memorable."
   },
   {
+    "id": "beauty-cream",
     "name": "Crema embellecedora",
     "uses": 2,
     "description": "Úsala para ganar una belleza irresistible durante las próximas 12 horas."
   },
   {
+    "id": "rabbit-skull",
     "name": "Cráneo de conejo",
     "quality": [
       "Insignificante"
@@ -553,40 +643,48 @@
     "description": "Protege contra encantamientos de control."
   },
   {
+    "id": "metal-pail",
     "name": "Cubo de metal",
     "description": "Para transportar hongos, agua o cualquier otra cosa que no deba derramarse."
   },
   {
+    "id": "needle-knife",
     "name": "Cuchillo de aguja",
     "damage": "1d6",
     "description": "Hoja fina de precisión, más quirúrgica que marcial."
   },
   {
+    "id": "bone-knife",
     "name": "Cuchillo de hueso manchado de sangre",
     "damage": "1d6",
     "description": "Si haces Daño Crítico, tu próximo ataque se potencia por entrar en contacto con la sangre."
   },
   {
+    "id": "paring-knife",
     "name": "Cuchillo de pelar",
     "damage": "1d6",
     "description": "Herramienta habitual para el despiece de presas."
   },
   {
+    "id": "silver-knife",
     "name": "Cuchillo de plata",
     "damage": "1d6",
     "description": "La plata hace mella en criaturas que el acero común no puede tocar."
   },
   {
+    "id": "root-knife",
     "name": "Cuchillo de poda",
     "damage": "1d6",
     "description": "Hoja curva pensada para plantas, no para pelear, pero corta igual."
   },
   {
+    "id": "serrated-knife",
     "name": "Cuchillo dentado",
     "damage": "1d6",
     "description": "Hoja serrada pensada para despiece, no para el duelo."
   },
   {
+    "id": "concealable-knife",
     "name": "Cuchillo ocultable",
     "damage": "1d6",
     "quality": [
@@ -595,15 +693,18 @@
     "description": "Fácil de esconder entre la ropa."
   },
   {
+    "id": "marchguards-throwing-knives",
     "name": "Cuchillos arrojadizos",
     "damage": "1d6",
     "description": "Ideales para el combate a distancia corta."
   },
   {
+    "id": "strong-silk-rope",
     "name": "Cuerda de seda resistente",
     "description": "Recuperada tras huir del cuartel de un alguacil."
   },
   {
+    "id": "sticky-rope",
     "name": "Cuerda Pegajosa",
     "uses": "1 carga",
     "quality": [
@@ -613,21 +714,25 @@
     "description": "Una cuerda de 30 metros que se adhiere a cualquier superficie."
   },
   {
+    "id": "diseased-crop",
     "name": "Cultivo enfermo",
     "uses": 6,
     "description": "Muestra de la Marchitez, un tipo de podredumbre del tallo. Pudre cualquier planta que toque."
   },
   {
+    "id": "dagger",
     "name": "Daga",
     "damage": "1d6",
     "cost": "5 mo"
   },
   {
+    "id": "iron-dagger",
     "name": "Daga de hierro",
     "damage": "1d6",
     "description": "El hierro frío molesta a ciertas criaturas feéricas más que cualquier otro metal."
   },
   {
+    "id": "twin-daggers",
     "name": "Dagas gemelas",
     "damage": "1d6+1d6",
     "quality": [
@@ -636,6 +741,7 @@
     "description": "Un par de dagas a juego, pensadas para pelear con las dos manos."
   },
   {
+    "id": "blacklegged-dandy",
     "name": "Dandi patinegro (caballo)",
     "quality": [
       "+4 espacios"
@@ -643,11 +749,13 @@
     "description": "Resistente y adaptable; los terrenos Duros o Peligrosos se vuelven un paso más fáciles."
   },
   {
+    "id": "soporific-darts",
     "name": "Dardos somníferos",
     "uses": 6,
     "description": "Salvación de FUE o el objetivo cae dormido."
   },
   {
+    "id": "gildfinger",
     "name": "Dedo dorado",
     "uses": 1,
     "description": "Un dedal que imita cualquier llave común.",
@@ -657,16 +765,19 @@
     ]
   },
   {
+    "id": "delphinium",
     "name": "Delphinium",
     "uses": 1,
     "description": "Permite respirar debajo del agua hasta una hora (fraccionable)."
   },
   {
+    "id": "poachers-woe",
     "name": "Desdicha cazadora",
     "uses": 3,
     "description": "Flechas de fuerte olor. El aroma es lo bastante potente como para rastrearlas fácilmente."
   },
   {
+    "id": "heavy-destrier",
     "name": "Destrero pesado (caballo)",
     "quality": [
       "+2 espacios"
@@ -675,6 +786,7 @@
     "description": "Una bestia hecha para la guerra. Pezuñas (1d10+1d10)."
   },
   {
+    "id": "silver-marsh-crawlers-tooth",
     "name": "Diente de rastrero",
     "quality": [
       "Insignificante"
@@ -682,6 +794,7 @@
     "description": "Colgado de una cadena, vibra ligeramente cuando algo te acecha."
   },
   {
+    "id": "costume-gear",
     "name": "Disfraces",
     "cost": "15 mo",
     "description": "Pintura facial, disfraz, etc.",
@@ -690,11 +803,13 @@
     ]
   },
   {
+    "id": "universal-solvent",
     "name": "Disolvente universal",
     "uses": 2,
     "description": "Disuelve todo lo que toca en sus partes constituyentes."
   },
   {
+    "id": "sponge-army",
     "name": "Ejército Esponja",
     "uses": "1 uso",
     "quality": [
@@ -703,21 +818,25 @@
     "description": "Una docena de soldados en miniatura hechos de esponjas marinas talladas. Al salpicarlos con agua, crecen hasta alcanzar su tamaño completo [8 PG, 6 FUE, 13 DES, 5 VOL, esponja endurecida (1d6), desprendimiento] y siguen las órdenes de la persona que ven hasta que son destruidos o se secan por completo (unos 10 minutos)."
   },
   {
+    "id": "hardening-glue",
     "name": "Endurecedor",
     "cost": "20 mo",
     "uses": 3,
     "description": "Hace que cualquier material plano (tela, cuero, arena) sea tan duro como la piedra."
   },
   {
+    "id": "briarvine",
     "name": "Enredadera de zarza",
     "description": "Atrapa a cualquier criatura de hasta el tamaño de un caballo (Salvación de FUE para liberarse). Reutilizable."
   },
   {
+    "id": "expeditionary-gear",
     "name": "Equipo de expedición",
     "cost": "10 mo",
     "description": "Picas de escalada, polea, etc."
   },
   {
+    "id": "cutpurses-ladder",
     "name": "Escalera plegable",
     "quality": [
       "Voluminoso"
@@ -725,12 +844,14 @@
     "description": "3 metros de largo."
   },
   {
+    "id": "shield",
     "name": "Escudo",
     "armor": "+1",
     "cost": "10 mo",
     "description": "Protección adicional mientras se sostiene activamente en combate."
   },
   {
+    "id": "twine-bauble",
     "name": "Esfera de cuerda",
     "quality": [
       "Insignificante",
@@ -740,6 +861,7 @@
     "description": "Efecto Proteger: en el suelo aparece un círculo plateado de 15 metros de diámetro. El círculo no podrá ser atravesado por una especie a tu elección."
   },
   {
+    "id": "blast-sphere",
     "name": "Esfera explosiva",
     "damage": "1d12 (Estallido)",
     "quality": [
@@ -749,16 +871,19 @@
     "description": "Una bola de hierro del tamaño de una cabeza, llena de polvo explosivo que estalla al impactar."
   },
   {
+    "id": "sword",
     "name": "Espada",
     "damage": "1d8",
     "cost": "10 mo"
   },
   {
+    "id": "cane-sword",
     "name": "Espada de bastón",
     "damage": "1d6",
     "description": "Una hoja oculta dentro de un bastón de paseo aparentemente inofensivo."
   },
   {
+    "id": "long-sword",
     "name": "Espada larga",
     "damage": "1d10",
     "cost": "20 mo",
@@ -767,10 +892,12 @@
     ]
   },
   {
+    "id": "mirror",
     "name": "Espejo",
     "cost": "5 mo"
   },
   {
+    "id": "moth-mirror",
     "name": "Espejo Polilla",
     "quality": [
       "Voluminoso",
@@ -779,38 +906,46 @@
     "description": "Un espejo de cristal de cuerpo entero y doble cara. Entra en el espejo para ser transportado a otro espejo que conozcas. Sales del otro lado convertido en un enorme enjambre de polillas zumbadoras, que paralizan a los que te rodean (salvación de VOL para evitarlo) mientras te contemplan horrorizados. Puedes volver a tu forma normal cuando quieras. El espejo sólo funciona en una dirección."
   },
   {
+    "id": "briar-thorn",
     "name": "Espina de zarza",
     "description": "Puede perforar cualquier material orgánico, pero al ser removida no deja rastro de la perforación."
   },
   {
+    "id": "sponge",
     "name": "Esponja que nunca se seca",
     "description": "Supuestamente hecha de los restos de una rara criatura marina."
   },
   {
+    "id": "stable-and-feed",
     "name": "Establo y alimento",
     "cost": "75 mo",
     "description": "Por noche."
   },
   {
+    "id": "stake",
     "name": "Estaca larga",
     "damage": "1d6",
     "description": "Tan útil contra los muertos que no descansan como para asegurar una lona."
   },
   {
+    "id": "jongleurs-rapier",
     "name": "Estoque corto",
     "damage": "1d6",
     "description": "Arma elegante de esgrima."
   },
   {
+    "id": "clatter-keeper",
     "name": "Estruendizador",
     "description": "Una herramienta de manivela que emite un fuerte ruido capaz de asustar a la mayoría de criaturas."
   },
   {
+    "id": "gale-seed-extract",
     "name": "Extracto de semilla de vendaval",
     "uses": 3,
     "description": "Ingerirlo te permite correr cuatro veces más rápido. Después marca en tu Inventario dos casillas de Fatiga."
   },
   {
+    "id": "alchemical-limb",
     "name": "Extremidad alquímica",
     "quality": [
       "Insignificante"
@@ -819,27 +954,33 @@
     "description": "Reemplaza una extremidad perdida. Inmune al calor y al veneno. Necesita engrasarse a diario (usa una lata de aceite)."
   },
   {
+    "id": "pan-flute",
     "name": "Flauta de hueso",
     "description": "Emite un sonido agudo que solo pueden oír los roedores. Mientras toques, te seguirán, incluso hasta la muerte."
   },
   {
+    "id": "stone-flute",
     "name": "Flauta de piedra",
     "description": "Puede calmar las aguas de casi cualquier río."
   },
   {
+    "id": "greenwhistle",
     "name": "Flautilla verde",
     "description": "Una pequeña flauta que encanta a las plantas, facilitando el paso por zonas con mucha vegetación."
   },
   {
+    "id": "milkflower",
     "name": "Flor de leche",
     "uses": 3,
     "description": "Un estimulante ligero. Masticarlo te hace inmune al Pánico durante la siguiente hora."
   },
   {
+    "id": "voidglass-shard",
     "name": "Fragmento de cristal del Vacío",
     "description": "Mira a través de él con un ojo para ver marcas invisibles, criaturas y otros efectos mágicos. Pierdes la visión de ese ojo durante la siguiente hora (quedas Exhausto)."
   },
   {
+    "id": "babbleflask",
     "name": "Frasco Balbuceante",
     "uses": "2 usos",
     "quality": [
@@ -848,29 +989,35 @@
     "description": "Un idioma extranjero se entiende automáticamente y se puede responder con fluidez, siempre que no se hable ni se oiga la lengua materna del bebedor."
   },
   {
+    "id": "fireworks",
     "name": "Fuegos artificiales",
     "uses": 2,
     "description": "Un espectáculo deslumbrante aunque peligroso. Suficiente material explosivo como para volarse un dedo o tres."
   },
   {
+    "id": "gambeson",
     "name": "Gambesón",
     "armor": "+1",
     "cost": "15 mo"
   },
   {
+    "id": "grappling-hook",
     "name": "Gancho de agarre",
     "cost": "25 mo"
   },
   {
+    "id": "lockpicks",
     "name": "Ganzúas",
     "description": "Un juego de ganzúas para forzar cerraduras sencillas."
   },
   {
+    "id": "cudgel",
     "name": "Garrote",
     "damage": "1d6",
     "cost": "5 mo"
   },
   {
+    "id": "carrion-cat",
     "name": "Gato carroñero",
     "quality": [
       "Voluminoso"
@@ -878,24 +1025,29 @@
     "description": "Un familiar inteligente, lo suficientemente pequeño como para esconderlo en la mochila, pero lo suficientemente fuerte como para ahuyentar a depredadores más pequeños. Consume una ración de carne al día."
   },
   {
+    "id": "pyrophoric-gel",
     "name": "Gomina pirofórica",
     "uses": 1,
     "description": "Líquido verde pegajoso que se incendia al contacto con el aire y arde durante 8 horas. No puede extinguirse."
   },
   {
+    "id": "miners-grease",
     "name": "Grasa minera",
     "uses": 3,
     "description": "Ideal para desencajar una gema, una herramienta o una extremidad de una grieta estrecha. Altamente explosivo."
   },
   {
+    "id": "manacles",
     "name": "Grillete viejo",
     "description": "Sigue siendo efectivo incluso con los muy fuertes. No tienes la llave."
   },
   {
+    "id": "false-cuffs",
     "name": "Grilletes falsos",
     "description": "Cómodos y de aspecto realista. Solo tú conoces el truco para liberarte de ellos."
   },
   {
+    "id": "protective-gloves",
     "name": "Guante de protección",
     "quality": [
       "Insignificante"
@@ -903,6 +1055,7 @@
     "description": "Protege la mano de quemaduras y salpicaduras al trabajar con sustancias volátiles."
   },
   {
+    "id": "gloves",
     "name": "Guantes",
     "cost": "20 mo",
     "quality": [
@@ -910,10 +1063,12 @@
     ]
   },
   {
+    "id": "ivy-worm",
     "name": "Gusano de hiedra",
     "description": "Se confunde con una mala hierba. Tragado entero, absorbe cualquier toxina o putrefacción del organismo."
   },
   {
+    "id": "honest-earworm",
     "name": "Gusano de Oreja Honesto",
     "uses": "1 uso",
     "quality": [
@@ -922,60 +1077,72 @@
     "description": "Gusano maloliente del tamaño de un meñique que se alimenta de cerumen introduciéndose en el conducto auditivo de una persona dormida. La víctima pierde la capacidad de mentir durante 1d4 horas."
   },
   {
+    "id": "private-room-and-board",
     "name": "Habitación privada y comida",
     "cost": "200 mo",
     "description": "Para 4 personas, por noche."
   },
   {
+    "id": "axe",
     "name": "Hacha",
     "damage": "1d8",
     "cost": "10 mo"
   },
   {
+    "id": "hand-axe",
     "name": "Hacha de mano",
     "damage": "1d6",
     "description": "Más ligera y manejable que un hacha de leñador."
   },
   {
+    "id": "common-tools",
     "name": "Herramientas comunes",
     "cost": "10 mo",
     "description": "Martillo, pala, etc."
   },
   {
+    "id": "thieving-tools",
     "name": "Herramientas de ladrón",
     "cost": "25 mo",
     "description": "Ganzúas, lima de metal, etc."
   },
   {
+    "id": "specialized-tools",
     "name": "Herramientas especializadas",
     "cost": "20 mo",
     "description": "Tinta, etc."
   },
   {
+    "id": "pipeweed",
     "name": "Hierbas para pipa",
     "uses": 6,
     "description": "Tu carisma es tu amuleto: las conversaciones fluyen mejor tras fumar."
   },
   {
+    "id": "sling",
     "name": "Honda",
     "damage": "1d4",
     "cost": "5 mo"
   },
   {
+    "id": "sickle",
     "name": "Hoz",
     "damage": "1d6",
     "cost": "5 mo"
   },
   {
+    "id": "fire-eggs",
     "name": "Huevos de fuego",
     "damage": "1d8 (Estallido)",
     "description": "Seis pequeñas bolitas hechas de sal marina, madera y polvo de loza. Explotan a baja temperatura, pero las llamas se disipan rápidamente."
   },
   {
+    "id": "incense",
     "name": "Incienso ritual",
     "description": "Perfecto para rituales o para mantener a raya a las moscas. Tranquilizante."
   },
   {
+    "id": "badge",
     "name": "Insignia",
     "quality": [
       "Insignificante"
@@ -983,6 +1150,7 @@
     "description": "Acredita tu oficio o afiliación ante quien sepa reconocerla."
   },
   {
+    "id": "impressive-pin",
     "name": "Insignia imponente",
     "quality": [
       "Insignificante"
@@ -990,11 +1158,13 @@
     "description": "Insignia de metal de honor de la Guardia. Puede abrirte puertas, pero siempre deja un rastro."
   },
   {
+    "id": "complex-instruments",
     "name": "Instrumentos complejos",
     "cost": "50 mo",
     "description": "Gaita, violín, etc."
   },
   {
+    "id": "stained-medical-finery",
     "name": "Instrumentos quirúrgicos ensangrentados",
     "quality": [
       "Insignificante"
@@ -1002,6 +1172,7 @@
     "description": "Un estuche de bisturís, pinzas y agujas que ya han visto uso."
   },
   {
+    "id": "simple-instruments",
     "name": "Instrumentos sencillos",
     "cost": "10 mo",
     "description": "Flauta, laúd, etc.",
@@ -1010,110 +1181,134 @@
     ]
   },
   {
+    "id": "surgeons-soap",
     "name": "Jabón de cirujano",
     "uses": 4,
     "description": "Un bloque de lejía y ceniza que hace que la piel se vuelva temporalmente transparente, revelando la anatomía interna de quien lo usa."
   },
   {
+    "id": "garden-of-glass",
     "name": "Jardín de Cristal (libro)",
     "description": "Obra herética que describe materiales, procedimientos y ubicaciones óptimas para abrir un Portal."
   },
   {
+    "id": "stink-jar",
     "name": "Jarra apestosa",
     "uses": 1,
     "description": "Al romperla, libera un olor tan repugnante que todos cerca deben superar una Salvación de FUE o vomitar."
   },
   {
+    "id": "leather-jerkin",
     "name": "Jubón de cuero",
     "armor": "1",
     "description": "Protección ligera pensada para no estorbar a caballo."
   },
   {
+    "id": "lucky-jerkin",
     "name": "Jubón de la suerte",
     "armor": "+1",
     "description": "Un poco raído, pero nunca te ha fallado en el escenario ni fuera de él."
   },
   {
+    "id": "games",
     "name": "Juegos",
     "cost": "10 mo",
     "description": "Cartas de tarot, dados, etc."
   },
   {
+    "id": "the-cathedral-and-the-canopy",
     "name": "La catedral y el Pabellón (libro)",
     "description": "Cuentos infantiles cuyos márgenes contienen información sobre viajar, comer y dormir en la floresta nubosa."
   },
   {
+    "id": "spear",
     "name": "Lanza",
     "damage": "1d8",
     "cost": "10 mo"
   },
   {
+    "id": "graftgrub",
     "name": "Larva injertadora",
     "uses": 1,
     "description": "Pequeño gusano que puede fusionar objetos inanimados con partes del cuerpo."
   },
   {
+    "id": "oil-can",
     "name": "Lata de aceite",
     "cost": "10 mo",
     "uses": 6
   },
   {
+    "id": "tin-of-snuff",
     "name": "Lata de rapé",
     "uses": 6,
     "description": "Recupera tu carencia olfativa. Úsala a diario o quedarás Exhausto."
   },
   {
+    "id": "root-tether",
     "name": "Lazo de raíces",
     "description": "Cuando se arroja, ata al suelo a una criatura tan grande como un lobo durante un breve periodo de tiempo."
   },
   {
+    "id": "celestial-lute",
     "name": "Laúd azul cielo",
     "description": "Revela las constelaciones, sin importar el clima que haga."
   },
   {
+    "id": "the-wild-tongue",
     "name": "Lenguas Salvajes (libro)",
     "cost": "",
     "description": "Pergaminos encuadernados en cuero. Cataloga los lenguajes ocultos de las bestias y cómo entenderlos."
   },
   {
+    "id": "sanguine-lens",
     "name": "Lente sanguínea",
     "description": "Extrae sangre de un objetivo sin que este lo sepa. Una gota robada, colocada en el ojo, revela recuerdos del objetivo del día anterior."
   },
   {
+    "id": "tragic-tales",
     "name": "Librillo de cuentos trágicos",
     "cost": "100 mo",
     "description": "Prohibido en círculos respetables; se vuelve menos obsceno y más estremecedor hacia el final."
   },
   {
+    "id": "book",
     "name": "Libro",
     "cost": "50 mo"
   },
   {
+    "id": "book-on-astronomy",
     "name": "Libro de astronomía",
     "description": "Recuerdo de una composición inaugural que redujo a la audiencia a un amasijo balbuceante hablando de brillantes criaturas del cielo nocturno."
   },
   {
+    "id": "foundlings-storybook",
     "name": "Libro de cuentos",
     "description": "Todo lo que queda de una compañía de artistas ambulantes."
   },
   {
+    "id": "blank-book",
     "name": "Libro en blanco",
     "description": "Páginas vírgenes, listas para copiar, ilustrar o llevar un diario."
   },
   {
+    "id": "fermented-spirits",
     "name": "Licor añejado",
     "uses": 3,
     "description": "Te mantiene caliente en los mejores momentos y puede usarse como explosivo en los peores."
   },
   {
+    "id": "metal-ingot",
     "name": "Lingote de metal pesado",
     "description": "Recuerdo de una época creando oro falso."
   },
   {
+    "id": "lantern",
     "name": "Linterna",
     "cost": "10 mo"
   },
   {
+    "id": "wraith-lantern",
     "name": "Linterna Espectral",
     "uses": "1 carga",
     "quality": [
@@ -1123,14 +1318,17 @@
     "description": "Escribe el nombre de alguien en su cristal y el nombre desaparecerá. La linterna revela un camino hacia su ubicación actual, visible sólo para el portador (de día o de noche)."
   },
   {
+    "id": "tarp",
     "name": "Lona",
     "description": "Alberga a una persona; suficiente para pasar la noche resguardado."
   },
   {
+    "id": "luxcompass",
     "name": "Luxbrújula",
     "description": "Vibra suavemente a medida que se acerca al sol; el ruido se vuelve ensordecedor."
   },
   {
+    "id": "dryads-tear",
     "name": "Lágrima de Dríada",
     "uses": "1 uso",
     "quality": [
@@ -1139,16 +1337,19 @@
     "description": "Rompe este cristal para fundirte con un árbol que puedas tocar. Puedes percibir lo que ocurre en el bosque al que pertenece ese árbol."
   },
   {
+    "id": "leather-whip",
     "name": "Látigo de cuero",
     "damage": "1d6",
     "description": "Restalla más de lo que hiere; útil para intimidar o dirigir a una bestia."
   },
   {
+    "id": "bloodvine-whip",
     "name": "Látigo de vid sangrienta",
     "damage": "1d8",
     "description": "Al hacer Daño Crítico, desangra al objetivo, dándole la cualidad Estallido en su siguiente ataque."
   },
   {
+    "id": "soul-clump",
     "name": "Macizo de Almas",
     "quality": [
       "Reliquia"
@@ -1156,11 +1357,13 @@
     "description": "Una bola dura, del tamaño de un puño, cubierta de pequeñas protuberancias. Al rodar sobre una superficie plana, recoge cualquier objeto más pequeño que su masa actual, que aumenta a medida que se adhieren más objetos a su superficie. Sólo los seres vivos son inmunes."
   },
   {
+    "id": "flail",
     "name": "Mangual",
     "damage": "1d8",
     "cost": "10 mo"
   },
   {
+    "id": "bloodmap",
     "name": "Mapa Sanguíneo",
     "uses": "1 carga",
     "quality": [
@@ -1170,19 +1373,23 @@
     "description": "Un pergamino de cuero en blanco que absorbe la sangre derramada sobre su superficie antes de enrollarse en un apretado pergamino. Desenróllalo para ver un mapa aproximado que revela la ubicación actual de cualquier resto de sangre. La imagen desaparece al cabo de unos minutos."
   },
   {
+    "id": "trail-shaker",
     "name": "Marcador de rastro",
     "description": "Un instrumento ruidoso que revela rastros cercanos, incluso cuando están ocultos."
   },
   {
+    "id": "uncanny-hand-puppet",
     "name": "Marioneta inquietante",
     "description": "Tan bueno era el titiritero que lo marcaron como brujo y lo desterraron."
   },
   {
+    "id": "hammer",
     "name": "Martillo",
     "damage": "1d6",
     "description": "Herramienta de calderero, también sirve en un apuro."
   },
   {
+    "id": "war-hammer",
     "name": "Martillo de guerra",
     "damage": "1d10",
     "cost": "20 mo",
@@ -1191,16 +1398,19 @@
     ]
   },
   {
+    "id": "mace",
     "name": "Maza",
     "damage": "1d8",
     "cost": "10 mo"
   },
   {
+    "id": "star-iron-mace",
     "name": "Maza de hierro estelar",
     "damage": "1d8",
     "description": "Brilla tenuemente en la oscuridad y se calienta mucho en presencia de brujería."
   },
   {
+    "id": "mace-of-the-kingslayer",
     "name": "Maza del Matarreyes",
     "damage": "1d8",
     "uses": "2 cargas",
@@ -1211,10 +1421,12 @@
     "description": "Mantén el arma en alto y grita una orden o declaración. Cualquiera que falle una salvación de VOL debe obedecer, en contra de su buen juicio."
   },
   {
+    "id": "wisp-lantern",
     "name": "Mecha de luz tenue",
     "description": "Colocada en el centro de una jaula de hierro forjado, proporciona luz tenue mientras pueda alimentarse del dolor y miedo próximos."
   },
   {
+    "id": "betterwand",
     "name": "Mejor Varita",
     "uses": "2 cargas",
     "quality": [
@@ -1224,11 +1436,13 @@
     "description": "Vibra con mayor intensidad cuando se apunta al mejor de una serie de objetos."
   },
   {
+    "id": "quicksilver",
     "name": "Mercurio (estimulante)",
     "uses": 4,
     "description": "En combate, atacas primero. Superas automáticamente cualquier Salvación de VOL durante una hora. Es adictivo: Salvación de FUE o quedas Exhausto después de 24 horas sin poder consumir."
   },
   {
+    "id": "coin-of-the-father",
     "name": "Moneda del Padre",
     "uses": "1 carga",
     "quality": [
@@ -1239,6 +1453,7 @@
     "description": "Lanza este trozo de metal plano al aire y se transformará en 1d100 monedas de oro. Las monedas ilusorias desaparecen al cabo de una hora."
   },
   {
+    "id": "mule",
     "name": "Mula",
     "cost": "30 mo",
     "quality": [
@@ -1247,14 +1462,17 @@
     ]
   },
   {
+    "id": "mythos-mask",
     "name": "Máscara de mitos",
     "description": "Permite tomar la apariencia de un monstruo. Cuando te la quitas, ganas una Fatiga."
   },
   {
+    "id": "plague-doctors-mask",
     "name": "Máscara de médico de la peste",
     "description": "Perteneció a un dueño que sucumbió a una enfermedad que acabó con todos sus conocidos."
   },
   {
+    "id": "stray-fogger",
     "name": "Niebla errante (caballo)",
     "quality": [
       "+2 espacios"
@@ -1262,6 +1480,7 @@
     "description": "Salvaje pero muy rápido, incluso en terrenos duros. Montura ligera."
   },
   {
+    "id": "breeze-knot",
     "name": "Nudo de brisa",
     "uses": 3,
     "description": "Crea una fuerte brisa a voluntad.",
@@ -1271,15 +1490,18 @@
     ]
   },
   {
+    "id": "air-bladder",
     "name": "Odre para bucear",
     "cost": "5 mo"
   },
   {
+    "id": "gold-powder",
     "name": "Oro en polvo",
     "uses": 3,
     "description": "Usado para acabados y falsificaciones convincentes."
   },
   {
+    "id": "lovers-covenant",
     "name": "Pacto de Amantes",
     "uses": "1 uso",
     "quality": [
@@ -1288,26 +1510,31 @@
     "description": "Un frasco de tinta roja, con un corazón roto en el anverso. Redacta un contrato de cualquier extensión. Cualquiera que firme está obligado a obedecer bajo pena de muerte."
   },
   {
+    "id": "sharpened-trowel",
     "name": "Pala de mano",
     "damage": "1d6",
     "description": "Pequeña, para desenterrar setas y raíces sin dañar el micelio."
   },
   {
+    "id": "crowbar",
     "name": "Palanca",
     "damage": "1d6",
     "description": "A veces simplemente necesitas abrir esa maldita cosa."
   },
   {
+    "id": "tally-stick",
     "name": "Palo de cuentas viejo",
     "damage": "1d8",
     "description": "Una vez que un juramento se marca en su superficie, el palo se endurece hasta que se complete. Se rompe en dos si el juramento es roto."
   },
   {
+    "id": "ships-passage",
     "name": "Pasaje de embarcación",
     "cost": "10 mo",
     "description": "Coste por trayecto."
   },
   {
+    "id": "golden-wheat-paste",
     "name": "Pasta de Trigo Dorado",
     "uses": "2 usos",
     "quality": [
@@ -1316,25 +1543,30 @@
     "description": "Mezclada con agua, esta sustancia une químicamente dos objetos cualesquiera."
   },
   {
+    "id": "tinkers-paste",
     "name": "Pasta moldeable",
     "uses": 3,
     "description": "Sella cualquier agujero del tamaño de un puño."
   },
   {
+    "id": "rabbits-foot",
     "name": "Pata de conejo",
     "description": "Protege de la magia (otorga Salvación)."
   },
   {
+    "id": "reverse-teetotum",
     "name": "Peonza invertida",
     "uses": 1,
     "description": "Al girar, el tiempo retrocede 30 segundos. Todo el mundo recuerda lo acontecido."
   },
   {
+    "id": "parchment",
     "name": "Pergamino",
     "cost": "10 mo",
     "uses": 3
   },
   {
+    "id": "obliteration-scroll",
     "name": "Pergamino de Aniquilación",
     "uses": "1 uso",
     "quality": [
@@ -1344,33 +1576,40 @@
     "description": "Un documento de una sola página lleno de galimatías. Firma en cualquier parte de la página para eliminar cualquier conocimiento de tu existencia de este plano de la realidad. Nadie te conocerá ni te recordará, y cualquier referencia a tu nombre o linaje desaparecerá. El pergamino desaparece en una nube de humo que huele ligeramente a azufre."
   },
   {
+    "id": "spike-and-cord",
     "name": "Picas y cuerda",
     "description": "Para atravesar terrenos duros o crear trampas y estructuras improvisadas."
   },
   {
+    "id": "quell-stone",
     "name": "Piedra apagafuegos",
     "uses": 2,
     "description": "Una vez expuesta al aire, extingue cualquier llama cercana."
   },
   {
+    "id": "hex-stone",
     "name": "Piedra arcana",
     "uses": 1,
     "description": "Recolectada de un río que fluye desde el Otro Mundo. Puede absorber los efectos de un poder mágico activo; al destruirla, el poder se libera."
   },
   {
+    "id": "warming-stone",
     "name": "Piedra calefactora",
     "description": "Genera un calor irresistible."
   },
   {
+    "id": "wyrmbone-whetstone",
     "name": "Piedra de afilar de hueso de dragón",
     "description": "Tras un ritual de afilado de media hora, los ataques con el arma tienen Ventaja hasta que provoquen daño a FUE."
   },
   {
+    "id": "bezoar-stone",
     "name": "Piedra de bezoar",
     "uses": 1,
     "description": "Al tragarla por completo, cura de cualquier veneno (a menos que la recuperes)."
   },
   {
+    "id": "falconstone",
     "name": "Piedra de Halcón",
     "uses": "3 cargas",
     "quality": [
@@ -1380,10 +1619,12 @@
     "description": "Percibe el mundo a través de los ojos y oídos de un ave rapaz cercana. Sientes lo que ella siente, pero no tienes control sobre ella."
   },
   {
+    "id": "dream-stone",
     "name": "Piedra del sueño",
     "description": "Ayuda a recordar los sueños con mayor claridad. Si se usa en exceso, puede causar adicción a los sueños."
   },
   {
+    "id": "spystone",
     "name": "Piedra Espía",
     "uses": "1 carga",
     "quality": [
@@ -1393,10 +1634,12 @@
     "description": "Una piedra lisa y plana, ligeramente caliente al tacto. Apriétala para grabar audio en un radio de 12 metros. Apriétala de nuevo para reproducirlo, tantas veces como quieras."
   },
   {
+    "id": "mimic-stone",
     "name": "Piedra imitadora",
     "description": "Captura una frase corta que puede repetir posteriormente."
   },
   {
+    "id": "nightstone",
     "name": "Piedra Nocturna",
     "uses": "1 uso",
     "quality": [
@@ -1405,6 +1648,7 @@
     "description": "Raras piedras con forma de luna extraídas de cuevas submarinas y dolinas de la selva. Se tragan enteras para aliviar el cansancio y las privaciones, como si se hubiera dormido bien y tomado una buena comida. La piedra acabará pasando por tu organismo. No es divertido."
   },
   {
+    "id": "eyestone",
     "name": "Piedra Ocular",
     "uses": "3 cargas",
     "quality": [
@@ -1414,6 +1658,7 @@
     "description": "Elige un objeto creado por seres vivos. Puedes percibir el ejemplo más cercano."
   },
   {
+    "id": "ward-stone",
     "name": "Piedra Pupilo",
     "uses": "1 uso",
     "quality": [
@@ -1422,14 +1667,17 @@
     "description": "Una piedra de río plana y discreta con muescas de símbolos descoloridos. Se rompe para liberar un polvo plateado en un radio de 6 metros que apacigua a cualquiera que lo respire."
   },
   {
+    "id": "pullstones",
     "name": "Piedras de atracción",
     "description": "Dos piedras negras como el azabache. Cuando se separan, siempre ruedan una hacia la otra."
   },
   {
+    "id": "cipher-stone",
     "name": "Piedras encriptadoras",
     "description": "Un par de piedras negras afiladas. Cada una descifra cualquier mensaje escrito por la otra."
   },
   {
+    "id": "smoking-pipe",
     "name": "Pipa para fumar",
     "cost": "15 mo",
     "quality": [
@@ -1437,6 +1685,7 @@
     ]
   },
   {
+    "id": "rill-runners-feather-quill",
     "name": "Pluma de ave para escribir",
     "uses": 1,
     "quality": [
@@ -1445,11 +1694,13 @@
     "description": "Un mapa dibujado con esta pluma revela el curso más rápido entre dos puntos."
   },
   {
+    "id": "glamour-feather",
     "name": "Pluma de glamur",
     "uses": 1,
     "description": "Plumas de un ave de fuego. Hace que cualquier criatura se parezca a otra (o a una cosa) de forma convincente."
   },
   {
+    "id": "roc-feather",
     "name": "Pluma de Roc",
     "uses": "1 uso",
     "quality": [
@@ -1458,10 +1709,12 @@
     "description": "Sujétalo mientras caes para flotar con seguridad hasta el suelo desde cualquier altura."
   },
   {
+    "id": "quill-and-ink",
     "name": "Pluma para escribir y tinta",
     "description": "Herramientas básicas del oficio, siempre a mano."
   },
   {
+    "id": "everquill",
     "name": "Pluma siemprepinta",
     "quality": [
       "Insignificante"
@@ -1469,34 +1722,41 @@
     "description": "Puede escribir sobre cualquier superficie, pero sigue necesitando tinta."
   },
   {
+    "id": "greenwises-healing-potion",
     "name": "Poción curativa (efectos secundarios desconocidos)",
     "uses": 1,
     "description": "Restaura completamente la FUE. Solo quien la preparó conoce sus efectos secundarios."
   },
   {
+    "id": "soporific-concoction",
     "name": "Poción somnífera",
     "uses": 3,
     "description": "Induce un sueño profundo."
   },
   {
+    "id": "pulley",
     "name": "Polea",
     "description": "Ideal para mover lápidas, rocas o incluso cadáveres."
   },
   {
+    "id": "blinding-powder",
     "name": "Polvo cegador",
     "uses": 1,
     "description": "Ciega temporalmente a quien lo respire."
   },
   {
+    "id": "spark-dust",
     "name": "Polvo chispeante",
     "uses": 3,
     "description": "Se enciende fácil y rápidamente. Útil para encender fuego o como artefacto incendiario."
   },
   {
+    "id": "goat-powder",
     "name": "Polvo de cabra",
     "description": "Hecho con placenta de cabrito. Cura temporalmente cualquier enfermedad; los síntomas regresan a las pocas horas."
   },
   {
+    "id": "muffle-dust",
     "name": "Polvo de Mufla",
     "uses": "2 usos",
     "quality": [
@@ -1505,11 +1765,13 @@
     "description": "Una bolsa de polvo fino que amortigua todo sonido en un radio de 12 metros cuando se esparce."
   },
   {
+    "id": "nightdust-powder",
     "name": "Polvo nocturno",
     "uses": 2,
     "description": "Hecho a partir de la quema ritual de seis búhos. Al lanzarlo al aire, el día se convierte en noche por un breve periodo."
   },
   {
+    "id": "parliaments-promise",
     "name": "Promesa del Parlamento",
     "armor": 1,
     "quality": [
@@ -1518,6 +1780,7 @@
     "description": "Un casco con forma de cabeza de búho. Su portador puede girar la cabeza como un búho y ver en la oscuridad con perfecta claridad. Mientras lleva el casco, el usuario pierde la capacidad de hablar y sólo emite los más simples arrullos."
   },
   {
+    "id": "gate-chalk",
     "name": "Puerta Tiza",
     "uses": "1 uso",
     "quality": [
@@ -1527,11 +1790,13 @@
     "description": "Dibuja una puerta en cualquier superficie plana para abrir un pasadizo de un solo sentido hacia las Raíces. Buena suerte."
   },
   {
+    "id": "awl",
     "name": "Punzón",
     "damage": "1d6",
     "description": "Para perforar cuero y pergamino; en un apuro, también puede herir."
   },
   {
+    "id": "veilsilk-grip",
     "name": "Puño Veilsilk",
     "uses": "1 carga",
     "quality": [
@@ -1542,10 +1807,12 @@
     "description": "Una mano que lleve este guante puede atravesar objetos sólidos."
   },
   {
+    "id": "echo-leaf",
     "name": "Páginas reveladoras",
     "description": "Un pergamino blanco. Quien lo despliega ve cómo sus acciones del día se revelan lentamente en una caligrafía apretada."
   },
   {
+    "id": "linden-white",
     "name": "Pálido de Linden (caballo)",
     "quality": [
       "+3 espacios"
@@ -1553,47 +1820,57 @@
     "description": "Altamente entrenado y ágil; no requiere Salvación de DES para huir."
   },
   {
+    "id": "hellcap",
     "name": "Píleo infernal",
     "uses": 1,
     "description": "Su aroma provoca náuseas intensas. Si se usa en un lugar cerrado, los presentes huyen del sitio."
   },
   {
+    "id": "rations",
     "name": "Raciones",
     "cost": "5 mo",
     "uses": 3
   },
   {
+    "id": "rootflower",
     "name": "Raízflor",
     "uses": 1,
     "description": "Un hongo blanco hallado en cadáveres profundamente enterrados. Ingiérelo para restaurar 1d6 de VOL; soñarás con los muertos."
   },
   {
+    "id": "net",
     "name": "Red",
     "cost": "10 mo"
   },
   {
+    "id": "large-net",
     "name": "Red grande",
     "description": "Para atrapar criaturas de tamaño considerable."
   },
   {
+    "id": "repellent",
     "name": "Repelente",
     "cost": "10 mo",
     "description": "Acónito, artemisa, etc."
   },
   {
+    "id": "steadymade-buckler",
     "name": "Rodela hecha a la medida",
     "armor": "+1",
     "description": "Mientras la sostengas, no puedes ser movido por nadie siempre que ambos pies estén en suelo firme."
   },
   {
+    "id": "roll-of-tin",
     "name": "Rollo de hojalata",
     "description": "Material en bruto para reparaciones y remiendos improvisados."
   },
   {
+    "id": "ghillie-suit",
     "name": "Ropa de camuflaje",
     "description": "Tonos apagados y capucha, pensada para pasar inadvertida entre la maleza."
   },
   {
+    "id": "black-outfit",
     "name": "Ropa negra",
     "quality": [
       "Insignificante"
@@ -1601,6 +1878,7 @@
     "description": "Discreta, silenciosa, ideal para pasar desapercibido de noche."
   },
   {
+    "id": "wilderness-clothes",
     "name": "Ropa para entornos salvajes",
     "cost": "15 mo",
     "description": "Poncho, abrigo, etc.",
@@ -1609,62 +1887,75 @@
     ]
   },
   {
+    "id": "whiskerwort",
     "name": "Saco de hipérico",
     "description": "Su olor puede calmar y dominar incluso a los gatos más grandes."
   },
   {
+    "id": "leech",
     "name": "Sanguijuela",
     "uses": 3,
     "description": "Aplicada a una herida, restaura 1 de FUE."
   },
   {
+    "id": "stonetree-sap",
     "name": "Savia del árbol de piedra",
     "armor": "+1",
     "uses": 3,
     "description": "Obtenida a cambio de sangre. Se endurece cuando se frota sobre cualquier superficie."
   },
   {
+    "id": "sedative",
     "name": "Sedante",
     "cost": "30 mo"
   },
   {
+    "id": "heartseed",
     "name": "Semilla corazón",
     "description": "Recuperada de las raíces de un árbol moribundo. Plántala para crear un nuevo bosque."
   },
   {
+    "id": "hawthorn-seed",
     "name": "Semilla de espino blanco",
     "uses": 1,
     "description": "Al plantarla, brota un refugio lujoso que se derrumba al día siguiente al salir la luna."
   },
   {
+    "id": "rime-seed",
     "name": "Semilla de hielo",
     "uses": 1,
     "description": "Congela cualquier cuerpo de agua, sin importar el tamaño. No te arriesgues a comerla."
   },
   {
+    "id": "fieldwardens-fireseeds",
     "name": "Semillas explosivas",
     "damage": "1d8 (Estallido)",
     "uses": 4,
     "description": "Una bolsa de semillas de un espíritu de la cosecha enfurecido."
   },
   {
+    "id": "medical-healing",
     "name": "Servicios de curación médica",
     "cost": "30 mo"
   },
   {
+    "id": "torch-fungus",
     "name": "Seta antorcha",
     "uses": 2,
     "description": "Cuando se aplasta, crea una luz azul fría durante un breve periodo de tiempo."
   },
   {
+    "id": "lure",
     "name": "Señuelo",
     "description": "Atrae a una criatura de la especialidad del domador."
   },
   {
+    "id": "bonesaw",
     "name": "Sierra amputadora",
     "description": "Herramienta quirúrgica de campo, tan útil para sanar como para amputar."
   },
   {
+    "id": "whistle",
     "name": "Silbato",
     "cost": "15 mo",
     "quality": [
@@ -1672,6 +1963,7 @@
     ]
   },
   {
+    "id": "skull-whistle",
     "name": "Silbato Calavera",
     "uses": "3 cargas",
     "quality": [
@@ -1681,10 +1973,12 @@
     "description": "Produce un grito escalofriante que obliga a cualquiera que lo oiga (incluido el soplador) a realizar una salvación de VOL o quedar temporalmente incapacitado."
   },
   {
+    "id": "reed-whistle",
     "name": "Silbato de caña",
     "description": "Cualquiera al alcance de su silbido debe superar una tirada de VOL para realizar una acción violenta."
   },
   {
+    "id": "death-whistle",
     "name": "Silbato de la muerte",
     "uses": 1,
     "description": "Su sonido asusta a todos los que lo oyen (Salvación de VOL o huyen).",
@@ -1694,6 +1988,7 @@
     ]
   },
   {
+    "id": "warble-whistle",
     "name": "Silbato de trino",
     "uses": 3,
     "description": "Puede imitar el canto de cualquier pájaro e incluso enviar mensajes sencillos.",
@@ -1703,6 +1998,7 @@
     ]
   },
   {
+    "id": "sweetwhistle",
     "name": "Silbato encantador",
     "uses": 1,
     "description": "Los oyentes escuchan una voz encantadora y familiar en la distancia que no pueden resistirse a seguir.",
@@ -1712,6 +2008,7 @@
     ]
   },
   {
+    "id": "whistle-rope",
     "name": "Silbato-Soga",
     "quality": [
       "Reliquia"
@@ -1719,15 +2016,18 @@
     "description": "5 metros de cuero muy flexible. Se arremolina en el aire para generar un potente efecto subsónico que ahuyenta a la fauna salvaje. También funciona bajo el agua."
   },
   {
+    "id": "the-silent-symphony",
     "name": "Sinfonía Silenciosa (libro)",
     "description": "Muy rara, cataloga los signos sutiles utilizados por quienes emplean la magia de invisibilidad."
   },
   {
+    "id": "rope",
     "name": "Soga",
     "cost": "5 mo",
     "description": "7.5 metros."
   },
   {
+    "id": "fancy-hat",
     "name": "Sombrero fino",
     "quality": [
       "Insignificante"
@@ -1735,20 +2035,24 @@
     "description": "Da un aire de respetabilidad que no siempre está justificado."
   },
   {
+    "id": "iron-rattle",
     "name": "Sonajero de hierro",
     "description": "Un generador de ruido para distraer o asustar a tu presa. Suena como una serpiente."
   },
   {
+    "id": "common-agents",
     "name": "Sustancias comunes",
     "cost": "10 mo",
     "description": "Pegamento, grasa, etc."
   },
   {
+    "id": "tacky-stalk",
     "name": "Tallo pegajoso",
     "uses": 2,
     "description": "Tallo leñoso que, tras masticarse, se endurece como un pegamento imposible de disolver."
   },
   {
+    "id": "jar-of-ants",
     "name": "Tarro de Hormigas",
     "quality": [
       "Reliquia"
@@ -1756,23 +2060,28 @@
     "description": "Rómpelo para liberar una colonia de hormigas de fuego [6 PG, 2 FUE, 10 DES, 1 VOL, mordisco (1d10), desprendimiento]. Consume una ración cada dos días."
   },
   {
+    "id": "pocket-theatre",
     "name": "Teatrillo de bolsillo",
     "description": "Incluye un juego de marionetas pequeñas y un escenario plegable. Bueno para distracciones rápidas."
   },
   {
+    "id": "sloth-tarp",
     "name": "Tejido de pereza",
     "description": "Duro y resistente a la intemperie, útil para colgarse de los árboles. Suma +1 de Armadura mientras se está dentro."
   },
   {
+    "id": "pincers",
     "name": "Tenazas",
     "description": "Para sujetar metal al rojo vivo o remachar piezas de hojalata."
   },
   {
+    "id": "thesaurus",
     "name": "Tesauro maldito",
     "cost": "20 mo",
     "description": "Si lo pierdes, quedas Exhausto: solo puedes hablar en rima perfecta hasta recuperarlo."
   },
   {
+    "id": "tent",
     "name": "Tienda de acampada",
     "cost": "20 mo",
     "description": "Para 2 personas.",
@@ -1781,14 +2090,17 @@
     ]
   },
   {
+    "id": "fib-ink",
     "name": "Tinta contra mentirijillas",
     "description": "Brilla cuando se usa para escribir afirmaciones verdaderas, pero se desvanece si se usa para escribir falsedades."
   },
   {
+    "id": "blessed-tinctures",
     "name": "Tinturas benditas",
     "description": "Ungüentos y aceites consagrados contra la brujería."
   },
   {
+    "id": "chalk",
     "name": "Tiza",
     "cost": "1 mo",
     "quality": [
@@ -1796,6 +2108,7 @@
     ]
   },
   {
+    "id": "blunderbuss",
     "name": "Trabuco prototipo",
     "damage": "1d12 (Estallido)",
     "quality": [
@@ -1804,35 +2117,42 @@
     "description": "Tarda un turno en recargarse."
   },
   {
+    "id": "trap",
     "name": "Trampa",
     "cost": "35 mo",
     "damage": "1d6 (a FUE)"
   },
   {
+    "id": "snare-trap",
     "name": "Trampa de lazo",
     "description": "Para atrapar animales o intrusos."
   },
   {
+    "id": "spring-loaded-trap",
     "name": "Trampa de resorte",
     "damage": "4 (a FUE)",
     "description": "Trampa de mordaza metálica, tan útil para cazar como para defender un campamento."
   },
   {
+    "id": "a-treatise-on-the-abyss",
     "name": "Tratado sobre el Abismo (libro)",
     "description": "Un libro negro sin descripción. Describe las Raíces y la ubicación exacta de un Portal cercano."
   },
   {
+    "id": "shrieking-trumpet",
     "name": "Trompeta chillona",
     "uses": 2,
     "description": "Cuando se expone a la luz, grita tan fuerte que todos los ataques cercanos (incluidos los tuyos) quedan en Desventaja."
   },
   {
+    "id": "murderous-truffle",
     "name": "Trufa asesina",
     "cost": "50 mo",
     "uses": 1,
     "description": "Amarga, altamente tóxica y muy rara entre asesinos. Ilegal en casi todos lados."
   },
   {
+    "id": "a-blade-called-hope",
     "name": "Una Hoja Llamada Esperanza",
     "damage": "1d6",
     "quality": [
@@ -1841,11 +2161,13 @@
     "description": "Una espada fina y curva que brilla con una luz tenue, visible sólo en la oscuridad total. Cuando está bañada por la luz del sol, su primer ataque tiene Ventaja."
   },
   {
+    "id": "regrowth-salve",
     "name": "Ungüento regenerador",
     "uses": 1,
     "description": "Regenera una parte del cuerpo en el transcurso de un día."
   },
   {
+    "id": "vestments-of-the-order",
     "name": "Uniforme de tu Orden",
     "quality": [
       "Insignificante"
@@ -1853,11 +2175,13 @@
     "description": "Marca visible de pertenencia a tu Orden, para bien o para mal."
   },
   {
+    "id": "cooking-gear",
     "name": "Utensilios para cocinar",
     "cost": "10 mo",
     "description": "Ollas, cucharones, etc."
   },
   {
+    "id": "homunculus-nail",
     "name": "Uña de Homúnculo",
     "quality": [
       "Insignificante",
@@ -1866,20 +2190,24 @@
     "description": "Pincha un dedo con el extremo puntiagudo y martillea cualquier objeto pequeño para formar un sirviente leal [3 PG, 4 FUE, 13 DES, 5 VOL] completamente entregado a ti. Si no se destruye, te sobrevivirá."
   },
   {
+    "id": "the-star-waltz",
     "name": "Vals de las Estrellas (libro)",
     "cost": "100 mo",
     "description": "Detallados mapas astronómicos, movimientos celestes y festividades estelares. Muy valorado por su utilidad para los viajeros."
   },
   {
+    "id": "pole",
     "name": "Vara",
     "cost": "5 mo",
     "description": "3 metros."
   },
   {
+    "id": "quick-flame-rod",
     "name": "Vara de llama rápida",
     "description": "Puede destruir un gran nido de arañas en segundos. Se usa junto a una lata de aceite."
   },
   {
+    "id": "empathy-rod",
     "name": "Vara Empática",
     "uses": "3 cargas",
     "quality": [
@@ -1889,10 +2217,12 @@
     "description": "Cuando dos criaturas tocan este poste de madera al mismo tiempo, sus estados físico y emocional se entrelazan por completo hasta que se sueltan."
   },
   {
+    "id": "drowning-rod",
     "name": "Vara mágica (crece con agua)",
     "description": "Un palo del tamaño de un dedo que duplica su tamaño cada vez que se sumerge completamente en agua. No vuelve a encogerse."
   },
   {
+    "id": "sun-stick",
     "name": "Vara solar",
     "uses": 1,
     "description": "Proporciona calor y luz durante una hora.",
@@ -1902,10 +2232,12 @@
     ]
   },
   {
+    "id": "dowsing-rod",
     "name": "Varita de zahorí",
     "cost": "15 mo"
   },
   {
+    "id": "lightsucker-candle",
     "name": "Vela Chupa Luz",
     "uses": "3 usos",
     "quality": [
@@ -1914,6 +2246,7 @@
     "description": "Una vez encendida, esta cera de sebo negra arroja oscuridad en lugar de luz, incluso en los días más luminosos."
   },
   {
+    "id": "vagrants-veil",
     "name": "Velo del errante",
     "uses": 1,
     "description": "Úsalo para mezclarte entre la multitud y parecer un simple indigente.",
@@ -1923,11 +2256,13 @@
     ]
   },
   {
+    "id": "bandages",
     "name": "Vendajes",
     "cost": "30 mo",
     "uses": 3
   },
   {
+    "id": "whispergale",
     "name": "Vendaval de Susurros",
     "uses": "1 uso",
     "quality": [
@@ -1936,24 +2271,29 @@
     "description": "Una planta con forma de globo que capta un mensaje hablado y lo entrega en un lugar a un día de camino."
   },
   {
+    "id": "fireflask",
     "name": "Vial de fuego",
     "uses": 1,
     "description": "Altamente alcohólico, pero extrañamente delicioso. Al lanzarlo, crea un muro de llamas de 3 metros de altura."
   },
   {
+    "id": "whisper-vial",
     "name": "Vial susurrador",
     "description": "Susurra un mensaje dentro del vial, y este lo reproducirá a quien lo abra a continuación."
   },
   {
+    "id": "glimpse-glass",
     "name": "Vidrio esclarecedor",
     "uses": 3,
     "description": "Un monóculo que te permite ver a través de paredes u otros obstáculos. Se rompe tras su tercer uso."
   },
   {
+    "id": "rebreak-glass",
     "name": "Vidrio recuperable",
     "description": "Una copa de vino que se puede romper varias veces y se reconstruye tras 24 horas. Hace un ruido muy fuerte."
   },
   {
+    "id": "black-rose-fiddle",
     "name": "Violín de rosa negra",
     "quality": [
       "Voluminoso"
@@ -1961,6 +2301,7 @@
     "description": "Su música causa una intensa tristeza e inmovilidad en los mortales cercanos. No sabes cómo tocarlo."
   },
   {
+    "id": "ghost-violin",
     "name": "Violín espectral",
     "quality": [
       "Voluminoso"
@@ -1968,6 +2309,7 @@
     "description": "Su inquietante melodía es replicada por un gemelo distante."
   },
   {
+    "id": "voice-of-the-mountain",
     "name": "Voz de la montaña",
     "uses": "1 uso",
     "quality": [
@@ -1976,22 +2318,26 @@
     "description": "Guijarro áspero imbuido de la esencia de un espíritu de montaña. Aplástalo para provocar un terremoto o una catástrofe natural similar. No esperes salvarte."
   },
   {
+    "id": "helmet",
     "name": "Yelmo",
     "armor": "+1",
     "cost": "10 mo"
   },
   {
+    "id": "candle-helmet",
     "name": "Yelmo con vela",
     "armor": "+1",
     "uses": 6,
     "description": "Proporciona luz tenue mientras la vela dura."
   },
   {
+    "id": "cursed-sapphire",
     "name": "Zafiro maldito",
     "cost": "200 mo",
     "description": "Regresa a tu bolsillo poco después de gastar lo que te hayan pagado por él. No te puedes deshacer de él."
   },
   {
+    "id": "last-breath",
     "name": "Último Aliento",
     "damage": "1d6",
     "uses": "1 carga",
