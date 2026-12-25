@@ -62,3 +62,38 @@ export function rollDice(term: string, random: () => number = Math.random): numb
 	for (let i = 0; i < count; i++) total += 1 + Math.floor(random() * sides);
 	return total;
 }
+
+/* Damage */
+
+const MAX_ARMOR = 3;
+
+export interface DamageResult {
+	absorbed: number;
+	hp: number;
+	hpLost: number;
+	str: number;
+	strLost: number;
+	scar: number | null; // scars table entry
+	criticalSave: boolean;
+	dead: boolean;
+}
+
+export function applyDamage(target: { hp: number; str: number; armor: number }, damage: number): DamageResult {
+	const absorbed = Math.min(damage, Math.max(0, Math.min(MAX_ARMOR, target.armor)));
+	const dealt = damage - absorbed;
+	const hpLost = Math.min(Math.max(0, target.hp), dealt);
+	const overflow = dealt - hpLost;
+	const hp = target.hp - hpLost;
+	const str = overflow > 0 ? Math.max(0, target.str - overflow) : target.str;
+	const dead = overflow > 0 && str === 0;
+	return {
+		absorbed,
+		hp,
+		hpLost,
+		str,
+		strLost: target.str - str,
+		scar: hpLost > 0 && hp === 0 && overflow === 0 ? hpLost : null,
+		criticalSave: overflow > 0 && !dead,
+		dead,
+	};
+}

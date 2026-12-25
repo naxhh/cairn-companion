@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { combineRolls, parseFormula, rollDice, splitDiceText } from "./rules";
+import { applyDamage, combineRolls, parseFormula, rollDice, splitDiceText } from "./rules";
 
 const attacks = (text: string) => splitDiceText(text).map((s) => [s.label, ...s.formulas]);
 const formulas = (text: string) => splitDiceText(text).flatMap((s) => s.formulas);
@@ -40,4 +40,32 @@ test("joined dice keep the highest, NdM sums, modifiers add", () => {
 	assert.equal(combineRolls([4], 1), 5);
 	assert.equal(rollDice("3d6", () => 0.99), 18);
 	assert.equal(rollDice("3d6", () => 0), 3);
+});
+
+test("damage past 0 HP goes to STR and asks for a save, without a scar", () => {
+	assert.deepEqual(applyDamage({ hp: 3, str: 10, armor: 0 }, 5), {
+		absorbed: 0, hp: 0, hpLost: 3, str: 8, strLost: 2, scar: null, criticalSave: true, dead: false,
+	});
+});
+
+test("a scar needs the hit to land exactly on 0 HP", () => {
+	assert.equal(applyDamage({ hp: 3, str: 10, armor: 0 }, 3).scar, 3);
+	assert.equal(applyDamage({ hp: 3, str: 10, armor: 2 }, 5).scar, 3);
+	assert.equal(applyDamage({ hp: 4, str: 10, armor: 0 }, 3).scar, null);
+	const atZero = applyDamage({ hp: 0, str: 10, armor: 0 }, 1);
+	assert.equal(atZero.scar, null);
+	assert.equal(atZero.criticalSave, true);
+});
+
+test("armor is subtracted first and capped at 3", () => {
+	const capped = applyDamage({ hp: 6, str: 10, armor: 5 }, 5);
+	assert.equal(capped.absorbed, 3);
+	assert.equal(capped.hp, 4);
+	const blocked = applyDamage({ hp: 0, str: 10, armor: 2 }, 1);
+	assert.deepEqual([blocked.absorbed, blocked.str, blocked.scar, blocked.criticalSave], [1, 10, null, false]);
+});
+
+test("STR 0 is death, not a save", () => {
+	const r = applyDamage({ hp: 1, str: 2, armor: 0 }, 9);
+	assert.deepEqual([r.hp, r.str, r.strLost, r.dead, r.criticalSave], [0, 0, 2, true, false]);
 });
