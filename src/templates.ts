@@ -2,7 +2,7 @@ import type { CairnType } from "./types";
 import type { CairnStrings } from "./i18n";
 import { yamlString } from "./utils";
 
-function cairnBodyBlock(type: CairnType, name: string): string {
+export function cairnBodyBlock(type: CairnType, name: string): string {
 	return ["```cairn", `type: ${type}`, `name: ${yamlString(name)}`, "```"].join("\n");
 }
 

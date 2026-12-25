@@ -1,6 +1,7 @@
 import type { CairnType } from "./types";
 import type { Language } from "./settings";
 import type { DamageResult } from "./rules";
+import type { TraitKey } from "./data";
 import type { Quality } from "./values";
 
 export interface CairnStrings {
@@ -174,6 +175,22 @@ export interface CairnStrings {
 		insertedNotice: (name: string) => string;
 	};
 
+	newCharacter: {
+		title: string;
+		reroll: string;
+		name: string;
+		nameNeeded: string;
+		exists: (name: string) => string;
+		attributes: string;
+		noSwap: string;
+		swap: (one: string, other: string) => string;
+		youngest: string;
+		youngestDesc: string;
+		traitsTitle: string;
+		traits: Record<TraitKey, string>;
+		secretOmen: string;
+	};
+
 	settings: {
 		languageName: string;
 		languageDesc: string;
@@ -215,6 +232,7 @@ export interface CairnStrings {
 		randomEntry: string;
 		guardianTools: string;
 		newCharacter: string;
+		rollCharacter: string;
 	};
 
 	notices: {
@@ -419,6 +437,31 @@ export const es: CairnStrings = {
 		insertedNotice: (name) => `Insertado: ${name}`,
 	},
 
+	newCharacter: {
+		title: "Crear personaje",
+		reroll: "Al azar",
+		name: "Nombre",
+		nameNeeded: "Escribe un nombre para el personaje.",
+		exists: (name) => `Ya hay un personaje llamado «${name}».`,
+		attributes: "Características",
+		noSwap: "Sin intercambiar",
+		swap: (one, other) => `Intercambiar ${one} y ${other}`,
+		youngest: "Es el personaje más joven",
+		youngestDesc: "Solo el personaje más joven del grupo tira en la tabla de Presagios.",
+		traitsTitle: "Rasgos",
+		traits: {
+			physique: "Físico",
+			skin: "Piel",
+			hair: "Cabello",
+			face: "Rostro",
+			speech: "Voz",
+			clothing: "Vestimenta",
+			virtue: "Virtud",
+			vice: "Defecto",
+		},
+		secretOmen: "Presagio (en secreto)",
+	},
+
 	settings: {
 		languageName: "Idioma de los datos incorporados",
 		languageDesc:
@@ -474,6 +517,7 @@ export const es: CairnStrings = {
 		randomEntry: "Entrada aleatoria",
 		guardianTools: "Herramientas del Guardián (Destino, Reacción, Clima, Eventos)",
 		newCharacter: "Nueva ficha de personaje",
+		rollCharacter: "Crear personaje con tiradas",
 	},
 
 	notices: {
@@ -678,6 +722,31 @@ export const en: CairnStrings = {
 		insertedNotice: (name) => `Inserted: ${name}`,
 	},
 
+	newCharacter: {
+		title: "Create a character",
+		reroll: "Random",
+		name: "Name",
+		nameNeeded: "Write a name for the character.",
+		exists: (name) => `There is already a character called "${name}".`,
+		attributes: "Attributes",
+		noSwap: "Don't swap",
+		swap: (one, other) => `Swap ${one} and ${other}`,
+		youngest: "This is the youngest character",
+		youngestDesc: "Only the youngest character of the group rolls on the Omens table.",
+		traitsTitle: "Traits",
+		traits: {
+			physique: "Physique",
+			skin: "Skin",
+			hair: "Hair",
+			face: "Face",
+			speech: "Speech",
+			clothing: "Clothing",
+			virtue: "Virtue",
+			vice: "Vice",
+		},
+		secretOmen: "Omen (keep it private)",
+	},
+
 	settings: {
 		languageName: "Built-in data language",
 		languageDesc:
@@ -733,6 +802,7 @@ export const en: CairnStrings = {
 		randomEntry: "Random entry",
 		guardianTools: "Warden tools (Fate, Reaction, Weather, Events)",
 		newCharacter: "New character sheet",
+		rollCharacter: "Roll a new character",
 	},
 
 	notices: {
