@@ -6,12 +6,15 @@
     "des": 14,
     "vol": 8,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "picadura (1d6)"
+      {
+        "name": "picadura",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "Destacamento",
-    "abilities": [],
+    "detachment": true,
     "description": "- Abejas gigantes que construyen colmenas subterráneas. Son extremadamente agresivas y atacan a todo lo que se les acerque.\n- Producen una miel especial que cura 1d6 puntos de daño por quemadura. 3 usos.\n- Cuando las abejas infligen daño por quemadura, sus aguijones quedan clavados en el objetivo, infligiendo 1d4 puntos de daño cada ronda hasta que se extraigan."
   },
   {
@@ -21,12 +24,15 @@
     "des": 12,
     "vol": 15,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "puños (1d4+1d4)"
+      {
+        "name": "puños",
+        "dice": [
+          "1d4",
+          "1d4"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Seres inteligentes creados por un poderoso mago. Son totalmente invisibles y silenciosos.\n- Sus ataques infligen daño directo de FUE (restando la Armadura)."
   },
   {
@@ -38,10 +44,13 @@
     "pg": 4,
     "armor": 1,
     "attacks": [
-      "daga ceremonial (1d6)"
+      {
+        "name": "daga ceremonial",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Siervos sagrados vinculados a una deidad concreta. Suelen viajar en grupos de cuatro o más.\n- Llevan consigo un símbolo sagrado (Proteger una vez al día)."
   },
   {
@@ -51,11 +60,14 @@
     "des": 13,
     "vol": 5,
     "pg": 4,
-    "armor": "",
     "attacks": [
-      "cornada (1d8)"
+      {
+        "name": "cornada",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: embiste a sus víctimas y les arranca las entrañas."
     ],
@@ -68,12 +80,14 @@
     "des": 12,
     "vol": 15,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "mordisco (1d8)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Arañas gigantes con un caparazón de color negro verdoso y cerebros de gran tamaño. Pueden adoptar forma humana a voluntad.\n- Llevan a cabo sus investigaciones mágicas en cavernas oscuras y llenas de telarañas. Llevan consigo en todo momento los libros de hechizos Encanto y Mando.\n- El daño por fuego contra las Araneas tiene ventaja."
   },
   {
@@ -83,11 +97,15 @@
     "des": 12,
     "vol": 14,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "garras (1d6+1d6)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Canto: Cualquiera que se encuentre cerca debe superar una tirada de VOL o quedará cautivado por su voz, siguiendo a la arpía y defendiéndola de cualquier amenaza."
     ],
@@ -100,11 +118,15 @@
     "des": 12,
     "vol": 18,
     "pg": 12,
-    "armor": "",
     "attacks": [
-      "tentáculos (1d6, estallido)"
+      {
+        "name": "tentáculos",
+        "dice": [
+          "1d6"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "",
     "abilities": [
       "Explosión Mental: Los objetivos cercanos deben superar una tirada de VOL o perder 1d4 puntos de VOL y quedar paralizados.",
       "Daño Crítico: Un tentáculo arranca el cerebro de la víctima de su cráneo."
@@ -120,9 +142,20 @@
     "pg": 4,
     "armor": 1,
     "attacks": [
-      "espada corta (1d6) o arco corto (1d6)"
+      {
+        "name": "espada corta",
+        "dice": [
+          "1d6"
+        ]
+      },
+      {
+        "name": "arco corto",
+        "dice": [
+          "1d6"
+        ],
+        "or": true
+      }
     ],
-    "moral": "",
     "abilities": [
       "Leales: al realizar una tirada de Moral, se utiliza la VOL del líder (13). Si el líder muere, los demás huirán."
     ],
@@ -135,11 +168,14 @@
     "des": 12,
     "vol": 15,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "toque fantasmal (1d8)"
+      {
+        "name": "toque fantasmal",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Lamento: Cualquiera que se encuentre al alcance del oído debe realizar una tirada de salvación de VOL o quedará inconsciente."
     ],
@@ -154,9 +190,13 @@
     "pg": 10,
     "armor": 1,
     "attacks": [
-      "mordisco (1d10)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Mirada: un objetivo que se encuentre frente al basilisco se petrifica lentamente de abajo hacia arriba y queda completamente inmovilizado al cabo de tres asaltos. Se puede elaborar un antídoto a partir de las mollejas del basilisco. El reflejo de la criatura es inofensivo."
     ],
@@ -169,9 +209,6 @@
     "des": 17,
     "vol": 13,
     "pg": 3,
-    "armor": "",
-    "attacks": [],
-    "moral": "",
     "abilities": [
       "Magia: el boggart puede dar vida a los objetos, sembrar la confusión, crear disfraces mágicos, usar la telequinesis y teletransportarse."
     ],
@@ -184,11 +221,15 @@
     "des": 15,
     "vol": 14,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "garras largas (1d6+1d6)"
+      {
+        "name": "garras largas",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Mirada Espantosa: el objetivo queda paralizado por el miedo (su PG cae a 0). Debe superar una tirada de salvación de VOL cada ronda para romper el hechizo."
     ],
@@ -201,12 +242,14 @@
     "des": 16,
     "vol": 14,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "dedos-tubérculos (1d6)"
+      {
+        "name": "dedos-tubérculos",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Son excelentes excavadores que se esconden bajo tierra cerca del agua. Mueven pequeñas frondas en el aire a modo de señuelo.\n- En la superficie, tienen un aspecto vagamente humanoide, con el rostro de un tocón de árbol podrido.\n- Intercambian minerales raros por un «cadáver fresco» de cualquier tipo."
   },
   {
@@ -216,12 +259,15 @@
     "des": 11,
     "vol": 16,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "talones (1d8+1d8)"
+      {
+        "name": "talones",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Horribles ancianas que habitan en bosques muertos, pantanos y ciénagas.\n- Llevan tres de los siguientes libros de hechizos: Ojo Arcano, Disfraz, Nube de Niebla, Identificar Propietario, Forma de Humo."
   },
   {
@@ -233,10 +279,13 @@
     "pg": 8,
     "armor": 1,
     "attacks": [
-      "garrote (1d8)"
+      {
+        "name": "garrote",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Criaturas grandes, parecidas a los goblins y cubiertas de pelaje.\n- Prefieren el sigilo y el engaño para obtener ventaja.\n- A menudo dirigen grupos de criaturas similares (normalmente goblins)."
   },
   {
@@ -248,10 +297,14 @@
     "pg": 4,
     "armor": 2,
     "attacks": [
-      "tentáculos (1d8+1d8)"
+      {
+        "name": "tentáculos",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Caracoles gigantes acorazados con tentáculos pesados y en forma de maza.\n- Algunas especies tienen conchas de colores que pueden reflejar los ataques mágicos."
   },
   {
@@ -263,10 +316,20 @@
     "pg": 6,
     "armor": 1,
     "attacks": [
-      "lanza (1d8) o arco corto (1d6)"
+      {
+        "name": "lanza",
+        "dice": [
+          "1d8"
+        ]
+      },
+      {
+        "name": "arco corto",
+        "dice": [
+          "1d6"
+        ],
+        "or": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Criaturas con la parte inferior del cuerpo y las patas de un caballo, pero con la parte superior del cuerpo humanoide.\n- Rara vez se les ve solos, ya que prefieren la compañía de los de su propia especie."
   },
   {
@@ -276,13 +339,21 @@
     "des": 15,
     "vol": 9,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "mordisco (1d8)",
-      "soplo de fuego (1d6, estallido)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      },
+      {
+        "name": "soplo de fuego",
+        "dice": [
+          "1d6"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Perros monstruosos e inteligentes que habitan cerca de los volcanes.\n- Inmunizados al daño por fuego y calor. Son tan calientes que pueden derretir el hierro con solo morderlo."
   },
   {
@@ -294,10 +365,15 @@
     "pg": 8,
     "armor": 3,
     "attacks": [
-      "brazos afilados (1d8+1d8)"
+      {
+        "name": "brazos afilados",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "Destacamento",
-    "abilities": [],
+    "detachment": true,
     "description": "- Gigantescas criaturas de cuatro brazos, hechas de hueso y magia.\n- Guardianes sin conciencia que están siempre listos para atacar a cualquier criatura que no sea su creador."
   },
   {
@@ -309,9 +385,14 @@
     "pg": 12,
     "armor": 2,
     "attacks": [
-      "mordisco (1d12)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d12"
+        ]
+      }
     ],
-    "moral": "Destacamento",
+    "detachment": true,
     "abilities": [
       "Gas Cloro: Cualquier persona que se encuentre cerca debe realizar una tirada de salvación de DES para escapar de su alcance; de lo contrario, pierde 1d4 puntos de FUE y queda exhausto."
     ],
@@ -324,11 +405,14 @@
     "des": 12,
     "vol": 14,
     "pg": 4,
-    "armor": "",
     "attacks": [
-      "brazos entrelazados (1d6)"
+      {
+        "name": "brazos entrelazados",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Desorientar: el objetivo se desorienta y se aleja cada vez más del árbol anfitrión. Tirada de salvación de VOL una vez por ronda para liberarse."
     ],
@@ -341,11 +425,14 @@
     "des": 16,
     "vol": 4,
     "pg": 14,
-    "armor": "",
     "attacks": [
-      "rociar (1d8)"
+      {
+        "name": "rociar",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo queda envuelto por el agua y se ahoga en tres turnos."
     ],
@@ -360,10 +447,13 @@
     "pg": 14,
     "armor": 1,
     "attacks": [
-      "daga carámbano (1d6)"
+      {
+        "name": "daga carámbano",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Hermosos, amorales y longevos.\n- Resistentes a la mayoría de las formas de magia.\n- Pueden lanzar los siguientes hechizos a voluntad: Sueño, Teletransporte, Detectar magia."
   },
   {
@@ -373,11 +463,15 @@
     "des": 12,
     "vol": 2,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "enredaderas (1d4, estallido)"
+      {
+        "name": "enredaderas",
+        "dice": [
+          "1d4"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño crítico: el objetivo queda suspendido en el aire, donde muere asfixiado en pocos minutos."
     ],
@@ -392,9 +486,14 @@
     "pg": 8,
     "armor": 1,
     "attacks": [
-      "garras (1d10+1d10)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d10",
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el veneno del aguijón licúa las entrañas del objetivo, lo que provoca un daño adicional de 1d8 a la FUE. La pérdida de FUE es permanente."
     ],
@@ -407,12 +506,22 @@
     "des": 13,
     "vol": 18,
     "pg": 18,
-    "armor": "",
     "attacks": [
-      "garras (1d8+1d8, estallido)",
-      "pico (1d10)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d8",
+          "1d8"
+        ],
+        "blast": true
+      },
+      {
+        "name": "pico",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Rugido: cualquiera que lo oiga debe superar una tirada de VOL o huir aterrorizado."
     ],
@@ -427,10 +536,20 @@
     "pg": 5,
     "armor": 1,
     "attacks": [
-      "Espada oxidada (1d6) o arco (1d6)"
+      {
+        "name": "Espada oxidada",
+        "dice": [
+          "1d6"
+        ]
+      },
+      {
+        "name": "arco",
+        "dice": [
+          "1d6"
+        ],
+        "or": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Suelen estar al servicio de un amo o un nigromante, a menudo en grupos de tres o más.\n- Se les encuentra vestidos con lo que llevaban puesto en el momento de su muerte.\n- Si se mata a un esqueleto y sus huesos no se dispersan, vuelve a formarse."
   },
   {
@@ -440,12 +559,14 @@
     "des": 8,
     "vol": 6,
     "pg": 10,
-    "armor": "",
     "attacks": [
-      "garrote (1d10)"
+      {
+        "name": "garrote",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Los gigantes de dos cabezas. Prefieren las cuevas y las chozas subterráneas.\n- No se les puede pillar por sorpresa."
   },
   {
@@ -455,11 +576,14 @@
     "des": 12,
     "vol": 15,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "drenaje de vida (1d6)"
+      {
+        "name": "drenaje de vida",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo debe superar una tirada de Voluntad o quedará poseído, actuando únicamente según los caprichos del fantasma."
     ],
@@ -472,10 +596,6 @@
     "des": 17,
     "vol": 12,
     "pg": 3,
-    "armor": "",
-    "attacks": [],
-    "moral": "",
-    "abilities": [],
     "description": "- Espíritus nocturnos de llama fría, que suelen encontrarse en bosques frondosos, marismas y pantanos.\n- Se sabe que desvían a los viajeros, los llevan hasta un cadáver o los devuelven a casa."
   },
   {
@@ -485,12 +605,15 @@
     "des": 13,
     "vol": 12,
     "pg": 4,
-    "armor": "",
     "attacks": [
-      "talones (1d10+1d10)"
+      {
+        "name": "talones",
+        "dice": [
+          "1d10",
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Espíritus inteligentes, parecidos a halcones y de llama pura, que habitan en desiertos aislados y altas montañas.\n- Si se les mata, explotan en una llamarada. Renacen de sus cenizas 1d3 días después.\n- Sus plumas son muy codiciadas por sus propiedades curativas."
   },
   {
@@ -500,11 +623,15 @@
     "des": 14,
     "vol": 5,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "garras (1d6+1d6)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: El gato nocturno comienza a devorar al objetivo (1d4 de daño FUE) mientras aún está vivo."
     ],
@@ -519,10 +646,14 @@
     "pg": 12,
     "armor": 1,
     "attacks": [
-      "maza (1d10)"
+      {
+        "name": "maza",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "Destacamento",
-    "abilities": [],
+    "detachment": true,
     "description": "- Gigantes imponentes de piel blanca que viven en castillos en lo alto de las montañas.\n- Los ataques con proyectiles contra ellos estarán en desventaja debido a los fuertes vientos que los rodean."
   },
   {
@@ -534,9 +665,14 @@
     "pg": 18,
     "armor": 2,
     "attacks": [
-      "espadón (1d12)"
+      {
+        "name": "espadón",
+        "dice": [
+          "1d12"
+        ]
+      }
     ],
-    "moral": "Destacamento",
+    "detachment": true,
     "abilities": [
       "Trueno: Inflige 4 puntos de daño FUE a un solo objetivo. Los objetivos que lleven armadura metálica reciben el doble de daño."
     ],
@@ -551,10 +687,13 @@
     "pg": 6,
     "armor": 1,
     "attacks": [
-      "lanza (1d8)"
+      {
+        "name": "lanza",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Hienas humanoides feroces, fruto de experimentos arcanos realizados hace mucho tiempo.\n- Son guerreros letales que atacan en manada (como destacamento) o por su cuenta."
   },
   {
@@ -564,12 +703,21 @@
     "des": 12,
     "vol": 8,
     "pg": 4,
-    "armor": "",
     "attacks": [
-      "daga (1d6) o honda (1d6)"
+      {
+        "name": "daga",
+        "dice": [
+          "1d6"
+        ]
+      },
+      {
+        "name": "honda",
+        "dice": [
+          "1d6"
+        ],
+        "or": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Pequeños humanoides grotescos con una piel de tonos terrosos: verde, marrón y gris.\n- Evitan el combate y solo atacan cuando les resulta ventajoso, utilizando tácticas de golpear y huir.\n- A veces se les ve montados en lobos gigantes."
   },
   {
@@ -579,12 +727,14 @@
     "des": 14,
     "vol": 8,
     "pg": 4,
-    "armor": "",
     "attacks": [
-      "lanza (1d6)"
+      {
+        "name": "lanza",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Evitan el combate a menos que tengan ventaja (por ejemplo, si son más).\n- Defienden sus botines a muerte.\n- Los goblins raíz valoran mucho los libros de hechizos y siempre están dispuestos a intercambiarlos."
   },
   {
@@ -594,11 +744,15 @@
     "des": 12,
     "vol": 8,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "dos hoces (1d6+1d6)"
+      {
+        "name": "dos hoces",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo es destripado, y el chorro de su sangre restaura la pérdida de FUE sufrida por el Gorro Rojo."
     ],
@@ -611,11 +765,16 @@
     "des": 15,
     "vol": 12,
     "pg": 7,
-    "armor": "",
     "attacks": [
-      "garras (1d6+1d6)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "Destacamento",
+    "detachment": true,
     "abilities": [
       "Daño Crítico: Desgarra la carne y los huesos de su víctima con su pico afilado como una navaja."
     ],
@@ -628,12 +787,15 @@
     "des": 11,
     "vol": 14,
     "pg": 12,
-    "armor": "",
     "attacks": [
-      "garras etéreas (1d8+1d8)"
+      {
+        "name": "garras etéreas",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Esqueletos animados vestidos con túnicas ondeantes. Sus cuencas oculares son de un rojo hipnótico. Defienden criptas y tumbas, pero no atacan si no se les molesta.\n- Los ataques no mágicos contra ellos serán en desventaja.\n- Pueden teletransportar a cualquier objetivo que tengan a la vista a una sala aleatoria cercana."
   },
   {
@@ -643,11 +805,14 @@
     "des": 14,
     "vol": 13,
     "pg": 11,
-    "armor": "",
     "attacks": [
-      "aguijón (1d10)"
+      {
+        "name": "aguijón",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: la víctima queda empalada e inmovilizada. A continuación, el guiverno le arranca la cabeza de un mordisco."
     ],
@@ -662,9 +827,14 @@
     "pg": 18,
     "armor": 1,
     "attacks": [
-      "mordisco (1d12)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d12"
+        ]
+      }
     ],
-    "moral": "Destacamento",
+    "detachment": true,
     "abilities": [
       "Daño Crítico: El objetivo es devorado y sufre 1d8 puntos de daño FUE por el ácido del estómago del gusano."
     ],
@@ -679,10 +849,14 @@
     "pg": 8,
     "armor": 3,
     "attacks": [
-      "garras (1d8+1d8)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Estatuas mágicas de movimiento lento que representan a monstruosas criaturas aladas, y que suelen emplearse como guardias o perros de guardia.\n- Merodean por las noches, pero temen al día, cuando la luz del sol las paraliza.\n- Son inmunes a los encantamientos y al sueño mágico."
   },
   {
@@ -694,10 +868,15 @@
     "pg": 12,
     "armor": 2,
     "attacks": [
-      "mordisco (1d12, estallido)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d12"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "Destacamento",
-    "abilities": [],
+    "detachment": true,
     "description": "- Grandes reptiles con nueve cabezas serpentinas. Es muy difícil zafarse de ellos una vez que detectan a su presa.\n- Al recibir daño crítico, la hidra pierde una cabeza. A continuación, sigue luchando hasta que no le queda ninguna cabeza."
   },
   {
@@ -709,10 +888,13 @@
     "pg": 6,
     "armor": 2,
     "attacks": [
-      "maza (1d8)"
+      {
+        "name": "maza",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Parientes grandes y fornidos de los duendes. Viven en fortalezas subterráneas hasta que se les convoca a la guerra.\n- Superan automáticamente las tiradas de moral si hay un comandante presente.\n- Están entrenados para luchar en equipo. El daño infligido tiene ventaja si un aliado también está enfrentándose al mismo enemigo."
   },
   {
@@ -722,12 +904,21 @@
     "des": 14,
     "vol": 6,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "garras (1d6+1d6)",
-      "mordisco (1d8)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      },
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo contrae la licantropía y se transforma en hombre lobo en la próxima luna llena."
     ],
@@ -740,11 +931,14 @@
     "des": 12,
     "vol": 14,
     "pg": 12,
-    "armor": "",
     "attacks": [
-      "bastón de ley (1d8)"
+      {
+        "name": "bastón de ley",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Los Vigilantes del Bosque: una secta que obtiene su poder de las líneas ley, las piedras rúnicas y elementos similares.",
       "Daño Crítico: absorbe una parte del alma de la víctima (1d4 de daño a la VOL)"
@@ -760,10 +954,20 @@
     "pg": 6,
     "armor": 1,
     "attacks": [
-      "mordisco (1d10)",
-      "chorro de ácido (1d8, estallido)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      },
+      {
+        "name": "chorro de ácido",
+        "dice": [
+          "1d8"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo pierde una extremidad. Tira 1d6. 1: cabeza; 2-4: pierna; 5-6: brazo."
     ],
@@ -776,13 +980,20 @@
     "des": 13,
     "vol": 4,
     "pg": 3,
-    "armor": "",
     "attacks": [
-      "mordisco (1d6)",
-      "lanza (1d8)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d6"
+        ]
+      },
+      {
+        "name": "lanza",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Humanoides sin pelo, con rasgos caninos y piel escamosa. Ven perfectamente en la oscuridad, pero la luz solar directa les causa daño.\n- Utilizan trampas y emboscadas para derrotar a sus oponentes. A menudo actúan al servicio de criaturas más poderosas."
   },
   {
@@ -792,11 +1003,14 @@
     "des": 12,
     "vol": 16,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "mordisco con fuerza (1d8)"
+      {
+        "name": "mordisco con fuerza",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: El objetivo sufre 1d6 puntos de daño a la VOL a medida que su espíritu se va agotando lentamente. A continuación, queda cautivado por la lamia, obedeciendo todas sus órdenes mientras se encuentre en su presencia."
     ],
@@ -809,12 +1023,14 @@
     "des": 12,
     "vol": 3,
     "pg": 2,
-    "armor": "",
     "attacks": [
-      "mordisco (1d6)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Grillos herbívoros gigantes que habitan en cuevas. Son inmunes a la mayoría de los venenos.\n- Su coloración natural les permite camuflarse entre las rocas. Emiten chillidos estridentes cuando se sienten amenazados."
   },
   {
@@ -826,10 +1042,13 @@
     "pg": 14,
     "armor": 1,
     "attacks": [
-      "daga del alma (1d8)"
+      {
+        "name": "daga del alma",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Poderosos hechiceros que pagaron el precio más alto por la inmortalidad: su propia vida. Ahora, su sed de poder no conoce límites.\n- Mantienen su no-vida vinculándose a un artefacto terrenal, que suele estar protegido por al menos 1d6 otros sirvientes no-muertos.\n- Llevan hasta seis de los siguientes libros de hechizos: Animar objeto, Ojo arcano, Ensordecer, Desmontar, Muro elemental, Frenesí, Puerta, Levitar, Odio, Identificar propietario, Llamar a la puerta, Pacificar, Resucitar muertos, Resucitar espíritus, Escudo, Dormir, Forma de humo, Telequinesis, Telepatía, Teletransporte, Visión, Marca de mago."
   },
   {
@@ -839,12 +1058,14 @@
     "des": 14,
     "vol": 8,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "mordisco (1d8)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Grandes caninos que habitan principalmente en bosques o en la tundra.\n- Se pueden adiestrar con esfuerzo si se capturan cuando son jóvenes."
   },
   {
@@ -856,9 +1077,13 @@
     "pg": 8,
     "armor": 1,
     "attacks": [
-      "toque devorador (1d8)"
+      {
+        "name": "toque devorador",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo queda envuelto y sufre 1d6 puntos de daño FUE por ronda hasta que es devorado."
     ],
@@ -871,12 +1096,21 @@
     "des": 14,
     "vol": 12,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "garras (1d6+1d6)",
-      "púa en la cola (1d8)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      },
+      {
+        "name": "púa en la cola",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: El objetivo queda exhausto hasta que duerma bien por la noche. Hasta entonces, actúa de forma grosera, egoísta y cruel (o aún más, si esa ya es su naturaleza)."
     ],
@@ -891,11 +1125,19 @@
     "pg": 12,
     "armor": 1,
     "attacks": [
-      "hacha a dos manos (1d10)",
-      "carga (1d12)"
+      {
+        "name": "hacha a dos manos",
+        "dice": [
+          "1d10"
+        ]
+      },
+      {
+        "name": "carga",
+        "dice": [
+          "1d12"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Humanoides de gran tamaño (normalmente machos) con cabeza de toro. Habitan en laberintos o mazmorras.\n- Rastreadores extraordinarios con un excelente olfato y gran habilidad para orientarse."
   },
   {
@@ -905,11 +1147,14 @@
     "des": 8,
     "vol": 6,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "toque necrótico (1d10)"
+      {
+        "name": "toque necrótico",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: El objetivo queda infectado con la podredumbre de la momia y no puede recuperar FUE hasta que sea curado por un sanador especializado. El objetivo también queda exhausto."
     ],
@@ -922,11 +1167,14 @@
     "des": 13,
     "vol": 5,
     "pg": 5,
-    "armor": "",
     "attacks": [
-      "mordisco (1d6)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño crítico: las armaduras metálicas se oxidan y se convierten en un peso inútil."
     ],
@@ -941,10 +1189,13 @@
     "pg": 9,
     "armor": 2,
     "attacks": [
-      "mordisco (1d8)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Miméticos maliciosos que adoptan la forma de objetos inanimados que suelen encontrarse en las mazmorras.\n- Permanecen inmóviles mientras están camuflados, lo que sorprende a cualquiera que se acerque.\n- La saliva del mimético es extremadamente pegajosa y difícil de eliminar. Los alquimistas pagan hasta 150 po por el frasco más pequeño."
   },
   {
@@ -956,10 +1207,19 @@
     "pg": 6,
     "armor": 1,
     "attacks": [
-      "espada (1d6)",
-      "mordisco (1d10)"
+      {
+        "name": "espada",
+        "dice": [
+          "1d6"
+        ]
+      },
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Mirada: cualquier objetivo que se encuentre frente a un naga queda hipnotizado y se somete a su voluntad. No se puede obligar a sus víctimas a cometer actos violentos."
     ],
@@ -972,11 +1232,15 @@
     "des": 8,
     "vol": 3,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "garras alargadas (1d6+1d6)"
+      {
+        "name": "garras alargadas",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño crítico: el objetivo queda exhausto debido a su herida necrótica y muere en 1d4 días a menos que sea atendido por un sacerdote o un sanador experto. Si no se quema el cadáver, este resucitará más tarde como un necrófago."
     ],
@@ -991,10 +1255,13 @@
     "pg": 6,
     "armor": 1,
     "attacks": [
-      "garrote (1d10)"
+      {
+        "name": "garrote",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Bestias enormes y glotonas, de mal carácter y escasa inteligencia.\n- Se dejan impresionar fácilmente por los objetos brillantes, y guardan sacos de oro y tesoros en sus guaridas."
   },
   {
@@ -1004,12 +1271,14 @@
     "des": 8,
     "vol": 16,
     "pg": 15,
-    "armor": "",
     "attacks": [
-      "mordisco (1d8)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Esferas flotantes con bocas enormes, ojos gigantes y varios ojos pequeños situados en largos tallos.\n- Son muy inteligentes, tremendamente codiciosos y están completamente locos.\n- Pueden lanzar los siguientes hechizos a voluntad: Encanto, Fobia, Telequinesis, Sueño, Barajar, Visión. La magia que se utilice contra ellos requiere una tirada de salvación de Voluntad; de lo contrario, se esfuma."
   },
   {
@@ -1019,11 +1288,15 @@
     "des": 13,
     "vol": 5,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "garras (1d8+1d8)"
+      {
+        "name": "garras",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: muerde al objetivo y le inflige un daño adicional de 1d6 FUE. El objetivo se desangra muy rápidamente."
     ],
@@ -1036,12 +1309,21 @@
     "des": 12,
     "vol": 5,
     "pg": 9,
-    "armor": "",
     "attacks": [
-      "pico (1d10)",
-      "garras (1d8+1d8)"
+      {
+        "name": "pico",
+        "dice": [
+          "1d10"
+        ]
+      },
+      {
+        "name": "garras",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: una pieza de la armadura se desgarra y queda destruida."
     ],
@@ -1054,13 +1336,22 @@
     "des": 16,
     "vol": 12,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "tentáculos (1d8+1d8, estallido)",
-      "mordisco (1d10)"
+      {
+        "name": "tentáculos",
+        "dice": [
+          "1d8",
+          "1d8"
+        ],
+        "blast": true
+      },
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Depredadores grotescos parecidos a panteras, con largos tentáculos afilados como cuchillas que les crecen en la espalda.\n- Resistentes a los ataques mágicos. El lanzador debe superar una tirada de salvación de VOL para que el efecto tenga éxito.\n- Pueden teletransportarse a corta distancia a voluntad. Odian a los Perros Parpadeantes."
   },
   {
@@ -1070,12 +1361,14 @@
     "des": 14,
     "vol": 5,
     "pg": 5,
-    "armor": "",
     "attacks": [
-      "mordisco (1d6)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Perros teletransportadores al servicio de un poderoso amo.\n- Pueden desvanecerse de la realidad a voluntad. Los ataques cuerpo a cuerpo contra estarán es desventaja."
   },
   {
@@ -1085,12 +1378,15 @@
     "des": 12,
     "vol": 8,
     "pg": 8,
-    "armor": "",
     "attacks": [
-      "pezuñas llameantes (1d8+1d8)"
+      {
+        "name": "pezuñas llameantes",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Caballos inteligentes y demoníacos con ojos como carbones ardientes, fosas nasales humeantes y pezuñas llameantes.\n- Los ataques cuerpo a cuerpo contra la Pesadilla serán con desventaja por las densas nubes de humo que genera."
   },
   {
@@ -1100,10 +1396,6 @@
     "des": 15,
     "vol": 13,
     "pg": 3,
-    "armor": "",
-    "attacks": [],
-    "moral": "",
-    "abilities": [],
     "description": "- Pequeños humanoides con alas de insecto. Son invisibles por naturaleza.\n- Pueden lanzar los hechizos Sueño y Mascarada a voluntad."
   },
   {
@@ -1113,11 +1405,15 @@
     "des": 8,
     "vol": 13,
     "pg": 9,
-    "armor": "",
     "attacks": [
-      "inmundicia (1d6+1d6)"
+      {
+        "name": "inmundicia",
+        "dice": [
+          "1d6",
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Encantamiento: el objetivo obedece todas las órdenes del cerdo hasta que muere. Tirada de salvación de VOL una vez por ronda para liberarse."
     ],
@@ -1132,10 +1428,13 @@
     "pg": 5,
     "armor": 1,
     "attacks": [
-      "lanza de hueso (1d8)"
+      {
+        "name": "lanza de hueso",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Humanoides anfibios que viven en grandes tribus cerca de pantanos y selvas.\n- Fabrican sus armaduras y armas con los huesos de sus presas. Comen de todo, incluidos los humanoides."
   },
   {
@@ -1147,10 +1446,13 @@
     "pg": 12,
     "armor": 2,
     "attacks": [
-      "mordisco (1d10)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Construcciones inmóviles que suelen utilizarse como guardianes de grandes tumbas o artefactos.\n- No se dejan influir por las técnicas de persuasión habituales, pero les encanta un buen hueso."
   },
   {
@@ -1160,11 +1462,15 @@
     "des": 18,
     "vol": 14,
     "pg": 14,
-    "armor": "",
     "attacks": [
-      "toque drenante (1d6, ignora la armadura)"
+      {
+        "name": "toque drenante",
+        "dice": [
+          "1d6"
+        ],
+        "ignoresArmor": true
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo pierde 1d4 puntos de FUE. Si su FUE se reduce a 0, también se convierte en una sombra."
     ],
@@ -1179,10 +1485,14 @@
     "pg": 18,
     "armor": 3,
     "attacks": [
-      "espada ligera (1d12)"
+      {
+        "name": "espada ligera",
+        "dice": [
+          "1d12"
+        ]
+      }
     ],
-    "moral": "Destacamento",
-    "abilities": [],
+    "detachment": true,
     "description": "- Gigantes míticos y humanoides de una belleza radiante y cuerpos poderosamente atléticos. De carácter benévolo, pero propensos a la megalomanía.\n- Son originarios de otros planos de existencia, pero a veces tienen bastiones en el mundo mortal.\n- Pueden levitar, cambiar de forma y moldear los elementos a voluntad."
   },
   {
@@ -1192,12 +1502,14 @@
     "des": 15,
     "vol": 12,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "tridente (1d8)"
+      {
+        "name": "tridente",
+        "dice": [
+          "1d8"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Humanoides acuáticos de piel plateada, cabello azul verdoso y piernas escamosas que terminan en aletas. Habitan en aguas cálidas cercanas a la costa.\n- Viven en hermosos castillos esculpidos en roca marina y coral. Dirigen enormes bancos de peces tanto para protegerse como para alimentarse."
   },
   {
@@ -1209,11 +1521,19 @@
     "pg": 14,
     "armor": 1,
     "attacks": [
-      "garra (1d8)",
-      "garrote (1d10)"
+      {
+        "name": "garra",
+        "dice": [
+          "1d8"
+        ]
+      },
+      {
+        "name": "garrote",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Humanoides gigantes y verrugosos, hechos de carne y corteza. Habitan bajo tierra o en bosques profundos, así como en las ruinas de las viviendas de sus antiguas víctimas. Son carnívoros.\n- Cuando recibe un daño crítico, un troll seguirá luchando, a pesar de la pérdida de carne y extremidades. Solo cuando su FUE es 0 se considera que ha muerto de verdad. A menos que su cabeza sea rociada con ácido, fuego o magia poderosa, se regenerará por completo en un plazo de 1d4 días."
   },
   {
@@ -1223,12 +1543,20 @@
     "des": 12,
     "vol": 7,
     "pg": 10,
-    "armor": "",
     "attacks": [
-      "mordisco (1d8)",
-      "garrote (1d10)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d8"
+        ]
+      },
+      {
+        "name": "garrote",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: De las heridas del objetivo comienzan a brotar musgo y ramitas."
     ],
@@ -1243,9 +1571,13 @@
     "pg": 12,
     "armor": 3,
     "attacks": [
-      "espada larga (1d10)"
+      {
+        "name": "espada larga",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: en caso de fallo, cualquier pérdida de FUE es permanente."
     ],
@@ -1258,11 +1590,16 @@
     "des": 6,
     "vol": 8,
     "pg": 9,
-    "armor": "",
     "attacks": [
-      "enredaderas (1d8+1d8)"
+      {
+        "name": "enredaderas",
+        "dice": [
+          "1d8",
+          "1d8"
+        ]
+      }
     ],
-    "moral": "Destacamento",
+    "detachment": true,
     "abilities": [
       "Daño Crítico: el objetivo es devorado entero y arrastrado."
     ],
@@ -1275,12 +1612,15 @@
     "des": 12,
     "vol": 14,
     "pg": 6,
-    "armor": "",
     "attacks": [
-      "cuerno (1d10, ignora la armadura)"
+      {
+        "name": "cuerno",
+        "dice": [
+          "1d10"
+        ],
+        "ignoresArmor": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Caballos mágicos con un único cuerno largo en la frente. Tímidos, pero orgullosos y testarudos, se les considera seres divinos.\n- Su crin vale una pequeña fortuna debido a sus poderosas propiedades curativas."
   },
   {
@@ -1292,9 +1632,13 @@
     "pg": 12,
     "armor": 1,
     "attacks": [
-      "mordisco (1d10)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d10"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Regeneración: un vampiro herido recupera 6 PG cuando muerde a un objetivo que tenga sangre. Si muere, se convierte en una nube de gas y se retira a su ataúd, reformándose al caer la noche siguiente. Solo puede morir si se expone a la luz del sol o si se destruye el ataúd.",
       "Daño Crítico: El vampiro drena la esencia del objetivo, infligiendo 1d12 de daño a VOL. Si el objetivo llega a 0 VOL de esta forma, muere y resucita como un esclavo del vampiro."
@@ -1308,11 +1652,14 @@
     "des": 12,
     "vol": 3,
     "pg": 3,
-    "armor": "",
     "attacks": [
-      "mordisco (1d6)"
+      {
+        "name": "mordisco",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo queda envenenado y muere en 1d12 horas si no recibe un antídoto."
     ],
@@ -1325,11 +1672,14 @@
     "des": 6,
     "vol": 3,
     "pg": 2,
-    "armor": "",
     "attacks": [
-      "uñas afiladas (1d6)"
+      {
+        "name": "uñas afiladas",
+        "dice": [
+          "1d6"
+        ]
+      }
     ],
-    "moral": "",
     "abilities": [
       "Daño Crítico: el objetivo resulta infectado y queda exhausto. Sin la ayuda de un especialista o un sanador, se convertirá en zombi en 1d4 días. Creando Monstruos Resumen Para crear un monstruo único, sigue estos pasos:",
       "Apariencia: Encogido + Caparazón",
@@ -1348,10 +1698,15 @@
     "pg": 10,
     "armor": 3,
     "attacks": [
-      "raíces (1d8+1d8, estallido)"
+      {
+        "name": "raíces",
+        "dice": [
+          "1d8",
+          "1d8"
+        ],
+        "blast": true
+      }
     ],
-    "moral": "",
-    "abilities": [],
     "description": "- Árboles sensibles y bípedos con un rostro vagamente humanoide en el tronco.\n- Hablan despacio y con solemnidad, con una voz grave. Son intemporales y viven miles de años."
   }
 ]

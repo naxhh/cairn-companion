@@ -4,12 +4,45 @@
     "name": "Aurifex",
     "description": "You are an artisan of the arcane, a smith of subtle forces. In the crucible of your workshop, the laws that govern this world are warped to suit your needs.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Lantern",
-      "Oil Can (6 uses)",
-      "Needle-knife (1d6)",
-      "Protective Gloves (petty)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "needle-knife",
+        "name": "Needle-knife",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "protective-gloves",
+        "name": "Protective Gloves",
+        "quality": [
+          "petty"
+        ]
+      }
     ]
   },
   {
@@ -17,13 +50,58 @@
     "name": "Barber-Surgeon",
     "description": "You walk the line between healer and harrower, knowing the frailty of the flesh but also the secrets that lie within. With the right tools, life and death are merely words.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Bonesaw (1d6)",
-      "Bandages (3 uses)",
-      "Leech (restores 1 STR, 3 uses)",
-      "Stained Medical Finery (petty)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "bonesaw",
+        "name": "Bonesaw",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "bandages",
+        "name": "Bandages",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "leech",
+        "name": "Leech",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        },
+        "note": "restores 1 STR"
+      },
+      {
+        "id": "stained-medical-finery",
+        "name": "Stained Medical Finery",
+        "quality": [
+          "petty"
+        ]
+      }
     ]
   },
   {
@@ -31,13 +109,52 @@
     "name": "Beast Handler",
     "description": "You alone can walk among the creatures of the wild, fearless and in control. You share a connection with animals that others can only dream of... so long as you don't become their snack.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Leather Whip (1d6)",
-      "Soporific Darts (STR save or fall asleep, 6 uses)",
-      "Lure",
-      "Rope (25ft)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "leather-whip",
+        "name": "Leather Whip",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "soporific-darts",
+        "name": "Soporific Darts",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        },
+        "note": "STR save or fall asleep"
+      },
+      {
+        "id": "lure",
+        "name": "Lure"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "note": "25ft"
+      }
     ]
   },
   {
@@ -45,12 +162,43 @@
     "name": "Bonekeeper",
     "description": "You are a shepherd to the departed. You listen to the final whispers of the dead as they descend into the cold, unyielding earth. You know that to fully celebrate the gift of life, we must honor its finale as well.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Lantern",
-      "Oil Can (6 uses)",
-      "Stake (1d6)",
-      "Chains (10ft)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "stake",
+        "name": "Stake",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "chain",
+        "name": "Chains",
+        "note": "10ft"
+      }
     ]
   },
   {
@@ -58,13 +206,56 @@
     "name": "Cutpurse",
     "description": "You live in the grey space between those who have power and those who don’t. You find opportunity where others see only chaos. With nimble fingers, you unburden both the richest merchant and the lowliest guard.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Twin Daggers (1d6+1d6, bulky)",
-      "Padded Leather (1 Armor)",
-      "Lockpicks",
-      "Black Outfit (petty)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "twin-daggers",
+        "name": "Twin Daggers",
+        "damage": {
+          "dice": [
+            "1d6",
+            "1d6"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "padded-leather",
+        "name": "Padded Leather",
+        "armor": {
+          "value": 1
+        }
+      },
+      {
+        "id": "lockpicks",
+        "name": "Lockpicks"
+      },
+      {
+        "id": "black-outfit",
+        "name": "Black Outfit",
+        "quality": [
+          "petty"
+        ]
+      }
     ]
   },
   {
@@ -72,13 +263,62 @@
     "name": "Fieldwarden",
     "description": "Protectors of the harvest, defense against pests, thieves, and beasts. A position of great honor, while it lasts: many guardians do not live out their natural lives. Roll a second time on the Bonds table.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Brigandine (1 Armor, bulky)",
-      "Sling (1d6)",
-      "Hand Axe (1d6)",
-      "Repellent (pick the type, 3 uses)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "brigandine",
+        "name": "Brigandine",
+        "armor": {
+          "value": 1
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "sling",
+        "name": "Sling",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "hand-axe",
+        "name": "Hand Axe",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "repellent",
+        "name": "Repellent",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        },
+        "note": "pick the type"
+      }
     ]
   },
   {
@@ -86,13 +326,56 @@
     "name": "Fletchwind",
     "description": "You strike from afar, but that does not make you a coward. You are a musician, the song of your bowstring naught but a warning, singing the silent promise of a quick death.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Bow (see table)",
-      "Serrated Knife (1d6)",
-      "Boiled Leather (1 Armor)",
-      "Heartroot Salve (restores 1d4 STR, 1 use)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "bow",
+        "name": "Bow",
+        "note": "see table",
+        "fromTable": true
+      },
+      {
+        "id": "serrated-knife",
+        "name": "Serrated Knife",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "boiled-leather",
+        "name": "Boiled Leather",
+        "armor": {
+          "value": 1
+        }
+      },
+      {
+        "id": "heartroot-salve",
+        "name": "Heartroot Salve",
+        "uses": {
+          "count": 1,
+          "unit": "use"
+        },
+        "note": "restores 1d4 STR"
+      }
     ]
   },
   {
@@ -100,13 +383,55 @@
     "name": "Foundling",
     "description": "An odd birthmark, a strange smell: somehow, the touch of elsewhere still lingers. Wherever you are, you have trouble fitting in. Roll on the Omens table (even if you're not the youngest player), but keep the results private for now.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Salt Pouch",
-      "Heirloom Amulet (petty, glows in the presence of magic)",
-      "Sling (1d6)",
-      "Dagger (1d6)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "salt-pouch",
+        "name": "Salt Pouch"
+      },
+      {
+        "id": "heirloom-amulet",
+        "name": "Heirloom Amulet",
+        "quality": [
+          "petty"
+        ],
+        "note": "glows in the presence of magic"
+      },
+      {
+        "id": "sling",
+        "name": "Sling",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      }
     ]
   },
   {
@@ -114,12 +439,48 @@
     "name": "Fungal Forager",
     "description": "You follow the whisperings of the deep earth, the rhythmic pulse of the mycelium forest that grows beneath the surface. The dark holds no terror for you. Also, you really love mushrooms.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Sharpened Trowel (1d6)",
-      "Candle Helmet (+1 Armor, dim, 6 uses)",
-      "Rope (25ft)",
-      "Metal Pail"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "sharpened-trowel",
+        "name": "Sharpened Trowel",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "candle-helmet",
+        "name": "Candle Helmet",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        },
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        },
+        "note": "dim"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "note": "25ft"
+      },
+      {
+        "id": "metal-pail",
+        "name": "Metal Pail"
+      }
     ]
   },
   {
@@ -127,13 +488,55 @@
     "name": "Greenwise",
     "description": "You delve deep into the Wood, prying its secrets from between rough boughs and whispering leaves. To this verdant kingdom, you are no mere scholar but its confidant as well.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Iron Pot",
-      "Root Knife (1d6)",
-      "Healing Salve (restore 1d4 STR, 1 use)",
-      "Twine Bauble (petty, Ward once per day)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "iron-pot",
+        "name": "Iron Pot"
+      },
+      {
+        "id": "root-knife",
+        "name": "Root Knife",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "healing-unguent",
+        "name": "Healing Salve",
+        "uses": {
+          "count": 1,
+          "unit": "use"
+        },
+        "note": "restore 1d4 STR"
+      },
+      {
+        "id": "twine-bauble",
+        "name": "Twine Bauble",
+        "quality": [
+          "petty"
+        ],
+        "note": "Ward once per day"
+      }
     ]
   },
   {
@@ -141,13 +544,51 @@
     "name": "Half Witch",
     "description": "Born of both the mortal world and the unseen, you are an enigma to some and feared by many. Yours is the tale of what happens when two worlds collide.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Spellbook (Thicket: A thicket of trees and dense brush up to 50ft wide suddenly sprouts up. Wrapped in vines that must be destroyed again with each use.)",
-      "Iron Dagger (1d6)",
-      "Herbs Pouch (restore 1 STR, 3 uses)",
-      "Ghillie Suit"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "name": "Spellbook (Thicket)",
+        "note": "A thicket of trees and dense brush up to 50ft wide suddenly sprouts up. Wrapped in vines that must be destroyed again with each use."
+      },
+      {
+        "id": "iron-dagger",
+        "name": "Iron Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "herbs-pouch",
+        "name": "Herbs Pouch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        },
+        "note": "restore 1 STR"
+      },
+      {
+        "id": "ghillie-suit",
+        "name": "Ghillie Suit"
+      }
     ]
   },
   {
@@ -155,13 +596,57 @@
     "name": "Hexenbane",
     "description": "You are a mere digit on the unerring hand of justice. You go where others fear to tread, unyielding and unbroken.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Vestments of the Order (petty)",
-      "Blessed Tinctures",
-      "Silver Knife (1d6)",
-      "Crossbow (1d8, bulky)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "vestments-of-the-order",
+        "name": "Vestments of the Order",
+        "quality": [
+          "petty"
+        ]
+      },
+      {
+        "id": "blessed-tinctures",
+        "name": "Blessed Tinctures"
+      },
+      {
+        "id": "silver-knife",
+        "name": "Silver Knife",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "crossbow",
+        "name": "Crossbow",
+        "damage": {
+          "dice": [
+            "1d8"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      }
     ]
   },
   {
@@ -169,13 +654,51 @@
     "name": "Jongleur",
     "description": "What inspires the soul more than song, words, and spectacle? Why practice for years to master the arcane when you've already got real magic inside?",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Costume",
-      "Simple Instrument (Pipes, Lute, etc.)",
-      "Lucky Jerkin (+1 Armor)",
-      "Sling (1d6)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "costume-gear",
+        "name": "Costume"
+      },
+      {
+        "id": "simple-instruments",
+        "name": "Simple Instrument",
+        "note": "Pipes, Lute, etc."
+      },
+      {
+        "id": "lucky-jerkin",
+        "name": "Lucky Jerkin",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        }
+      },
+      {
+        "id": "sling",
+        "name": "Sling",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      }
     ]
   },
   {
@@ -183,13 +706,49 @@
     "name": "Kettlewright",
     "description": "You are known by the smell of molten metal and the jingle of tin. You are no mere merchant but an artisan of fire and metal.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Pincers",
-      "Roll of Tin",
-      "Gloves (petty)",
-      "Hammer (1d6)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "pincers",
+        "name": "Pincers"
+      },
+      {
+        "id": "roll-of-tin",
+        "name": "Roll of Tin"
+      },
+      {
+        "id": "gloves",
+        "name": "Gloves",
+        "quality": [
+          "petty"
+        ]
+      },
+      {
+        "id": "hammer",
+        "name": "Hammer",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      }
     ]
   },
   {
@@ -197,12 +756,48 @@
     "name": "Marchguard",
     "description": "Bound by blood Oath to patrol the border and protect the realm. Once sworn, the Oath cannot be broken. The Guard always finds their own.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Lantern",
-      "Oil Can (6 uses)",
-      "Long Sword (1d10, bulky)",
-      "Boiled Leather (1 Armor)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "long-sword",
+        "name": "Long Sword",
+        "damage": {
+          "dice": [
+            "1d10"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "boiled-leather",
+        "name": "Boiled Leather",
+        "armor": {
+          "value": 1
+        }
+      }
     ]
   },
   {
@@ -210,13 +805,50 @@
     "name": "Mountebank",
     "description": "Wits are your sharpest weapon, a facade your strongest shield. But when you do lose, you lose badly.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Cart (+4 slots, bulky when pulled)",
-      "Trick Playing Cards",
-      "Fancy Hat (petty)",
-      "Cane Sword (1d6)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "cart",
+        "name": "Cart",
+        "extraSlots": 4,
+        "note": "bulky when pulled"
+      },
+      {
+        "name": "Trick Playing Cards"
+      },
+      {
+        "id": "fancy-hat",
+        "name": "Fancy Hat",
+        "quality": [
+          "petty"
+        ]
+      },
+      {
+        "id": "cane-sword",
+        "name": "Cane Sword",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      }
     ]
   },
   {
@@ -224,13 +856,60 @@
     "name": "Outrider",
     "description": "Your coin comes from escorting caravans, tracking fugitives, or lending your blade to a cause. You've been a savior, an executioner, a hero, and even a villain. Yours is not a solitary path, however: you'll always have your horse.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Long Sword (1d10, bulky)",
-      "Leather Jerkin (1 Armor)",
-      "Crossbow (1d8, bulky)",
-      "Spyglass"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "long-sword",
+        "name": "Long Sword",
+        "damage": {
+          "dice": [
+            "1d10"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "leather-jerkin",
+        "name": "Leather Jerkin",
+        "armor": {
+          "value": 1
+        }
+      },
+      {
+        "id": "crossbow",
+        "name": "Crossbow",
+        "damage": {
+          "dice": [
+            "1d8"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "spyglass",
+        "name": "Spyglass"
+      }
     ]
   },
   {
@@ -238,13 +917,53 @@
     "name": "Prowler",
     "description": "You are a specter in the night, a fleeting shadow that slips by its prey, unseen. Each kill is a test of cunning and animal determination, a contest between life and death. You know that one day you will lose. You look forward to it.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Tarp",
-      "Boiled Leather (1 Armor)",
-      "Short Sword (1d6)",
-      "Spring-Loaded trap (4 STR damage)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "tarp",
+        "name": "Tarp"
+      },
+      {
+        "id": "boiled-leather",
+        "name": "Boiled Leather",
+        "armor": {
+          "value": 1
+        }
+      },
+      {
+        "name": "Short Sword",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "spring-loaded-trap",
+        "name": "Spring-Loaded trap",
+        "damage": {
+          "dice": [],
+          "flat": 4,
+          "stat": "fue"
+        }
+      }
     ]
   },
   {
@@ -252,13 +971,52 @@
     "name": "Rill Runner",
     "description": "You sing the stories of rivers and lakes, your talents soothing friends and the elements alike. You've seen more than most, but somehow it never seems to be enough.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Water Shoes",
-      "Brigandine (1 Armor, bulky)",
-      "Compass",
-      "Dagger (1d6)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "water-shoes",
+        "name": "Water Shoes"
+      },
+      {
+        "id": "brigandine",
+        "name": "Brigandine",
+        "armor": {
+          "value": 1
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "compass",
+        "name": "Compass"
+      },
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      }
     ]
   },
   {
@@ -266,13 +1024,49 @@
     "name": "Scrivener",
     "description": "You copy ancient texts and illuminate manuscripts, recording the voices of the clever, the great, and the powerful. You will prove that the pen truly is mightier than the sword.",
     "gear": [
-      "3d6 Gold Pieces",
-      "Rations (3 uses)",
-      "Torch (3 uses)",
-      "Quill & Ink",
-      "Blank Book",
-      "Awl (1d6)",
-      "Badge (petty)"
+      {
+        "gold": "3d6"
+      },
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "quill-and-ink",
+        "name": "Quill & Ink"
+      },
+      {
+        "id": "blank-book",
+        "name": "Blank Book"
+      },
+      {
+        "id": "awl",
+        "name": "Awl",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "badge",
+        "name": "Badge",
+        "quality": [
+          "petty"
+        ]
+      }
     ]
   }
 ]

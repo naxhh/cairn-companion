@@ -2,9 +2,13 @@
   {
     "id": "a-blade-called-hope",
     "name": "A Blade Called Hope",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A thin, curved sword that glows with faint light, visible only in total darkness. When bathed in heavy sunlight, its first attack is Enhanced."
   },
@@ -22,7 +26,7 @@
     "id": "alchemical-limb",
     "name": "Alchemical Limb",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Replaces a limb torn off by a mock firefly. Immune to heat and poison. Needs to be oiled daily."
   },
@@ -30,22 +34,28 @@
     "id": "alchemical-tattoo",
     "name": "Alchemical Tattoo",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "A dog, cat, or bird that can leave your body on demand. It follows your commands to the best of its abilities and can pass its injuries (as STR loss) back onto you."
   },
   {
     "id": "amadou",
     "name": "Amadou",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "A vermilion fungus that catches fire quite easily."
   },
   {
     "id": "animal-feed",
     "name": "Animal Feed",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "5 gp"
   },
@@ -57,44 +67,60 @@
   {
     "id": "aqua-vita",
     "name": "Aqua Vita",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Purifies any liquid, converting it to pure water. Drinking it cures 1d6 STR."
   },
   {
     "id": "assassins-goblets",
     "name": "Assassin's Goblets",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A pair of fragile wine flutes. Any liquid poured into one is swapped with the other."
   },
   {
     "id": "axe",
     "name": "Axe",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "cost": "10 gp"
   },
   {
     "id": "babbleflask",
     "name": "Babbleflask",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A foreign language is automatically understood and can be spoken back with fluency, so long as the drinker's native tongue is neither spoken nor heard."
   },
   {
     "id": "bandages",
     "name": "Bandages",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "cost": "30 gp"
   },
   {
     "id": "barbed-epaulets",
     "name": "Barbed Epaulets",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Spiked shoulder pads that poison anyone that touches them (STR save or lose consciousness)."
   },
@@ -106,15 +132,21 @@
   {
     "id": "beauty-cream",
     "name": "Beauty Cream",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "Apply to appear irresistibly beautiful for the next 12 hours."
   },
   {
     "id": "betterwand",
     "name": "Betterwand",
-    "uses": "2 charges",
+    "uses": {
+      "count": 2,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Willingly accept a poor deal or trade while in possession of the wand.",
     "description": "Vibrates with increased intensity when pointed at the best of a series of objects."
@@ -122,21 +154,27 @@
   {
     "id": "bezoar-stone",
     "name": "Bezoar Stone",
-    "uses": "1 use, unless retrieved",
-    "description": "Ingesting it cures any poison."
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
+    "description": "Ingesting it cures any poison. (Unless retrieved.)"
   },
   {
     "id": "black-rose-fiddle",
     "name": "Black Rose Fiddle",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Its music causes intense sadness and immobility in nearby mortals. (Others are merely fascinated.) You don't know how to play it."
   },
   {
     "id": "black-tar",
     "name": "Black Tar",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Versatile: both sticky and highly flammable."
   },
   {
@@ -147,33 +185,41 @@
   {
     "id": "blacklegged-dandy",
     "name": "Blacklegged Dandy",
-    "quality": [
-      "+4 slots"
-    ],
+    "extraSlots": 4,
     "description": "Hardy and adaptable. Tough or Perilous terrain are one step easier. 6 HP."
   },
   {
     "id": "blast-sphere",
     "name": "Blast Sphere",
-    "damage": "1d12",
+    "damage": {
+      "dice": [
+        "1d12"
+      ],
+      "blast": true
+    },
     "quality": [
-      "Blast",
-      "Bulky"
+      "bulky"
     ],
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "A head-sized iron ball filled with explosive powder that detonates on impact."
   },
   {
     "id": "blinding-powder",
     "name": "Blinding Powder",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Taken from a guild warehouse job."
   },
   {
     "id": "blood-pail",
     "name": "Blood Pail",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "recharge": "Fill with the blood of a dying warrior.",
     "description": "From a local death-cult. Empty it to raise a servant built from whatever is buried below, with 6 HP, 1 Armor, 13 STR, 11 DEX, 4 WIL, and shard fists (1d8+1d8). Only one servant can be raised at a time. If destroyed, you permanently lose 1d4 STR."
@@ -181,9 +227,12 @@
   {
     "id": "bloodmap",
     "name": "Bloodmap",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Pour a pint of your own life essence onto the map, blood for blood. You are deprived until you can rest and eat a Ration.",
     "description": "A blank leather parchment that absorbs any blood spilled on its surface before rolling into a tight scroll. Unroll to see a rough map revealing the current location of any remaining blood. The image disappears after a few minutes."
@@ -191,23 +240,35 @@
   {
     "id": "bloodvine-whip",
     "name": "Bloodvine Whip",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "On Critical Damage, it drains the target's blood, granting the weapon's next attack the blast quality."
   },
   {
     "id": "blunderbuss",
     "name": "Blunderbuss",
-    "damage": "1d12",
+    "damage": {
+      "dice": [
+        "1d12"
+      ],
+      "blast": true
+    },
     "quality": [
-      "Blast",
-      "Bulky"
+      "bulky"
     ],
     "description": "A prototype firearm that takes one round to reload."
   },
   {
     "id": "bone-knife",
     "name": "Bone Knife",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Blood-stained, taken after nearly being killed by an antlered demon. On Critical Damage, its next attack becomes enhanced from contact with blood."
   },
   {
@@ -223,16 +284,23 @@
   {
     "id": "bow",
     "name": "Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "20 gp"
   },
   {
     "id": "breeze-knot",
     "name": "Breeze Knot",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "recharge": "Tie it to a mast during a storm.",
     "description": "Creates a strong breeze."
   },
@@ -249,9 +317,11 @@
   {
     "id": "brigandine",
     "name": "Brigandine",
-    "armor": 1,
+    "armor": {
+      "value": 1
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "20 gp"
   },
@@ -259,9 +329,9 @@
     "id": "burial-wagon",
     "name": "Burial Wagon",
     "quality": [
-      "+6 slots",
-      "Slow"
+      "slow"
     ],
+    "extraSlots": 6,
     "description": "A wagon from your last job as a Bonekeeper. Came with a stubborn old donkey (+4 slots, only +2 slots if pulling the wagon)."
   },
   {
@@ -273,7 +343,7 @@
     "id": "captains-uniform",
     "name": "Captain's Uniform",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Taken after your latest stunt destroyed a priceless artifact and injured a dozen bystanders."
   },
@@ -291,7 +361,7 @@
     "id": "carrion-cat",
     "name": "Carrion Cat",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "A clever pet, small enough to hide in your pack, but strong enough to scare off smaller predators. Requires one ration a day, and it must be meat."
   },
@@ -299,15 +369,18 @@
     "id": "cart",
     "name": "Cart",
     "quality": [
-      "+4 slots",
-      "Bulky"
+      "bulky"
     ],
+    "extraSlots": 4,
     "cost": "30 gp"
   },
   {
     "id": "catring",
     "name": "Catring",
-    "uses": "2 charges",
+    "uses": {
+      "count": 2,
+      "unit": "charge"
+    },
     "recharge": "Place the ring on a stray cat's tail.",
     "description": "Climb up walls and fall safely."
   },
@@ -330,9 +403,11 @@
   {
     "id": "chainmail",
     "name": "Chainmail",
-    "armor": 2,
+    "armor": {
+      "value": 2
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "40 gp"
   },
@@ -340,7 +415,7 @@
     "id": "chalk",
     "name": "Chalk",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "1 gp"
   },
@@ -367,9 +442,12 @@
   {
     "id": "coin-of-the-father",
     "name": "Coin of the Father",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Carry the coin for three days without spending or earning any money.",
     "description": "Flip this worthless-looking hunk of flat metal in the air, and it will transform into 1d100 gold coins. The illusory coins disappear after one hour."
@@ -412,9 +490,13 @@
   {
     "id": "crossbow",
     "name": "Crossbow",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "30 gp"
   },
@@ -426,13 +508,21 @@
   {
     "id": "crowbar",
     "name": "Crowbar",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Sometimes you just need to get the damn thing open!"
   },
   {
     "id": "cudgel",
     "name": "Cudgel",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "cost": "5 gp"
   },
   {
@@ -444,40 +534,57 @@
   {
     "id": "cusped-falchion",
     "name": "Cusped Falchion",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "Taken from crop thieves who outnumbered you."
   },
   {
     "id": "cutpurses-ladder",
     "name": "Cutpurse's Ladder",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "A 10ft folding ladder, taken from a guild warehouse job."
   },
   {
     "id": "dagger",
     "name": "Dagger",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "cost": "5 gp"
   },
   {
     "id": "death-whistle",
     "name": "Death-Whistle",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "recharge": "Capture the final breath of a dying warrior.",
     "description": "Its scream frightens away all who hear it (WIL save or flee)."
   },
   {
     "id": "delphinium",
     "name": "Delphinium",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Breathe water for up to one hour. Can be divided into fractional doses."
   },
   {
     "id": "diseased-crop",
     "name": "Diseased Crop",
-    "uses": "6 uses",
+    "uses": {
+      "count": 6,
+      "unit": "use"
+    },
     "description": "A relic of the Withering, a type of stem rot from the Roots. Quickly decays any plant it touches."
   },
   {
@@ -503,9 +610,12 @@
   {
     "id": "dryads-tear",
     "name": "Dryad's Tear",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Shatter this crystal to merge with a tree you can touch. You can perceive the goings-on within whatever forest that tree belongs to."
   },
@@ -513,16 +623,19 @@
     "id": "echo-leaf",
     "name": "Echo Leaf",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "A blank parchment. Whomever unfurls it sees their actions of the day slowly revealed in a tight scrawl."
   },
   {
     "id": "empathy-rod",
     "name": "Empathy Rod",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Give the rod to a former enemy as a gift. This is a one-way transaction.",
     "description": "When two creatures touch this wooden pole at the same time, their physical and emotional states become fully intertwined until they let go."
@@ -536,7 +649,7 @@
     "id": "everquill",
     "name": "Everquill",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "A quill that writes on any surface. You still need ink."
   },
@@ -548,9 +661,12 @@
   {
     "id": "eyestone",
     "name": "Eyestone",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Place in a bucket of rainwater overnight.",
     "description": "Choose an object created by living creatures. You can sense the nearest example."
@@ -558,9 +674,12 @@
   {
     "id": "falconstone",
     "name": "Falconstone",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Kill and eat a common quarry, cooking the meat alongside the stone.",
     "description": "Perceive the world through the eyes and ears of a nearby bird of prey. You feel whatever it feels but have no control over it."
@@ -578,7 +697,10 @@
   {
     "id": "fermented-spirits",
     "name": "Fermented Spirits",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Keeps you warm at the best of times and as an explosive at the worst."
   },
   {
@@ -589,20 +711,27 @@
   {
     "id": "fieldwardens-fireseeds",
     "name": "Fieldwarden's Fireseeds",
-    "damage": "1d8",
-    "quality": [
-      "Blast"
-    ],
-    "uses": "4 uses",
+    "damage": {
+      "dice": [
+        "1d8"
+      ],
+      "blast": true
+    },
+    "uses": {
+      "count": 4,
+      "unit": "use"
+    },
     "description": "A pouch gathered after a crop spirit's fires consumed nearly everything."
   },
   {
     "id": "fire-eggs",
     "name": "Fire Eggs",
-    "damage": "1d8",
-    "quality": [
-      "Blast"
-    ],
+    "damage": {
+      "dice": [
+        "1d8"
+      ],
+      "blast": true
+    },
     "description": "Six small pellets made of sea salt, wood, and crockery-dust. They explode at low heat, but the flames dissipate quickly."
   },
   {
@@ -613,13 +742,19 @@
   {
     "id": "fireflask",
     "name": "Fireflask",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Highly alcoholic, yet strangely delicious. When thrown, it creates a wall of flames 10ft high that burns out after a few minutes."
   },
   {
     "id": "fireworks",
     "name": "Fireworks",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "A dazzling, albeit dangerous, display. Enough explosive material to blow off a finger or three."
   },
   {
@@ -630,14 +765,18 @@
   {
     "id": "flail",
     "name": "Flail",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "cost": "10 gp"
   },
   {
     "id": "footpads-friend",
     "name": "Footpad's Friend",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Soft leather shoes that adapt to fit any foot size. Leave behind footprints that scatter and turn in a confusing manner, making tracking nigh-impossible."
   },
@@ -649,13 +788,19 @@
   {
     "id": "gale-seed-extract",
     "name": "Gale Seed Extract",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Ingesting it lets you sprint with a speed four times your regular rate. Afterward, add two Fatigue."
   },
   {
     "id": "gambeson",
     "name": "Gambeson",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "cost": "15 gp"
   },
   {
@@ -671,9 +816,12 @@
   {
     "id": "gate-chalk",
     "name": "Gate Chalk",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Draw a doorway on any flat surface to open a one-way passage to the Roots. Good luck."
   },
@@ -685,27 +833,36 @@
   {
     "id": "gildfinger",
     "name": "Gildfinger",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "recharge": "Bundle it with at least 100gp for a night.",
     "description": "A finger glove that mimics any mundane key."
   },
   {
     "id": "glamour-feather",
     "name": "Glamour Feather",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Plume of a firebird. Can make any creature appear convincingly as someone (or something) else."
   },
   {
     "id": "glimpse-glass",
     "name": "Glimpse Glass",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "A monocle that lets you see through walls or other obstructions. It shatters after the last use."
   },
   {
     "id": "gloves",
     "name": "Gloves",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "20 gp"
   },
@@ -717,7 +874,11 @@
   {
     "id": "gnarled-staff",
     "name": "Gnarled Staff",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "All you took when you left the druid who taught you the language of trees."
   },
   {
@@ -728,15 +889,21 @@
   {
     "id": "gold-powder",
     "name": "Gold Powder",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Fake gold dust, nearly indistinguishable from the real thing."
   },
   {
     "id": "golden-wheat-paste",
     "name": "Golden Wheat Paste",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "When mixed with water, this substance chemically bonds any two objects."
   },
@@ -748,9 +915,12 @@
   {
     "id": "gossip-box",
     "name": "Gossip Box",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Successfully spread one falsehood in the presence of the box.",
     "description": "Wind the crank to replay any sound made in the past day in your current location. Each crank goes back one hour."
@@ -758,7 +928,10 @@
   {
     "id": "graftgrub",
     "name": "Graftgrub",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "A small worm that can fuse inanimate objects with parts of the body."
   },
   {
@@ -779,18 +952,25 @@
   {
     "id": "halberd",
     "name": "Halberd",
-    "damage": "1d10",
+    "damage": {
+      "dice": [
+        "1d10"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "20 gp"
   },
   {
     "id": "harbingers-bell",
     "name": "Harbinger's Bell",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Melt and reforge. Each time, roll a 1d6. On a 1-2, it breaks forever.",
     "description": "Hang at chest height to ring when danger is imminent."
@@ -798,20 +978,29 @@
   {
     "id": "hardening-glue",
     "name": "Hardening Glue",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "cost": "20 gp",
     "description": "Makes any flat material (cloth, leather, sand) as hard as stone."
   },
   {
     "id": "hawthorn-seed",
     "name": "Hawthorn Seed",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "An acorn from the other side, gathered on the spring equinox. When planted, it sprouts a luxurious shelter, collapsing at moonrise the next day."
   },
   {
     "id": "healing-unguent",
     "name": "Healing Unguent",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Taught by a wizened apothecary. Restores 1d4 STR."
   },
   {
@@ -822,28 +1011,37 @@
   {
     "id": "heavy-destrier",
     "name": "Heavy Destrier",
-    "armor": 1,
-    "quality": [
-      "+2 slots"
-    ],
+    "armor": {
+      "value": 1
+    },
+    "extraSlots": 2,
     "description": "A beast built for war, an imposing creature. 8 HP, hooves (1d10+1d10)."
   },
   {
     "id": "hellcap",
     "name": "Hellcap",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Exposure to its aroma causes intense nausea and vomiting. Either way, it clears the room. Bottled."
   },
   {
     "id": "helmet",
     "name": "Helmet",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "cost": "10 gp"
   },
   {
     "id": "hex-stone",
     "name": "Hex Stone",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Gathered from a river that flows from the other side. Removed from its iron tin, it can absorb the effects of an active magical effect. If destroyed, the magic is released."
   },
   {
@@ -854,34 +1052,38 @@
   {
     "id": "homunculus-nail",
     "name": "Homunculus Nail",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Prick a finger with the pointy end and hammer into any small object to form a loyal servant [3 HP, 4 STR, 13 DEX, 5 WIL] completely devoted to you. If not destroyed, it will outlive you."
   },
   {
     "id": "honest-earworm",
     "name": "Honest Earworm",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A foul-smelling, pinky-sized worm that feeds on earwax by crawling into the ear canal of a sleeping person. The victim then loses the ability to lie for 1d4 hours."
   },
   {
     "id": "horse",
     "name": "Horse",
-    "quality": [
-      "+4 slots"
-    ],
+    "extraSlots": 4,
     "cost": "75 gp"
   },
   {
     "id": "impressive-pin",
     "name": "Impressive Pin",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "A metal badge of honor from the Guard. It can open doors but leaves a trail."
   },
@@ -893,9 +1095,12 @@
   {
     "id": "iron-bracers",
     "name": "Iron Bracers",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Taken after saving a heartseed from a malicious forest spirit's victim."
   },
@@ -913,21 +1118,25 @@
     "id": "jar-of-ants",
     "name": "Jar of Ants",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Break to release a colony of fire ants [6 HP, 2 STR, 10 DEX, 1 WIL, bite (1d10), detachment]. Consumes a ration every two days."
   },
   {
     "id": "jongleurs-rapier",
     "name": "Jongleur's Rapier",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Light-weight. Taken after an actor died and you were blamed, despite your training in the deadly arts."
   },
   {
     "id": "kettlewrights-necklace",
     "name": "Kettlewright's Necklace",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "20 gp",
     "description": "Sold to monasteries and nobles alike."
@@ -935,14 +1144,18 @@
   {
     "id": "kettlewrights-saw",
     "name": "Kettlewright's Saw",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Taken while scavenging raw tin and iron from battlefields."
   },
   {
     "id": "key-to-a-safehouse",
     "name": "Key to a Safehouse",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Taken when the Oath was simply a means of avoiding punishment as a convict."
   },
@@ -954,10 +1167,17 @@
   {
     "id": "last-breath",
     "name": "Last Breath",
-    "damage": "1d6",
-    "uses": "1 charge",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Deliver a killing blow with the sword, absorbing the dying victim's soul into the blade. There is a cunning intelligence within that speaks to the wielder, forever asking for more souls, more!",
     "description": "A chipped short sword of dubious quality. Drive into the earth to form a crystal dome that encircles and immobilizes the wielder. The dome is impenetrable by mundane means, and shatters once the sword is lifted again."
@@ -965,18 +1185,19 @@
   {
     "id": "lightsucker-candle",
     "name": "Lightsucker Candle",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Once lit, this black tallow wax sheds darkness rather than light, even in the brightest of days."
   },
   {
     "id": "linden-white",
     "name": "Linden White",
-    "quality": [
-      "+3 slots"
-    ],
+    "extraSlots": 3,
     "description": "Highly trained and agile; performs intricate maneuvers in a time of need (no DEX save to flee). 4 HP."
   },
   {
@@ -987,18 +1208,25 @@
   {
     "id": "long-sword",
     "name": "Long Sword",
-    "damage": "1d10",
+    "damage": {
+      "dice": [
+        "1d10"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "20 gp"
   },
   {
     "id": "lovers-covenant",
     "name": "Lover's Covenant",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A bottle of red-tinted ink, a broken heart emblazoned on the front. Write up a contract of any length. Any who sign are bound to obey by penalty of death."
   },
@@ -1010,16 +1238,27 @@
   {
     "id": "mace",
     "name": "Mace",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "cost": "10 gp"
   },
   {
     "id": "mace-of-the-kingslayer",
     "name": "Mace of the Kingslayer",
-    "damage": "1d8",
-    "uses": "2 charges",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
+    "uses": {
+      "count": 2,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Deliver a fatal blow to the leader of a group or faction.",
     "description": "Hold the weapon aloft and shout an order or declaration. Any who fail a WIL save must obey, against their better judgment."
@@ -1037,7 +1276,11 @@
   {
     "id": "marchguards-throwing-knives",
     "name": "Marchguard's Throwing Knives",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "A brace of knives, taken when your family lost everything."
   },
   {
@@ -1053,7 +1296,10 @@
   {
     "id": "milkflower",
     "name": "Milkflower",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "A gentle stimulant. Chewing it makes you immune to panic for the next hour."
   },
   {
@@ -1064,13 +1310,19 @@
   {
     "id": "miners-grease",
     "name": "Miner's Grease",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Great for dislodging a gem, tool, or limb from a tight crack. Highly explosive."
   },
   {
     "id": "miracle-oil",
     "name": "Miracle Oil",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "A smelly, slippery concoction."
   },
   {
@@ -1082,7 +1334,7 @@
     "id": "monks-habit",
     "name": "Monk's Habit",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Warm. Taken when you snuck away from a secluded forest monastery."
   },
@@ -1090,16 +1342,19 @@
     "id": "moth-mirror",
     "name": "Moth Mirror",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A full-length, double-sided glass mirror. Step into the mirror to be transported to another mirror you know. You come out of the other side as an enormous swarm of buzzing moths, striking those around you with paralysis (WIL save to avoid) as they gaze upon you in horror. You can revert to your normal form at will. The mirror only operates in one direction."
   },
   {
     "id": "muffle-dust",
     "name": "Muffle Dust",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A pouch of fine dust that muffles all sound in a 40ft radius when scattered."
   },
@@ -1107,15 +1362,18 @@
     "id": "mule",
     "name": "Mule",
     "quality": [
-      "+6 slots",
-      "Slow"
+      "slow"
     ],
+    "extraSlots": 6,
     "cost": "30 gp"
   },
   {
     "id": "murderous-truffle",
     "name": "Murderous Truffle",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Pungent, highly toxic, and very rare (worth 50gp to assassins). Illegal pretty much everywhere."
   },
   {
@@ -1131,15 +1389,21 @@
   {
     "id": "nightdust-powder",
     "name": "Nightdust Powder",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "Made from the ritual burning of six owls. When tossed in the air, day turns to night for a short while."
   },
   {
     "id": "nightstone",
     "name": "Nightstone",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Rare moon-shaped stones dredged from underwater caves and jungle dolines. Swallow whole to relieve all fatigue and deprivation as if you had a good night's sleep and a good meal. The stone will eventually pass through your system. It isn't fun."
   },
@@ -1151,25 +1415,33 @@
   {
     "id": "obliteration-scroll",
     "name": "Obliteration Scroll",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A single-page document filled with gibberish. Sign anywhere on the page to remove any knowledge of your existence from this plane of reality. No one will know or remember you, and any references to your name or lineage will vanish. The scroll disappears in a puff of smoke that smells faintly of sulfur."
   },
   {
     "id": "oft-mended-chain-mail",
     "name": "Oft-mended Chain Mail",
-    "armor": 2,
+    "armor": {
+      "value": 2
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Well-worn armor from the forge where you grew up."
   },
   {
     "id": "oil-can",
     "name": "Oil Can",
-    "uses": "6 uses",
+    "uses": {
+      "count": 6,
+      "unit": "use"
+    },
     "cost": "10 gp"
   },
   {
@@ -1186,7 +1458,7 @@
     "id": "pain-band",
     "name": "Pain Band",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "recharge": "Wear the ring while in perfect health. You will lose 1 STR, permanently.",
     "description": "Touch an injured creature to transfer their wounds to you. (Exchange their lost STR with your own.)"
@@ -1199,45 +1471,59 @@
   {
     "id": "parchment",
     "name": "Parchment",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "cost": "10 gp"
   },
   {
     "id": "paring-knife",
     "name": "Paring Knife",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Taken after hunting an azure warbler, whose gametes attract a sizeable profit if properly extracted."
   },
   {
     "id": "parliaments-promise",
     "name": "Parliament's Promise",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A helmet in the form of an owl's head. Its wearer can twist their head around like an owl and can see in darkness with perfect clarity. While wearing the helm, the wearer loses the ability to speak, uttering only the simplest of cooing noises."
   },
   {
     "id": "phoenix-ash",
     "name": "Phoenix Ash",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Sprinkle over a corpse to resurrect the deceased. They return with full health but no memory of their past life."
   },
   {
     "id": "piebald-cob",
     "name": "Piebald Cob",
-    "quality": [
-      "+4 slots"
-    ],
+    "extraSlots": 4,
     "description": "Intelligent; understands simple commands and has an instinct for danger. 6 HP."
   },
   {
     "id": "pipeweed",
     "name": "Pipeweed",
-    "uses": "6 uses",
+    "uses": {
+      "count": 6,
+      "unit": "use"
+    },
     "description": "Your good luck charm. Conversations tend to flow more easily after a smoke."
   },
   {
@@ -1248,9 +1534,11 @@
   {
     "id": "plate",
     "name": "Plate",
-    "armor": 3,
+    "armor": {
+      "value": 3
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "60 gp"
   },
@@ -1258,14 +1546,17 @@
     "id": "pneuma-pump",
     "name": "Pneuma Pump",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Portable iron lungs. Enables life-saving surgery or underwater breathing."
   },
   {
     "id": "poachers-woe",
     "name": "Poacher's Woe",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Strongly-scented arrows. The scent is powerful enough to track with ease."
   },
   {
@@ -1302,13 +1593,19 @@
   {
     "id": "pyrophoric-gel",
     "name": "Pyrophoric Gel",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "A sticky green fluid that catches fire when exposed to air, then burns for 8 hours. Cannot be extinguished."
   },
   {
     "id": "quell-stone",
     "name": "Quell Stone",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "Wrapped in burlap. Extinguishes any nearby flames once exposed to air."
   },
   {
@@ -1319,7 +1616,10 @@
   {
     "id": "quicksilver",
     "name": "Quicksilver",
-    "uses": "4 uses",
+    "uses": {
+      "count": 4,
+      "unit": "use"
+    },
     "description": "A stimulant. Go first in combat, and automatically pass any WIL saves for one hour. Addictive: save STR or become deprived after 24 hours without it."
   },
   {
@@ -1331,7 +1631,7 @@
     "id": "rabbit-skull",
     "name": "Rabbit Skull",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Protects against charms."
   },
@@ -1339,14 +1639,17 @@
     "id": "rabbits-foot",
     "name": "Rabbit's Foot",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "You were wearing it when they found you. They say it is the foot of she who left you, and that it protects you from witch magic."
   },
   {
     "id": "rations",
     "name": "Rations",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "cost": "10 gp"
   },
   {
@@ -1357,7 +1660,10 @@
   {
     "id": "rebirth-ash",
     "name": "Rebirth Ash",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Remnants of a bark spirit. Sprinkle to reignite a fire that has died or return to life a creature that has died only moments before."
   },
   {
@@ -1373,13 +1679,20 @@
   {
     "id": "regrowth-salve",
     "name": "Regrowth Salve",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Regrows a body part over the course of a day."
   },
   {
     "id": "reinforced-spiked-boots",
     "name": "Reinforced Spiked Boots",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "Cracks heads as easily as it does ice and muck. Travel is also a bit slower, but easier."
   },
   {
@@ -1395,30 +1708,42 @@
   {
     "id": "reverse-teetotum",
     "name": "Reverse Teetotum",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "When spun, time skips backwards 30 seconds. Everyone remembers what happened."
   },
   {
     "id": "rill-runners-feather-quill",
     "name": "Rill Runner's Feather Quill",
     "quality": [
-      "Petty"
+      "petty"
     ],
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "A map drawn with this quill reveals the most expedient course between any two points."
   },
   {
     "id": "rime-seed",
     "name": "Rime Seed",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Freezes any body of water, no matter the size. Don't eat it."
   },
   {
     "id": "ring-of-the-snake",
     "name": "Ring of the Snake",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Bury the ring with a corpse. A month later, exhume the corpse and retrieve it.",
     "description": "A wrought-iron serpent ring. Place it on your finger and fall into a sleep so deep that most will think you are dead. If the ring is removed, you will awaken feeling refreshed. Otherwise, the effect will wear off after one month."
@@ -1426,23 +1751,27 @@
   {
     "id": "river-twine",
     "name": "River Twine",
-    "uses": "5 uses",
+    "uses": {
+      "count": 5,
+      "unit": "use"
+    },
     "description": "A spool of twine. Each dip into the river guarantees a catch, though it might not be pleasant."
   },
   {
     "id": "rivertooth",
     "name": "Rivertooth",
-    "quality": [
-      "+6 slots"
-    ],
+    "extraSlots": 6,
     "description": "Impressively strong, capable of carrying heavy loads. 4 HP. Only +2 slots if carrying two people."
   },
   {
     "id": "roc-feather",
     "name": "Roc Feather",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Hold while falling to float safely to the ground from any height."
   },
@@ -1460,7 +1789,10 @@
   {
     "id": "rootflower",
     "name": "Rootflower",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "A white fungus found only on corpses deep underground. Ingest to restore 1d6 WIL. You will dream of the dead and their stories."
   },
   {
@@ -1472,7 +1804,7 @@
     "id": "royal-crest",
     "name": "Royal Crest",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Born into royalty, you chose a different life. The crest grants you access but also alerts your family of your whereabouts."
   },
@@ -1485,7 +1817,7 @@
     "id": "scroll-of-mirrorwalk",
     "name": "Scroll of Mirrorwalk",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "A single-use scroll bearing an unusual, little-known spell."
   },
@@ -1497,19 +1829,28 @@
   {
     "id": "seed-bomb",
     "name": "Seed Bomb",
-    "damage": "1d6",
-    "quality": [
-      "Blast"
-    ],
-    "uses": "3 uses",
+    "damage": {
+      "dice": [
+        "1d6"
+      ],
+      "blast": true
+    },
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "A canvas sack filled with seeds that explode on impact."
   },
   {
     "id": "sessile-oak-bow",
     "name": "Sessile Oak Bow",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Slams into targets. On Critical Damage, something is torn off."
   },
@@ -1521,7 +1862,10 @@
   {
     "id": "shield",
     "name": "Shield",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "cost": "10 gp"
   },
   {
@@ -1532,13 +1876,20 @@
   {
     "id": "shrieking-trumpet",
     "name": "Shrieking Trumpet",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "When exposed to light, it screams so loudly that all nearby attacks (including your own) are impaired."
   },
   {
     "id": "sickle",
     "name": "Sickle",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "cost": "5 gp"
   },
   {
@@ -1550,7 +1901,7 @@
     "id": "silver-marsh-crawlers-tooth",
     "name": "Silver Marsh Crawler's Tooth",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "Worn on a chain around your neck. Hums softly when something is stalking you."
   },
@@ -1567,9 +1918,12 @@
   {
     "id": "skull-whistle",
     "name": "Skull Whistle",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Feed the instrument a clump of human hair pulled from a living skull.",
     "description": "Produces a chilling scream that forces any who hear it (including the blower) to make a WIL save or become temporarily incapacitated."
@@ -1577,7 +1931,11 @@
   {
     "id": "sling",
     "name": "Sling",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "cost": "5 gp"
   },
   {
@@ -1588,9 +1946,13 @@
   {
     "id": "smelting-hammer",
     "name": "Smelting Hammer",
-    "damage": "1d10",
+    "damage": {
+      "dice": [
+        "1d10"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Taken from your days as a military smelter."
   },
@@ -1598,21 +1960,24 @@
     "id": "smiths-apron",
     "name": "Smith's Apron",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "description": "From a gruff blacksmith who raised you."
   },
   {
     "id": "smoke-pellets",
     "name": "Smoke Pellets",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Taken after a university job you were seen at, but not pursued."
   },
   {
     "id": "smoking-pipe",
     "name": "Smoking Pipe",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "15 gp"
   },
@@ -1624,27 +1989,37 @@
   {
     "id": "soporific-concoction",
     "name": "Soporific Concoction",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Taken after a close friend disappeared into the Wood."
   },
   {
     "id": "soul-clump",
     "name": "Soul Clump",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A hard, fist-sized ball covered in small bumps. When rolled on a flat surface, it collects any objects smaller than its current mass, which subsequently increases as more items are attached to its surface. Only living creatures are immune."
   },
   {
     "id": "spark-dust",
     "name": "Spark Dust",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Ignites easily and quickly. Useful for starting a fire or as an incendiary device."
   },
   {
     "id": "spear",
     "name": "Spear",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "cost": "10 gp"
   },
   {
@@ -1670,16 +2045,22 @@
   {
     "id": "sponge-army",
     "name": "Sponge Army",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A dozen miniature soldiers made of carved sea sponges. When splashed with water, they grow to full size [8 HP, 6 STR, 13 DEX, 5 WIL, hardened sponge (1d6), detachment] and follow the orders of the person they see until they are destroyed or dry out completely (about 10 minutes)."
   },
   {
     "id": "sproutcup",
     "name": "Sproutcup",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Ingest to shrink down to the size of a mouse. (Your belongings stay the same size.) You return to normal size within the hour, often in fits and starts."
   },
   {
@@ -1690,9 +2071,12 @@
   {
     "id": "spystone",
     "name": "Spystone",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "To record a new sound, skip the rock at least three times on a body of water and recover it.",
     "description": "A smooth, flat stone that is slightly warm to the touch. Squeeze to record audio in a 40ft radius. Squeeze again to play it back, as many times as you like."
@@ -1706,33 +2090,49 @@
   {
     "id": "staff",
     "name": "Staff",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "cost": "5 gp"
   },
   {
     "id": "stage-mail",
     "name": "Stage Mail",
-    "armor": 1,
+    "armor": {
+      "value": 1
+    },
     "description": "Well-worn armor. Taken after you were scarred in an on-stage accident."
   },
   {
     "id": "star-iron-mace",
     "name": "Star-Iron Mace",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "Shines faintly in darkness and becomes very hot in the presence of witchcraft."
   },
   {
     "id": "steadymade-buckler",
     "name": "Steadymade Buckler",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "description": "While holding this shield, you cannot be moved so long as both feet are planted on firm ground."
   },
   {
     "id": "sticky-rope",
     "name": "Sticky Rope",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Cut off 10ft of rope, which then withers away.",
     "description": "A 100ft rope that can stick to any surface."
@@ -1740,15 +2140,21 @@
   {
     "id": "stink-jar",
     "name": "Stink Jar",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "description": "Shattering this jar releases an odor so foul all nearby must make a STR save or immediately vomit."
   },
   {
     "id": "stone-eater",
     "name": "Stone Eater",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A rodent-sized centipede that consumes and digests stone, capable of cutting a small tunnel in under an hour. It can be used more than once, but only if you can catch it (DEX 18)."
   },
@@ -1760,40 +2166,55 @@
   {
     "id": "stone-pine-bow",
     "name": "Stone Pine Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Produces one use of Sticky Sap per day. The sap is highly explosive."
   },
   {
     "id": "stonetree-sap",
     "name": "Stonetree Sap",
-    "armor": 1,
-    "uses": "3 uses",
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Sap obtained in exchange for blood. Hardens when rubbed on any surface."
   },
   {
     "id": "stonewax-gum",
     "name": "Stonewax Gum",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "Chew, then spit. The gum will harden and stretch, making a perfect, unbreakable seal."
   },
   {
     "id": "stray-fogger",
     "name": "Stray Fogger",
-    "quality": [
-      "+2 slots"
-    ],
+    "extraSlots": 2,
     "description": "Wild but very fast (even in Tough terrain). Rides light. 4 HP."
   },
   {
     "id": "striped-bamboo-bow",
     "name": "Striped Bamboo Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "description": "Collapsible; it only requires one slot (but still requires both hands)."
   },
   {
@@ -1804,46 +2225,66 @@
   {
     "id": "sun-stick",
     "name": "Sun Stick",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "recharge": "Leave in heavy sunlight for a full day.",
     "description": "Provides ample warmth and light for up to one hour."
   },
   {
     "id": "surgeons-soap",
     "name": "Surgeon's Soap",
-    "uses": "4 uses",
+    "uses": {
+      "count": 4,
+      "unit": "use"
+    },
     "description": "A lye and ash block that makes skin temporarily transparent, revealing the anatomy within."
   },
   {
     "id": "sweetwhistle",
     "name": "Sweetwhistle",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "recharge": "Lose a dear memory. (Describe it.)",
     "description": "Listeners hear a soft, familiar voice in the distance that they cannot resist following."
   },
   {
     "id": "sword",
     "name": "Sword",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "cost": "10 gp"
   },
   {
     "id": "tacky-stalk",
     "name": "Tacky Stalk",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "A woody reed that hardens into a permanent adhesive when chewed."
   },
   {
     "id": "tally-stick",
     "name": "Tally Stick",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "description": "Once a vow is marked onto its face, the stick hardens. It will snap in half if the vow is ever broken."
   },
   {
     "id": "tent",
     "name": "Tent",
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Fits 2.",
     "cost": "20 gp"
@@ -1883,31 +2324,46 @@
   {
     "id": "tin-helm",
     "name": "Tin Helm",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "description": "Taken from your days as a military smelter."
   },
   {
     "id": "tin-of-snuff",
     "name": "Tin of Snuff",
-    "uses": "6 uses",
+    "uses": {
+      "count": 6,
+      "unit": "use"
+    },
     "description": "Dampens your lost sense of smell, now able to sniff out gold as a pig does truffles. Use it every day or become deprived."
   },
   {
     "id": "tinkers-paste",
     "name": "Tinker's Paste",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Seals shut any fist-sized opening."
   },
   {
     "id": "torch",
     "name": "Torch",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "cost": "5 gp"
   },
   {
     "id": "torch-fungus",
     "name": "Torch Fungus",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "When crushed, it creates a cold blue light for a short while."
   },
   {
@@ -1924,15 +2380,23 @@
   {
     "id": "trap",
     "name": "Trap",
-    "damage": "1d6 (to STR)",
+    "damage": {
+      "dice": [
+        "1d6"
+      ],
+      "stat": "fue"
+    },
     "cost": "35 gp"
   },
   {
     "id": "tupshead-crown",
     "name": "Tupshead Crown",
-    "armor": 1,
+    "armor": {
+      "value": 1,
+      "bonus": true
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A beautifully rendered ram's head helm wrought from tough alpine oak. The horns can be used as weapons (1d6+1d6)."
   },
@@ -1944,21 +2408,30 @@
   {
     "id": "universal-solvent",
     "name": "Universal Solvent",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "Dissolves anything it touches into its constituent parts."
   },
   {
     "id": "unmarked-repellent",
     "name": "Unmarked Repellent",
-    "uses": "3 uses",
+    "uses": {
+      "count": 3,
+      "unit": "use"
+    },
     "description": "Powerful stuff. Its faded label makes it unclear what it is actually meant to repel, though. Perhaps everything."
   },
   {
     "id": "vagrants-veil",
     "name": "Vagrant's Veil",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Petty"
+      "petty"
     ],
     "recharge": "Donate the day's winnings to the poor.",
     "description": "Wear it to blend seamlessly into crowds, appearing as a simple pauper."
@@ -1966,9 +2439,12 @@
   {
     "id": "veilsilk-grip",
     "name": "Veilsilk Grip",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Snip off one of the fingers.",
     "description": "A hand wearing this glove can phase through solid objects."
@@ -1976,9 +2452,12 @@
   {
     "id": "voice-of-the-mountain",
     "name": "Voice of the Mountain",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A rough pebble imbued with the essence of a mountain spirit. Crush to call forth an earthquake or similar natural disaster. Do not expect to be spared."
   },
@@ -1991,33 +2470,43 @@
     "id": "wagon",
     "name": "Wagon",
     "quality": [
-      "+8 slots",
-      "Slow"
+      "slow"
     ],
+    "extraSlots": 8,
     "cost": "200 gp"
   },
   {
     "id": "war-hammer",
     "name": "War Hammer",
-    "damage": "1d10",
+    "damage": {
+      "dice": [
+        "1d10"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "cost": "20 gp"
   },
   {
     "id": "warble-whistle",
     "name": "Warble-Whistle",
-    "uses": "3 charges",
+    "uses": {
+      "count": 3,
+      "unit": "charge"
+    },
     "recharge": "Feed a baby bird as its mother would, then blow.",
     "description": "Can imitate any bird call and can even be used to send simple messages."
   },
   {
     "id": "ward-stone",
     "name": "Ward Stone",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A flat, unassuming river stone notched with faded symbols. Smash to release a silvery powder in a 20ft radius that pacifies anyone who breathes it."
   },
@@ -2029,18 +2518,26 @@
   {
     "id": "weathered-longbow",
     "name": "Weathered Longbow",
-    "damage": "1d8",
+    "damage": {
+      "dice": [
+        "1d8"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Taken from the old hunter who raised you."
   },
   {
     "id": "western-yew-bow",
     "name": "Western Yew Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Can be wielded as a blunt weapon (1d6). Noisy."
   },
@@ -2052,9 +2549,12 @@
   {
     "id": "whispergale",
     "name": "Whispergale",
-    "uses": "1 use",
+    "uses": {
+      "count": 1,
+      "unit": "use"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "A balloon-shaped plant that captures a spoken message and delivers it to a location within a day's walk."
   },
@@ -2062,7 +2562,7 @@
     "id": "whistle",
     "name": "Whistle",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "15 gp"
   },
@@ -2070,16 +2570,20 @@
     "id": "whistle-rope",
     "name": "Whistle-Rope",
     "quality": [
-      "Relic"
+      "relic"
     ],
     "description": "15ft of highly flexible leather. Swirl in the air to generate a powerful subsonic effect that drives away wildlife. Also works underwater."
   },
   {
     "id": "white-ash-bow",
     "name": "White Ash Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Can be used in place of a shield in melee combat (+1 Armor)."
   },
@@ -2087,7 +2591,7 @@
     "id": "wilderness-clothes",
     "name": "Wilderness Clothes",
     "quality": [
-      "Petty"
+      "petty"
     ],
     "cost": "15 gp"
   },
@@ -2104,9 +2608,12 @@
   {
     "id": "wonder-bar",
     "name": "Wonder Bar",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Hold the bar with both hands without letting go for one continuous hour (WIL save to succeed). You can make only one attempt each day.",
     "description": "Pressing the switch on the side of this iron bar freezes it in place, even in midair. Once frozen, it cannot be moved by any force until the switch is depressed."
@@ -2114,15 +2621,21 @@
   {
     "id": "woundwax",
     "name": "Woundwax",
-    "uses": "2 uses",
+    "uses": {
+      "count": 2,
+      "unit": "use"
+    },
     "description": "Heals wounds from fire or chemicals (restoring full STR) but nothing else."
   },
   {
     "id": "wraith-lantern",
     "name": "Wraith Lantern",
-    "uses": "1 charge",
+    "uses": {
+      "count": 1,
+      "unit": "charge"
+    },
     "quality": [
-      "Relic"
+      "relic"
     ],
     "recharge": "Kill the last person found with the help of the lantern, trapping their spirit inside. The lantern must be nearby when they are killed.",
     "description": "Write someone's name onto its glass, and the name will disappear. The lantern reveals a path to their current location, visible only to the holder (day or night)."
@@ -2130,9 +2643,13 @@
   {
     "id": "wych-elm-bow",
     "name": "Wych Elm Bow",
-    "damage": "1d6",
+    "damage": {
+      "dice": [
+        "1d6"
+      ]
+    },
     "quality": [
-      "Bulky"
+      "bulky"
     ],
     "description": "Protects the bearer from poisons and toxins, so long as they are holding it."
   },
