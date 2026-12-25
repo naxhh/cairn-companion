@@ -80,8 +80,21 @@
 
 .cairn-field-list li {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+/* An attack and its buttons wrap as a unit; if it is still too wide, only its text breaks */
+.cairn-dice-group {
+	display: inline-block;
+}
+
+.cairn-dice-buttons {
+	display: inline-flex;
 	align-items: center;
 	gap: 0.35em;
+	margin: 0 0.35em;
+	vertical-align: middle;
 }
 
 .cairn-notes {

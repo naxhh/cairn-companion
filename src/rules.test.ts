@@ -39,7 +39,7 @@ test("keeps text whole when there is nothing to split", () => {
 	assert.deepEqual(attacks("sword (1d6 or 1d8)"), [["sword (1d6 or 1d8)", "1d6", "1d8"]]);
 	assert.deepEqual(attacks("no dice, here"), [["no dice, here"]]);
 	const text = "a (1d6), b (d8) or c (1d4), end";
-	assert.equal(splitDiceText(text).map((s) => s.text).join(""), text);
+	assert.equal(splitDiceText(text).map((s) => s.label + s.separator).join(""), text);
 });
 
 test("joined dice keep the highest, NdM sums, modifiers add", () => {
