@@ -1,7 +1,7 @@
 import type { CairnType } from "./types";
 import { TYPES } from "./types";
 import { normalize } from "./utils";
-import { createAutoLinkSpan } from "./render";
+import { createAutoLinkSpan } from "./tooltip";
 import type CairnPlugin from "./main";
 
 /* -------------------------------------------------------------------------- */

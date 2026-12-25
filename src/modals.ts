@@ -4,7 +4,7 @@ import type { CairnType } from "./types";
 import { TYPE_ICONS, TYPES } from "./types";
 import type { CairnStrings } from "./i18n";
 import { yamlString } from "./utils";
-import { CairnCard } from "./render";
+import { CairnCard } from "./card";
 import type CairnPlugin from "./main";
 
 /* -------------------------------------------------------------------------- */
