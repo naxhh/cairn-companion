@@ -59,7 +59,7 @@ export class NewCharacterModal extends Modal {
 		new Setting(contentEl)
 			.setName(s.types.background)
 			.addDropdown((d) => {
-				this.backgrounds.forEach((b, i) => d.addOption(String(i), b.name));
+				this.backgrounds.forEach((b, i) => void d.addOption(String(i), b.name));
 				d.setValue(String(this.backgrounds.indexOf(this.background))).onChange((i) => {
 					this.background = this.backgrounds[Number(i)];
 					this.randomName();
@@ -77,7 +77,7 @@ export class NewCharacterModal extends Modal {
 		const nameSetting = new Setting(contentEl).setName(s.newCharacter.name);
 		if (names.length > 0) {
 			nameSetting.addDropdown((d) => {
-				names.forEach((n) => d.addOption(n, n));
+				names.forEach((n) => void d.addOption(n, n));
 				d.setValue(this.name).onChange((n) => {
 					this.name = n;
 					this.draw();
