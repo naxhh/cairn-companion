@@ -60,6 +60,14 @@ test("adding an item", () => {
 	assert.deepEqual(addItem([{ name: "Torch", qty: 1 }], "Torch", lookup), [{ name: "Torch", qty: 2, uses: 1 }]);
 });
 
+test("uses can't be recovered past the maximum", () => {
+	const recover = (uses: number, name = "Torch") => changeUses([{ name, qty: 1, uses }], name, 1, lookup);
+	assert.deepEqual(recover(2), [{ name: "Torch", qty: 1, uses: 3 }]);
+	assert.deepEqual(recover(3), [{ name: "Torch", qty: 1, uses: 3 }]);
+	assert.deepEqual(recover(5), [{ name: "Torch", qty: 1, uses: 5 }]);
+	assert.deepEqual(recover(5, "Homemade"), [{ name: "Homemade", qty: 1, uses: 6 }]);
+});
+
 test("the next one is started when one runs out; the last one stays empty", () => {
 	assert.deepEqual(changeUses([{ name: "Torch", qty: 2, uses: 1 }], "Torch", -1, lookup), [{ name: "Torch", qty: 1, uses: 3 }]);
 	assert.deepEqual(changeUses([{ name: "Wand", qty: 1, uses: 1 }], "Wand", -1, lookup), [{ name: "Wand", qty: 1, uses: 0 }]);
