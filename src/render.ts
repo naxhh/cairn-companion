@@ -17,6 +17,7 @@ import { normalize, asString } from "./utils";
 import type { CairnStrings } from "./i18n";
 import { NamePickerModal, EntryPreviewModal } from "./modals";
 import type CairnPlugin from "./main";
+import { splitDiceText } from "./rules";
 
 /* -------------------------------------------------------------------------- */
 /*  Field definitions & note templates                                       */
@@ -243,25 +244,21 @@ function appendTextWithDiceButton(
 	showAdvantage = false
 ) {
 	const s = plugin.strings();
-	el.createSpan({ text });
-
-	const formula = plugin.diceRoller.getCleanedFormula(text)
-	if (formula === "") {
-		return;
+	for (const { text: segment, label, formulas } of splitDiceText(text)) {
+		el.createSpan({ text: segment });
+		for (const formula of formulas) {
+			const btn = el.createEl("button", {
+				text: "🎲",
+				cls: "cairn-dice-btn",
+				attr: { "aria-label": s.dice.rollAria(formula) },
+			});
+			btn.onclick = (ev: MouseEvent) => {
+				ev.preventDefault();
+				void plugin.diceRoller.roll(rollOutput, formula, label, plugin.settings.graphicalDice);
+			};
+		}
+		if (showAdvantage && formulas.length > 0) appendAdvantageButtons(el, plugin, rollOutput, label);
 	}
-
-	const label = text;
-	const btn = el.createEl("button", {
-		text: "🎲",
-		cls: "cairn-dice-btn",
-		attr: { "aria-label": s.dice.rollAria(formula) },
-	});
-	btn.onclick = (ev: MouseEvent) => {
-		ev.preventDefault();
-		void plugin.diceRoller.roll(rollOutput, text, label, plugin.settings.graphicalDice);
-	};
-
-	if (showAdvantage) appendAdvantageButtons(el, plugin, rollOutput, label);
 }
 
 function renderFieldCell(td: HTMLElement, plugin: CairnPlugin, rollOutput: HTMLElement, f: FieldDef, v: unknown) {
@@ -507,12 +504,14 @@ function buildInventorySection(
 			if (objEntry) {
 				const dmg = objEntry.frontmatter["damage"];
 				if (dmg) {
-					const rollBtn = li.createEl("button", {
-						text: "🎲",
-						cls: "cairn-dice-btn",
-						attr: { "aria-label": s.sheet.rollDamageAria },
-					});
-					rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, asString(dmg), item.name, plugin.settings.graphicalDice);
+					for (const formula of splitDiceText(asString(dmg)).flatMap((d) => d.formulas)) {
+						const rollBtn = li.createEl("button", {
+							text: "🎲",
+							cls: "cairn-dice-btn",
+							attr: { "aria-label": `${s.sheet.rollDamageAria} (${formula})` },
+						});
+						rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, item.name, plugin.settings.graphicalDice);
+					}
 					appendAdvantageButtons(li, plugin, rollOutput, item.name);
 				}
 			}
