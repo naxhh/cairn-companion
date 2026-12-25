@@ -10,8 +10,8 @@ const DICE = /\b\d*d\d+(?:\s*\+\s*\d*d\d+)*(?:\s*[+-]\s*\d+(?!\d*d\d))?/gi;
 const ATTACK_SEPARATOR = /(?:\s*[,;/\n]\s*|\s+(?:or|and|o|u|y|e)\s+)(?![^(]*\))/i;
 
 export interface DiceSegment {
-	text: string; // exact slice of the source; all slices joined give it back
-	label: string; // same, without the leading separator
+	label: string;
+	separator: string; // what follows it in the text: ", " or " or "
 	formulas: string[];
 }
 
@@ -20,7 +20,6 @@ export function splitDiceText(text: string): DiceSegment[] {
 	const segments: DiceSegment[] = [];
 	const matches = [...text.matchAll(DICE)];
 	let start = 0;
-	let labelStart = 0;
 	let formulas: string[] = [];
 	matches.forEach((m, i) => {
 		formulas.push(m[0].replace(/\s+/g, ""));
@@ -30,12 +29,11 @@ export function splitDiceText(text: string): DiceSegment[] {
 		const sep = text.slice(end).match(ATTACK_SEPARATOR);
 		if (!sep || end + sep.index! >= next.index!) return;
 		const cut = end + sep.index!;
-		segments.push({ text: text.slice(start, cut), label: text.slice(labelStart, cut), formulas });
-		start = cut;
-		labelStart = cut + sep[0].length;
+		segments.push({ label: text.slice(start, cut), separator: sep[0], formulas });
+		start = cut + sep[0].length;
 		formulas = [];
 	});
-	segments.push({ text: text.slice(start), label: text.slice(labelStart), formulas });
+	segments.push({ label: text.slice(start), separator: "", formulas });
 	return segments;
 }
 

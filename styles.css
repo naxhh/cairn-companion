@@ -85,6 +85,13 @@
 	gap: 0.35em;
 }
 
+/* Keeps the buttons next to their attack when the line wraps */
+.cairn-field-list .cairn-dice-group {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+}
+
 .cairn-notes {
 	font-size: 0.9em;
 	background: var(--background-primary);
