@@ -2,7 +2,7 @@
 // stats, and ids and names are unambiguous.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BUILTIN_CATALOGS } from "./data";
+import { BUILTIN_CATALOGS, BUILTIN_TRAITS } from "./data";
 import type { BuiltinRaw } from "./indexer";
 import { getStrings } from "./i18n";
 import { splitDiceText } from "./rules";
@@ -80,7 +80,7 @@ const SHAPES: Record<(typeof DATA_TYPES)[number], Shape> = {
 		"tables!": (v) => listOf(table)(v) && (v as unknown[]).length === 2,
 	},
 	hireling: { ...common, "cost!": text, "role!": text },
-	bond: described,
+	bond: { ...described, ...grant },
 	omen: described,
 };
 
@@ -94,6 +94,14 @@ test("every entry has the shape of its type", () => {
 		}
 	}
 	assert.deepEqual(errors, []);
+});
+
+test("there are ten options for each trait", () => {
+	const keys = Object.keys(BUILTIN_TRAITS.en);
+	for (const lang of LANGUAGES) {
+		assert.deepEqual(Object.keys(BUILTIN_TRAITS[lang]), keys);
+		for (const list of Object.values(BUILTIN_TRAITS[lang])) assert.equal(new Set(list.filter(text)).size, 10);
+	}
 });
 
 /* Ids and names */

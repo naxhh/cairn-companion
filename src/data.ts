@@ -17,6 +17,7 @@ import esBackgrounds from "../data/es/backgrounds.json";
 import esHirelings from "../data/es/hirelings.json";
 import esBonds from "../data/es/bonds.json";
 import esOmens from "../data/es/omens.json";
+import esTraits from "../data/es/traits.json";
 import esScars from "../data/es/scars.json";
 import esDungeonEvents from "../data/es/dungeon-events.json";
 import esWildernessEvents from "../data/es/wilderness-events.json";
@@ -30,6 +31,7 @@ import enBackgrounds from "../data/en/backgrounds.json";
 import enHirelings from "../data/en/hirelings.json";
 import enBonds from "../data/en/bonds.json";
 import enOmens from "../data/en/omens.json";
+import enTraits from "../data/en/traits.json";
 import enScars from "../data/en/scars.json";
 import enDungeonEvents from "../data/en/dungeon-events.json";
 import enWildernessEvents from "../data/en/wilderness-events.json";
@@ -58,6 +60,10 @@ export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "chara
 		omen: enOmens,
 	},
 };
+
+// Ten options for each of a character's traits.
+export const BUILTIN_TRAITS = { es: esTraits, en: enTraits };
+export type TraitKey = keyof typeof enTraits;
 
 export interface BuiltinRollTables {
 	scars: RollTableEntry[];

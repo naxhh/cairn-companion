@@ -2,62 +2,151 @@
   {
     "id": "the-inherited-gem",
     "name": "The Inherited Gem",
-    "description": "You inherited a Single Gem (500gp, cold and brittle) from a long-dead relative. It arrived with a warning: squander your newfound riches, and a debt long thought forgotten would be called in."
+    "description": "You inherited a Single Gem (500gp, cold and brittle) from a long-dead relative. It arrived with a warning: squander your newfound riches, and a debt long thought forgotten would be called in.",
+    "gear": [
+      {
+        "name": "Single Gem",
+        "note": "500gp, cold and brittle"
+      }
+    ]
   },
   {
     "id": "the-distant-cousins-compass",
     "name": "The Distant Cousin's Compass",
-    "description": "A distant cousin left you a small inheritance. Take 20Gp and a Strange Compass (petty) that always points towards something deep in the Wood."
+    "description": "A distant cousin left you a small inheritance. Take 20Gp and a Strange Compass (petty) that always points towards something deep in the Wood.",
+    "gold": "20",
+    "gear": [
+      {
+        "name": "Strange Compass",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-lost-loves-portrait",
     "name": "The Lost Love's Portrait",
-    "description": "You carry a Portrait in a locket (petty) of a past love who disappeared into the Wood long ago. Somehow you know that they are still alive."
+    "description": "You carry a Portrait in a locket (petty) of a past love who disappeared into the Wood long ago. Somehow you know that they are still alive.",
+    "gear": [
+      {
+        "name": "Portrait in a locket",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-buried-prism",
     "name": "The Buried Prism",
-    "description": "You found a Tiny Crystal Prism (petty) buried in the dirt. When held up to the light, it shows visions of an unknown location deep within the Wood. Sometimes you feel a presence looking back at you."
+    "description": "You found a Tiny Crystal Prism (petty) buried in the dirt. When held up to the light, it shows visions of an unknown location deep within the Wood. Sometimes you feel a presence looking back at you.",
+    "gear": [
+      {
+        "name": "Tiny Crystal Prism",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-naiads-debt",
     "name": "The Naiad's Debt",
-    "description": "You once freed a Naiad from a choked stream. In return, it gave you some Silver Moss (petty). Swallow it near water, and the creature will come, once, to repay its debt."
+    "description": "You once freed a Naiad from a choked stream. In return, it gave you some Silver Moss (petty). Swallow it near water, and the creature will come, once, to repay its debt.",
+    "gear": [
+      {
+        "name": "Silver Moss",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-bark-bound-journal",
     "name": "The Bark-Bound Journal",
-    "description": "You inherited an old Journal, bound in bark. Each evening, its pages are filled with the events of the day, crassly written from the journal's perspective. The writing is crude but accurate."
+    "description": "You inherited an old Journal, bound in bark. Each evening, its pages are filled with the events of the day, crassly written from the journal's perspective. The writing is crude but accurate.",
+    "gear": [
+      {
+        "name": "Bark-Bound Journal"
+      }
+    ]
   },
   {
     "id": "the-half-key",
     "name": "The Half Key",
-    "description": "You protect a long-dormant family secret. Take one half of an Ancient Key (petty). They say that if joined with its twin, it opens a Gate through any door."
+    "description": "You protect a long-dormant family secret. Take one half of an Ancient Key (petty). They say that if joined with its twin, it opens a Gate through any door.",
+    "gear": [
+      {
+        "name": "Half of an Ancient Key",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-letter-of-fae-ascendancy",
     "name": "The Letter of Fae Ascendancy",
-    "description": "You received a Letter (petty) detailing incontrovertible proof that your true parentage is that of Fae nobility. The note also indicates a date and location where you are to meet the letter's author, deep in the the Wood."
+    "description": "You received a Letter (petty) detailing incontrovertible proof that your true parentage is that of Fae nobility. The note also indicates a date and location where you are to meet the letter's author, deep in the the Wood.",
+    "gear": [
+      {
+        "name": "Letter of Fae Ascendancy",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-nobles-ring",
     "name": "The Noble's Ring",
-    "description": "You owe a great debt to a member of the nobility and carry their Signet Ring (petty), which serves as proof of their protection as well as your obligation."
+    "description": "You owe a great debt to a member of the nobility and carry their Signet Ring (petty), which serves as proof of their protection as well as your obligation.",
+    "gear": [
+      {
+        "name": "Signet Ring",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-mischievous-spirit",
     "name": "The Mischievous Spirit",
-    "description": "You consumed a Mischievous Spirit that wreaks havoc on your insides, demanding to be taken home, deep in the Wood. It occupies one slot but absorbs one Fatigue each day. It wants you alive (for now)."
+    "description": "You consumed a Mischievous Spirit that wreaks havoc on your insides, demanding to be taken home, deep in the Wood. It occupies one slot but absorbs one Fatigue each day. It wants you alive (for now).",
+    "gear": [
+      {
+        "name": "Mischievous Spirit"
+      }
+    ]
   },
   {
     "id": "the-storytellers-map",
     "name": "The Storyteller's Map",
-    "description": "A roaming storyteller once spun you tales of great treasure hidden deep in the Wood. You thought it naught but fancy, till they gave you A Rolled-Up Map (petty) marked with an X."
+    "description": "A roaming storyteller once spun you tales of great treasure hidden deep in the Wood. You thought it naught but fancy, till they gave you A Rolled-Up Map (petty) marked with an X.",
+    "gear": [
+      {
+        "name": "Rolled-Up Map",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-letter-for-the-lord-of-winter",
     "name": "The Letter for the Lord of Winter",
-    "description": "During your travels, you met a dying hunter who asked you to deliver a message to their loved ones. Take a Letter (petty), sealed with tree sap. It is addressed only to the Lord Of Winter."
+    "description": "During your travels, you met a dying hunter who asked you to deliver a message to their loved ones. Take a Letter (petty), sealed with tree sap. It is addressed only to the Lord Of Winter.",
+    "gear": [
+      {
+        "name": "Letter for the Lord of Winter",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-beast-you-didnt-help",
@@ -67,7 +156,15 @@
   {
     "id": "the-promised-bracelet",
     "name": "The Promised Bracelet",
-    "description": "You promised a childhood friend that you'd bring them back a rare gift, something unique in all the world. Take a Bracelet (petty) woven from twine and wildflowers."
+    "description": "You promised a childhood friend that you'd bring them back a rare gift, something unique in all the world. Take a Bracelet (petty) woven from twine and wildflowers.",
+    "gear": [
+      {
+        "name": "Bracelet",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-stone-heart",
@@ -77,22 +174,51 @@
   {
     "id": "the-oak-lords-whistle",
     "name": "The Oak Lord's Whistle",
-    "description": "You carved a Whistle (petty) from an Oak Lord's branch. Your act did not go unnoticed. You cannot seem to rid yourself of the whistle either."
+    "description": "You carved a Whistle (petty) from an Oak Lord's branch. Your act did not go unnoticed. You cannot seem to rid yourself of the whistle either.",
+    "gear": [
+      {
+        "name": "Whistle",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-dawn-brigades-flower",
     "name": "The Dawn Brigade's Flower",
-    "description": "The Dawn Brigade did your family a service, giving you a dried Blood-Red Flower (petty) as proof. When the flower turns white, it means the favor is owed."
+    "description": "The Dawn Brigade did your family a service, giving you a dried Blood-Red Flower (petty) as proof. When the flower turns white, it means the favor is owed.",
+    "gear": [
+      {
+        "name": "Dried Blood-Red Flower",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-miniature-lute",
     "name": "The Miniature Lute",
-    "description": "An entertainer once visited your home, filling it with story and song. He left one day without a word, leaving behind only A Miniature Lute. Something rattles inside."
+    "description": "An entertainer once visited your home, filling it with story and song. He left one day without a word, leaving behind only A Miniature Lute. Something rattles inside.",
+    "gear": [
+      {
+        "name": "Miniature Lute"
+      }
+    ]
   },
   {
     "id": "the-white-crow-of-dreams",
     "name": "The White Crow of Dreams",
-    "description": "A white crow appeared to you in a dream, holding a twig in its mouth. You awoke the next morning with the Twig (petty) in your hand. You believe it brings you luck. It smells faintly of sulfur."
+    "description": "A white crow appeared to you in a dream, holding a twig in its mouth. You awoke the next morning with the Twig (petty) in your hand. You believe it brings you luck. It smells faintly of sulfur.",
+    "gear": [
+      {
+        "name": "Twig",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "the-moss-witchs-curse",
