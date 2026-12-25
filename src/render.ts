@@ -246,8 +246,10 @@ function appendTextWithDiceButton(
 	for (const { label, separator, formulas } of splitDiceText(text)) {
 		const group = el.createSpan({ cls: "cairn-dice-group" });
 		group.createSpan({ text: label });
+		if (formulas.length === 0) continue;
+		const buttons = group.createSpan({ cls: "cairn-dice-buttons" });
 		for (const formula of formulas) {
-			const btn = group.createEl("button", {
+			const btn = buttons.createEl("button", {
 				text: "🎲",
 				cls: "cairn-dice-btn",
 				attr: { "aria-label": s.dice.rollAria(formula) },
@@ -257,8 +259,8 @@ function appendTextWithDiceButton(
 				void plugin.diceRoller.roll(rollOutput, formula, label, plugin.settings.graphicalDice);
 			};
 		}
-		if (showAdvantage && formulas.length > 0) appendAdvantageButtons(group, plugin, rollOutput, label);
-		if (separator) group.createSpan({ text: separator });
+		if (showAdvantage) appendAdvantageButtons(buttons, plugin, rollOutput, label);
+		if (separator) buttons.createSpan({ text: separator });
 	}
 }
 
