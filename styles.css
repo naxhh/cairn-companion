@@ -281,6 +281,12 @@
 	flex: 1;
 }
 
+.cairn-inv-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+}
+
 .cairn-inv-qty,
 .cairn-inv-uses {
 	opacity: 0.7;
