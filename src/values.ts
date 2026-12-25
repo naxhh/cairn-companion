@@ -43,10 +43,29 @@ export interface GearItem {
 	quality?: Quality[];
 	extraSlots?: number;
 	note?: string;
+	fromTable?: boolean; // one of the tables says which one it is
+}
+
+/** What a background gives besides its gear, or one of the rows of its tables. */
+export interface Grant {
+	gear?: GearItem[];
+	gold?: string; // coins: "20", "1d6"
+	hp?: string; // added to the HP: "1d4"
+	rolls?: ("bond" | "omen")[]; // one more roll on these
+}
+
+export interface BackgroundRow extends Grant {
+	name?: string;
+	text: string;
+}
+
+export interface BackgroundTable {
+	question: string;
+	rows: BackgroundRow[]; // six, for a d6
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
-const asList = (v: unknown): unknown[] => (Array.isArray(v) ? (v as unknown[]) : v === undefined || v === null || v === "" ? [] : [v]);
+export const asList = (v: unknown): unknown[] => (Array.isArray(v) ? (v as unknown[]) : v === undefined || v === null || v === "" ? [] : [v]);
 
 /* Reading */
 

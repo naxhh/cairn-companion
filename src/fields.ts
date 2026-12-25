@@ -55,7 +55,10 @@ export function fieldDefsFor(s: CairnStrings): Record<CairnType, FieldDef[]> {
 			{ key: "detachment", label: s.fields.monster.detachment, format: () => s.values.yes },
 			{ key: "abilities", label: s.fields.monster.abilities },
 		],
-		background: [{ key: "gear", label: s.fields.background.gear, format: (v) => gearTexts(v, s), bullets: true }],
+		background: [
+			{ key: "names", label: s.fields.background.names },
+			{ key: "gear", label: s.fields.background.gear, format: (v) => gearTexts(v, s), bullets: true },
+		],
 		hireling: [
 			{ key: "cost", label: s.fields.hireling.cost },
 			{ key: "role", label: s.fields.hireling.role },

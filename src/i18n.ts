@@ -41,7 +41,7 @@ export interface CairnStrings {
 			detachment: string;
 			abilities: string;
 		};
-		background: { gear: string };
+		background: { names: string; gear: string };
 		hireling: { cost: string; role: string };
 	};
 
@@ -285,7 +285,7 @@ export const es: CairnStrings = {
 			detachment: "Destacamento",
 			abilities: "Habilidades",
 		},
-		background: { gear: "Equipo inicial" },
+		background: { names: "Nombres", gear: "Equipo inicial" },
 		hireling: { cost: "Coste por día", role: "Especialidad" },
 	},
 
@@ -544,7 +544,7 @@ export const en: CairnStrings = {
 			detachment: "Detachment",
 			abilities: "Abilities",
 		},
-		background: { gear: "Starting gear" },
+		background: { names: "Names", gear: "Starting gear" },
 		hireling: { cost: "Cost per day", role: "Specialty" },
 	},
 

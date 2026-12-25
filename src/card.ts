@@ -4,6 +4,7 @@ import { TYPE_ICONS } from "./types";
 import { asString, noteBody } from "./utils";
 import type CairnPlugin from "./main";
 import { FieldDef, fieldDefsFor, fieldText, isEmptyValue } from "./fields";
+import { renderBackgroundTables } from "./background";
 import { appendTextWithDiceButton } from "./dice-buttons";
 import { readItems } from "./items";
 import { renderCharacterSheet, renderCharacterSmallCard } from "./sheet";
@@ -243,4 +244,6 @@ async function renderEntryCard(
 	} catch {
 		/* if reading fails, the description is skipped */
 	}
+
+	if (type === "background") renderBackgroundTables(container, plugin, rollOutput, entry.frontmatter.tables);
 }

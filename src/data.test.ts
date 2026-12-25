@@ -8,7 +8,7 @@ import { getStrings } from "./i18n";
 import { splitDiceText } from "./rules";
 import { DATA_TYPES } from "./types";
 import { asString, normalize } from "./utils";
-import { Attack, attackTexts, Damage, damageText, GearItem } from "./values";
+import { Attack, attackTexts, BackgroundTable, Damage, damageText, GearItem } from "./values";
 
 const LANGUAGES = ["en", "es"] as const;
 
@@ -52,6 +52,11 @@ const gearStats: Shape = { damage, armor, uses, quality, extraSlots: number };
 const gearItem: Check = (v) =>
 	shape({ "gold!": dice })(v) || shape({ id, "name!": text, ...gearStats, note: text, fromTable: flag })(v);
 
+const amount: Check = (v) => /^(\d+|\d+d\d+)$/.test(asString(v));
+const grant: Shape = { gear: listOf(gearItem), gold: amount, hp: amount, rolls: listOf(oneOf("bond", "omen")) };
+const row = shape({ name: text, "text!": text, ...grant });
+const table = shape({ "question!": text, "rows!": (v) => listOf(row)(v) && (v as unknown[]).length === 6 });
+
 const common: Shape = { "id!": id, "name!": text, description: text, aliases: listOf(text) };
 const described: Shape = { ...common, "description!": text };
 const stats: Shape = { "fue!": number, "des!": number, "vol!": number, "pg!": number, armor: number };
@@ -67,7 +72,13 @@ const SHAPES: Record<(typeof DATA_TYPES)[number], Shape> = {
 		detachment: flag,
 		abilities: listOf(text),
 	},
-	background: { ...described, "gear!": listOf(gearItem) },
+	background: {
+		...described,
+		...grant,
+		"names!": (v) => listOf(text)(v) && new Set(v as string[]).size === 10,
+		"gear!": listOf(gearItem),
+		"tables!": (v) => listOf(table)(v) && (v as unknown[]).length === 2,
+	},
 	hireling: { ...common, "cost!": text, "role!": text },
 	bond: described,
 	omen: described,
@@ -141,6 +152,9 @@ const KNOWN_DIFFERENCES: Record<string, string[]> = Object.fromEntries<string[]>
 	...known("abilities", "monster", "hooded-men night-cat zombie"),
 	// Spanish: no damage for the bonesaw, no Trick Playing Cards.
 	...known("gear", "background", "barber-surgeon mountebank"),
+	// Spanish: no second bond for the Fieldwarden, and 1d6 gold instead of 10 for the Rill Runner's performances.
+	...known("rolls", "background", "fieldwarden"),
+	...known("tables", "background", "rill-runner"),
 ]);
 
 const numbers = (v: unknown) => asString(v).match(/\d+/g) ?? [];
@@ -151,8 +165,14 @@ function neutral(raw: BuiltinRaw): Record<string, unknown> {
 	if (raw.quality) out.quality = [...(raw.quality as string[])].sort();
 	if (raw.attacks) out.attacks = (raw.attacks as Attack[]).map(({ name: _, ...attack }) => attack);
 	if (raw.abilities) out.abilities = (raw.abilities as string[]).length;
-	if (raw.gear) out.gear = (raw.gear as GearItem[]).map(({ name: _n, note: _o, ...item }) => item);
-	for (const k of ["name", "description", "aliases", "role"]) delete out[k];
+	const gear = (list: unknown) => (list as GearItem[]).map(({ name: _n, note: _o, ...item }) => item);
+	if (raw.gear) out.gear = gear(raw.gear);
+	if (raw.tables) {
+		out.tables = (raw.tables as BackgroundTable[]).map((t) =>
+			t.rows.map((r) => ({ ...r, name: undefined, text: undefined, gear: gear(r.gear ?? []) }))
+		);
+	}
+	for (const k of ["name", "description", "aliases", "role", "names"]) delete out[k];
 	return out;
 }
 

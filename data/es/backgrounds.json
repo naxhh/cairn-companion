@@ -3,6 +3,18 @@
     "id": "barber-surgeon",
     "name": "Barbero Cirujano",
     "description": "Caminas en la delgada línea entre quien sana y provoca sufrimiento. Conoces la fragilidad de la carne, pero también los secretos que se esconden en su interior.",
+    "names": [
+      "Wilmot",
+      "Patch",
+      "Lancet",
+      "Sawbones",
+      "Theo",
+      "Cutwell",
+      "Humor",
+      "Landsford",
+      "Goodeye",
+      "Johanna"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -51,12 +63,151 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué mejoras añadiste a tu cuerpo?",
+        "rows": [
+          {
+            "text": "Tienes un ojo de cristal que puede magnificar objetos, como si fuera un catalejo, y proporciona una visión nocturna mínima. No puedes llevar nada metálico en la cabeza. Los imanes potentes pueden provocarte la condición Exhausto."
+          },
+          {
+            "text": "Un pie es en su mayoría metálico (patada, 1d6), y al moverte por terreno duro es como si lo hicieras en uno fácil. Llevas una lata de aceite (6 usos). Sin una aplicación diaria, quedas Exhausto y al caminar haces mucho ruido.",
+            "gear": [
+              {
+                "id": "oil-can",
+                "name": "Lata de aceite",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Reemplazaste uno de tus dedos. Sustituiste el hueso con una mezcla de oro y hierro. Tienes un gancho y un destornillador que se pueden enroscar fácilmente en la punta del dedo reemplazado.",
+            "gear": [
+              {
+                "name": "Gancho"
+              },
+              {
+                "name": "Destornillador"
+              }
+            ]
+          },
+          {
+            "text": "Mejoraste quirúrgicamente ambos oídos, triplicando tu capacidad auditiva. Gracias a ellos puedes concentrarte en un sonido específico lejano, como una conversación. Tienes un protector auditivo para prevenir el efecto de los ruidos fuertes repentinos (Salvación de VOL para evitar quedar paralizado temporalmente)."
+          },
+          {
+            "text": "Tu pecho está revestido de sigilos alquímicos que endurecen la piel (Armadura 1). Si llevas otra armadura metálica, el efecto se anula."
+          },
+          {
+            "text": "Un brazo completamente metálico se desprende de tu cuerpo a la altura del hombro. Puede usarse como arma (1d8, Voluminoso cuando no está unido a tu cuerpo) y puede moverse independientemente si lo tienes a la vista."
+          }
+        ]
+      },
+      {
+        "question": "¿Qué herramienta extraña necesitas en tu oficio?",
+        "rows": [
+          {
+            "name": "Ungüento regenerador",
+            "text": "Regenera una parte del cuerpo en el transcurso de un día (1 uso).",
+            "gear": [
+              {
+                "id": "regrowth-salve",
+                "name": "Ungüento regenerador",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Larva injertadora",
+            "text": "Pequeño gusano que puede fusionar objetos inanimados con partes del cuerpo (1 uso).",
+            "gear": [
+              {
+                "id": "graftgrub",
+                "name": "Larva injertadora",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Cera para heridas",
+            "text": "Únicamente cura heridas químicas o causadas por fuego. Al hacerlo restaura la FUE por completo (2 usos).",
+            "gear": [
+              {
+                "id": "woundwax",
+                "name": "Cera para heridas",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mercurio",
+            "text": "Estimulante. En combate, atacas primero. Superas automáticamente cualquier Salvación de VOL durante una hora. Es adictivo: Salvación de FUE o quedas Exhausto después de 24 horas sin poder consumir (4 usos).",
+            "gear": [
+              {
+                "id": "quicksilver",
+                "name": "Mercurio (estimulante)",
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Bombeador de aliento",
+            "text": "Pulmones de acero portátiles (Voluminoso). Permiten realizar intervenciones quirúrgicas para salvar vidas o respirar bajo el agua.",
+            "gear": [
+              {
+                "id": "pneuma-pump",
+                "name": "Bombeador de aliento",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Calamita",
+            "text": "Extrae del cuerpo elementos peligrosos y actúa como una poderosa fuerza magnética.",
+            "gear": [
+              {
+                "id": "lodestone",
+                "name": "Calamita"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "kettlewright",
     "name": "Calderero",
     "description": "Se te conoce por el olor a metal fundido y el tintineo de la hojalata. No eres un simple comerciante, sino un artesano del fuego y el metal.",
+    "names": [
+      "Fergus",
+      "Eon",
+      "Bram",
+      "Idris",
+      "Hester",
+      "Darragh",
+      "Seren",
+      "Rónán",
+      "Berek",
+      "Lorenz"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -101,12 +252,244 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿A qué te dedicas?",
+        "rows": [
+          {
+            "text": "Creas pequeños artilugios para los gremios locales (y no haces demasiadas preguntas al respecto). Tienes 40 mo extra y un cartel de “Se busca” con tu cara. Con tiempo y materiales, puedes abrir casi cualquier puerta o cámara acorazada.",
+            "gold": "40",
+            "gear": [
+              {
+                "name": "Cartel de “Se busca”",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Te dedicas a vender artículos para el hogar y herramientas varias, pregonando tus productos a los habitantes de los pueblos por todas las regiones. Tienes 20 mo en artículos de la tabla de equipo. Hablas con fluidez el argot de los viajeros."
+          },
+          {
+            "text": "Eras un armero militar, antes de que la paz destruyera tu sustento. Tienes un martillo de fundición (1d10, Voluminoso) y un yelmo de hojalata (+1 de Armadura). Con el tiempo y los materiales adecuados, puedes reparar cualquier armadura.",
+            "gear": [
+              {
+                "id": "smelting-hammer",
+                "name": "Martillo de fundición",
+                "damage": {
+                  "dice": [
+                    "1d10"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "tin-helm",
+                "name": "Yelmo de hojalata",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "Vendes artículos raros y de calidad, tanto a monasterios como a nobles. Tienes un catalejo, un collar (Insignificante) valorado en 20 mo y un pergamino de Puerta espejo. Puerta espejo: Conviertes un espejo en una puerta que conduce a otro espejo donde te hayas mirado hoy.",
+            "gear": [
+              {
+                "id": "spyglass",
+                "name": "Catalejo"
+              },
+              {
+                "id": "kettlewrights-necklace",
+                "name": "Collar",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "scroll-of-mirrorwalk",
+                "name": "Pergamino (Puerta espejo)",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ofreces protección, vigilas silenciosamente en busca de amenazas mientras el dinero cambia de mano. Comienzas con +1d4 de PG, y tienes una espada larga (1d10, Voluminosa) y un gambesón (+1 de Armadura).",
+            "hp": "1d4",
+            "gear": [
+              {
+                "id": "long-sword",
+                "name": "Espada larga",
+                "damage": {
+                  "dice": [
+                    "1d10"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "gambeson",
+                "name": "Gambesón",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "Recoges estaño y hierro de los campos de batalla, arrancando dientes de cadáveres aún temblorosos. Tienes un burro joven (+4 espacios, lento), una ballesta (1d8 daño, Voluminosa) y una sierra (1d6).",
+            "gear": [
+              {
+                "name": "Burro",
+                "quality": [
+                  "slow"
+                ],
+                "extraSlots": 4
+              },
+              {
+                "id": "crossbow",
+                "name": "Ballesta",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "kettlewrights-saw",
+                "name": "Sierra",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Cuál de tus pertenencias siempre te saca de problemas?",
+        "rows": [
+          {
+            "name": "Huevos de fuego",
+            "text": "Seis pequeñas bolitas hechas de sal marina, madera y polvo de loza. Explotan a baja temperatura (1d8, Estallido), pero las llamas se disipan rápidamente.",
+            "gear": [
+              {
+                "id": "fire-eggs",
+                "name": "Huevos de fuego",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ],
+                  "blast": true
+                }
+              }
+            ]
+          },
+          {
+            "name": "Alquitrán",
+            "text": "Versátil: tanto pegajoso como altamente inflamable (3 usos).",
+            "gear": [
+              {
+                "id": "black-tar",
+                "name": "Alquitrán",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Botas con pinchos",
+            "text": "Romper cabezas (1d8) es tan fácil como quebrar hielo o estiércol. Viajar es un poco más lento, pero es más fácil.",
+            "gear": [
+              {
+                "id": "reinforced-spiked-boots",
+                "name": "Botas con pinchos",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Pasta moldeable",
+            "text": "Sella cualquier agujero del tamaño de un puño (3 usos).",
+            "gear": [
+              {
+                "id": "tinkers-paste",
+                "name": "Pasta moldeable",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fuegos artificiales",
+            "text": "Un espectáculo deslumbrante aunque peligroso. Suficiente material explosivo como para volarse un dedo o tres (aún quedan 2 usos).",
+            "gear": [
+              {
+                "id": "fireworks",
+                "name": "Fuegos artificiales",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Gato carroñero",
+            "text": "Un familiar inteligente, lo suficientemente pequeño como para esconderlo en tu mochila (Voluminosa), pero lo suficientemente fuerte como para ahuyentar a depredadores más pequeños. Consume una ración de carne al día.",
+            "gear": [
+              {
+                "id": "carrion-cat",
+                "name": "Gato carroñero",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fieldwarden",
     "name": "Campero",
     "description": "Protector de la cosecha, defensor contra plagas, ladrones y bestias. Un puesto de gran honor, siempre y cuando no te maten antes.",
+    "names": [
+      "Seed",
+      "Thresh",
+      "Dibber",
+      "Sow",
+      "Stalk",
+      "Harrow",
+      "Cobb",
+      "Flax",
+      "Briar",
+      "Rye"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -163,12 +546,182 @@
           "unit": "use"
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué te superó?",
+        "rows": [
+          {
+            "text": "Una voraz plaga que engullía cultivos y animales por igual. Sin nada que defender, huiste. Tienes un extracto de semilla de vendaval (3 usos). Ingerirlo te permite correr cuatro veces más rápido. Después marca en tu Inventario dos casillas de Fatiga.",
+            "gear": [
+              {
+                "id": "gale-seed-extract",
+                "name": "Extracto de semilla de vendaval",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un espíritu de la cosecha, enfurecido por un mal tributo. Los incendios lo consumieron casi todo; sin embargo, pudiste reunir una bolsa de semillas explosivas (1d8, Estallido, 4 usos).",
+            "gear": [
+              {
+                "id": "fieldwardens-fireseeds",
+                "name": "Semillas explosivas",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un demonio cornudo y dentudo que casi acaba contigo. Tienes un cuchillo de hueso manchado de sangre (1d6). Si haces Daño Crítico, en tu próximo ataque se potencia por entrar en contacto con la sangre.",
+            "gear": [
+              {
+                "id": "bone-knife",
+                "name": "Cuchillo de hueso manchado de sangre",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "La Marchitez, un tipo de podredumbre del tallo proveniente de las Raíces. Tienes una muestra de cultivo enfermo (6 usos) que pudre cualquier planta que toque.",
+            "gear": [
+              {
+                "id": "diseased-crop",
+                "name": "Cultivo enfermo",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Unos lobos, o eso creías. Ahora eres un hombre lobo [PG 8, FUE 15, DES 14, garras (1d6+1d6), mordedura (1d8)]. Tu VOL sigue siendo la misma. Puedes convertirte a voluntad (una vez al día), pero debes hacer una Salvación de VOL para volver a tu estado natural. Cualquiera que quede vivo a causa de tus ataques debe realizar una Salvación de VOL para evitar contagiarse."
+          },
+          {
+            "text": "Unos ladrones de cosechas. No todos sobrevivieron, pero te superaban en número. Comienzas con +1d4 PG y un bracamarte (1d8).",
+            "hp": "1d4",
+            "gear": [
+              {
+                "id": "cusped-falchion",
+                "name": "Bracamarte",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué herramienta entre tus pertenencias te salvó la vida?",
+        "rows": [
+          {
+            "name": "Látigo de vid sangrienta",
+            "text": "1d8 de daño. Al hacer Daño Crítico, desangra al objetivo, obteniendo la cualidad Estallido en su siguiente ataque.",
+            "gear": [
+              {
+                "id": "bloodvine-whip",
+                "name": "Látigo de vid sangrienta",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Estruendizador",
+            "text": "Una herramienta de manivela que emite un fuerte ruido capaz de asustar a la mayoría de criaturas.",
+            "gear": [
+              {
+                "id": "clatter-keeper",
+                "name": "Estruendizador"
+              }
+            ]
+          },
+          {
+            "name": "Vara solar",
+            "text": "Proporciona calor y luz durante una hora (1 uso). Recarga: Dejar a pleno sol durante un día entero.",
+            "gear": [
+              {
+                "id": "sun-stick",
+                "name": "Vara solar",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Lazo de raíces",
+            "text": "Cuando se arroja, ata al suelo a una criatura tan grande como un lobo durante un breve periodo de tiempo.",
+            "gear": [
+              {
+                "id": "root-tether",
+                "name": "Lazo de raíces"
+              }
+            ]
+          },
+          {
+            "name": "Flautilla verde",
+            "text": "Una pequeña flauta que encanta a las plantas, facilitando el paso por zonas con mucha vegetación.",
+            "gear": [
+              {
+                "id": "greenwhistle",
+                "name": "Flautilla verde"
+              }
+            ]
+          },
+          {
+            "name": "Banda siempre floreciente",
+            "text": "Un collar adornado con flores que nunca se marchitan. En caso de Daño Crítico, las flores se deshacen en polvo, pero actúas como si tu Salvación hubiera tenido éxito (sigues perdiendo los puntos de FUE).",
+            "gear": [
+              {
+                "id": "everbloom-band",
+                "name": "Banda siempre floreciente"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "mountebank",
     "name": "Charlatán",
     "description": "Tu ingenio es tu arma más afilada, una fachada tu escudo más fuerte. Pero cuando fallas, lo pierdes todo.",
+    "names": [
+      "Ambrose",
+      "Lucius",
+      "Beauregard",
+      "Cornelius",
+      "Aria",
+      "Toph",
+      "Indigo",
+      "Delphine",
+      "Solene",
+      "Noa"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -211,12 +764,189 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Cómo quedaron expuestos tus engaños?",
+        "rows": [
+          {
+            "text": "Tus \"pacientes\" dijeron que se recuperaron milagrosamente, a pesar de tu falta de conocimientos médicos. Tienes vendajes (3 usos) y una habilidad innata para curar.",
+            "gear": [
+              {
+                "id": "bandages",
+                "name": "Vendajes",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Tras seducir a una persona adinerada, su familia contrató a una banda de criminales para capturarte. Has escapado y necesitas ocultarte. Tienes una crema embellecedora (2 usos). Úsala para ganar una belleza irresistible durante las próximas 12 horas.",
+            "gear": [
+              {
+                "id": "beauty-cream",
+                "name": "Crema embellecedora",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Solías vender profecías falsas, pero cuando una de ellas resultó ser cierta, atrajiste atención no deseada. Tira en la Tabla de Presagios, pero no le digas a nadie el resultado que obtengas. Tienes un cuchillo ocultable (1d6, Insignificante).",
+            "rolls": [
+              "omen"
+            ],
+            "gear": [
+              {
+                "id": "concealable-knife",
+                "name": "Cuchillo ocultable",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Tu última hazaña destruyó un artefacto invaluable y lesionó a una docena de transeúntes. Tienes un uniforme de capitán (Insignificante), una espada ceremonial (Inofensiva, 60 mo) y un ramo de flores.",
+            "gear": [
+              {
+                "id": "captains-uniform",
+                "name": "Uniforme de capitán",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "ceremonial-sword",
+                "name": "Espada ceremonial"
+              },
+              {
+                "name": "Ramo de flores"
+              }
+            ]
+          },
+          {
+            "text": "Fuiste maldecido por una bruja del seto por engañar a algunos aldeanos santurrones. La magia actúa de manera impredecible en tus manos (Salvación de VOL para evitar el caos). Si eres el objetivo de la magia, lo mismo se aplica a quien la maneje."
+          },
+          {
+            "text": "Tus “sesiones espiritistas” eran en realidad un engaño que involucraba un Libro de Hechizos de Ilusión auditiva hábilmente oculto. Inevitablemente, un cliente descubrió tu secreto. Tienes el Libro de Hechizos y un fajo de pañuelos. Ilusión auditiva: Creas sonidos ilusorios que parecen provenir de una dirección a tu elección. Produce sonidos aleatorios y ocasionalmente inoportunos a lo largo del día.",
+            "gear": [
+              {
+                "name": "Libro de Hechizos (Ilusión auditiva)"
+              },
+              {
+                "name": "Fajo de pañuelos"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué objeto entre tus pertenencias puede delatarte?",
+        "rows": [
+          {
+            "name": "Emblema real",
+            "text": "Nacido en la realeza, elegiste una vida diferente. El escudo te abre muchas puertas; pero, al mismo tiempo alerta a tu familia sobre tu paradero.",
+            "gear": [
+              {
+                "id": "royal-crest",
+                "name": "Emblema real",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Aceite milagroso",
+            "text": "Una mezcla maloliente y resbaladiza (2 usos).",
+            "gear": [
+              {
+                "id": "miracle-oil",
+                "name": "Aceite milagroso",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Jabón de cirujano",
+            "text": "Un bloque de lejía y ceniza que hace que la piel se vuelva temporalmente transparente, revela la anatomía interna de la persona a la que se aplica (4 usos).",
+            "gear": [
+              {
+                "id": "surgeons-soap",
+                "name": "Jabón de cirujano",
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Polvo de cabra",
+            "text": "Hecho con placenta obtenida del alumbramiento de un cabrito. Cura temporalmente cualquier enfermedad. Los síntomas regresan a las pocas horas.",
+            "gear": [
+              {
+                "id": "goat-powder",
+                "name": "Polvo de cabra"
+              }
+            ]
+          },
+          {
+            "name": "Zafiro maldito",
+            "text": "Vale 200 mo. Regresa a tu bolsillo poco después de gastar lo que te hayan pagado por él. No te puedes deshacer de él.",
+            "gear": [
+              {
+                "id": "cursed-sapphire",
+                "name": "Zafiro maldito"
+              }
+            ]
+          },
+          {
+            "name": "Tatuaje alquímico",
+            "text": "Tienes tatuado un perro, gato o pájaro que puede abandonar tu cuerpo cuando se lo pidas. Sigue tus órdenes lo mejor que puede y te transmitirte las heridas que recibe haciéndote perder puntos de FUE (Insignificante).",
+            "gear": [
+              {
+                "id": "alchemical-tattoo",
+                "name": "Tatuaje alquímico",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "cutpurse",
     "name": "Cortabolsas",
     "description": "Habitas el espacio gris entre los que tienen poder y los que no. Encuentras oportunidades donde otros solo ven caos.",
+    "names": [
+      "Arlo",
+      "Lyra",
+      "Eamon",
+      "Salina",
+      "Elara",
+      "Freya",
+      "Bull",
+      "Sparrow",
+      "Ivy",
+      "Silas"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -268,12 +998,195 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Dónde fue tu última gran hazaña?",
+        "rows": [
+          {
+            "text": "En la casa de verano de un noble. El lugar estaba lleno de vino caro (+20 mo) pero nada más de valor. Tienes un cortacadenas.",
+            "gold": "20",
+            "gear": [
+              {
+                "id": "fence-cutters",
+                "name": "Cortacadenas"
+              }
+            ]
+          },
+          {
+            "text": "En un banco. (¡Te atraparon con las manos en la masa!). Tienes una marca solo visible a la luz del fuego, y cualquiera que vea la marca puede pedirte una cerveza. Tienes alambre retráctil.",
+            "gear": [
+              {
+                "id": "retractable-wires",
+                "name": "Alambre retráctil"
+              }
+            ]
+          },
+          {
+            "text": "En un almacén gremial. Tienes una escalera (Voluminosa, 3 metros) y polvo cegador (1 uso).",
+            "gear": [
+              {
+                "id": "cutpurses-ladder",
+                "name": "Escalera plegable",
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "blinding-powder",
+                "name": "Polvo cegador",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "En el negocio de un prestamista. Alguien se te adelantó, pero dejó abandonado un pergamino de Ojo arcano (Insignificante). Ojo arcano: puedes ver a través de un globo ocular mágico flotante que vuela a tus órdenes.",
+            "gear": [
+              {
+                "name": "Pergamino (Ojo arcano)",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "En el cuartel del alguacil. Lograste huir, pero dejaste atrás a algunos amigos. Tienes una cuerda de seda resistente y una sensación de mareo.",
+            "gear": [
+              {
+                "id": "strong-silk-rope",
+                "name": "Cuerda de seda resistente"
+              }
+            ]
+          },
+          {
+            "text": "En una universidad. Te vieron, pero no fueron tras de ti. Aún no sabes por qué. Tienes bombas de humo (3 usos).",
+            "gear": [
+              {
+                "id": "smoke-pellets",
+                "name": "Bombas de humo",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Con qué te ayudas en tus robos?",
+        "rows": [
+          {
+            "name": "Anillo felino",
+            "text": "2 cargas. Puedes trepar por las paredes y caer con seguridad. Recarga: Pon el anillo en la cola de un gato callejero.",
+            "gear": [
+              {
+                "id": "catring",
+                "name": "Anillo felino",
+                "uses": {
+                  "count": 2,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Dedo dorado",
+            "text": "1 carga. Un dedal que imita cualquier llave común. Recarga: Deposítalo con al menos de 100 mo durante una noche.",
+            "gear": [
+              {
+                "id": "gildfinger",
+                "name": "Dedo dorado",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Vidrio esclarecedor",
+            "text": "3 usos. Un monóculo que te permite ver a través de paredes u otros obstáculos. Se rompe tras su tercer uso.",
+            "gear": [
+              {
+                "id": "glimpse-glass",
+                "name": "Vidrio esclarecedor",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Silbato encantador",
+            "text": "1 carga. Los oyentes escuchan una voz encantadora y familiar en la distancia que no pueden resistirse a seguir. Recarga: Tu personaje pierde un recuerdo apreciado (Describe cuál es).",
+            "gear": [
+              {
+                "id": "sweetwhistle",
+                "name": "Silbato encantador",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Velo del errante",
+            "text": "1 carga. Úsalo para mezclarte entre la multitud y parecer un simple indigente. Recarga: Dona todas las ganancias del día a los pobres (Insignificante).",
+            "gear": [
+              {
+                "id": "vagrants-veil",
+                "name": "Velo del errante",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Peonza invertida",
+            "text": "1 uso. Al girar, el tiempo retrocede 30 segundos. Todo el mundo recuerda lo acontecido.",
+            "gear": [
+              {
+                "id": "reverse-teetotum",
+                "name": "Peonza invertida",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "beast-handler",
     "name": "Domador de Bestias",
     "description": "Solo tú puedes caminar entre las criaturas salvajes, sin miedo y al mando para ordenarles qué hacer.",
+    "names": [
+      "Amara",
+      "Wulf",
+      "Mireille",
+      "Soren",
+      "Freki",
+      "Aster",
+      "Gerrik",
+      "Boreas",
+      "Veda",
+      "Matheus"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -321,12 +1234,137 @@
         "name": "Soga",
         "note": "7.5 metros"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué criaturas son tu especialidad?",
+        "rows": [
+          {
+            "name": "Arácnidos",
+            "text": "Tienes una vara de llama rápida y una lata de aceite (6 usos). Puede destruir un gran nido de arañas en segundos.",
+            "gear": [
+              {
+                "id": "quick-flame-rod",
+                "name": "Vara de llama rápida"
+              },
+              {
+                "id": "oil-can",
+                "name": "Lata de aceite",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Felinos",
+            "text": "Tienes un saco de hipérico. Su olor puede calmar y dominar incluso a los gatos más grandes.",
+            "gear": [
+              {
+                "name": "Saco de hipérico"
+              }
+            ]
+          },
+          {
+            "name": "Caninos",
+            "text": "Tienes una corona de acónito y una red grande. También, es efectiva contra hombres lobo.",
+            "gear": [
+              {
+                "id": "wolfsbane-wreath",
+                "name": "Corona de acónito"
+              },
+              {
+                "id": "large-net",
+                "name": "Red grande"
+              }
+            ]
+          },
+          {
+            "name": "Aves",
+            "text": "Tienes un silbato de trino (3 cargas). Puede imitar el canto de cualquier pájaro e incluso utilizarse para enviar mensajes sencillos. Recarga: Alimenta a una cría de pájaro como lo haría su madre y luego sopla de nuevo.",
+            "gear": [
+              {
+                "id": "warble-whistle",
+                "name": "Silbato de trino",
+                "uses": {
+                  "count": 3,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Roedores",
+            "text": "Tienes una flauta de hueso que emite un sonido agudo que sólo pueden oír los roedores. Mientras toques, te seguirán, incluso hasta la muerte.",
+            "gear": [
+              {
+                "id": "pan-flute",
+                "name": "Flauta de hueso"
+              }
+            ]
+          },
+          {
+            "name": "Serpientes",
+            "text": "Tienes una piedra calefactora que genera un calor irresistible y, además, un vial de antitoxina (2 usos).",
+            "gear": [
+              {
+                "id": "warming-stone",
+                "name": "Piedra calefactora"
+              },
+              {
+                "id": "antitoxin",
+                "name": "Antitoxina",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué capacidad única te ofrecen a ti las criaturas salvajes?",
+        "rows": [
+          {
+            "text": "Hay más mundo del que alcanzamos a ver. Con un poco de concentración y guardando silencio, puedes tomar prestados los sentidos de una criatura de tu especialidad que esté cerca de ti y percibir a través de ellos."
+          },
+          {
+            "text": "El comportamiento de las bestias dice más de lo que podemos percibir. Cuando observas a una bestia de tu especialidad, obtienes información sobre patrones climáticos y desastres inminentes."
+          },
+          {
+            "text": "El instinto de caza es muy poderoso, siempre prevalece. Percibes cuando los depredadores, incluso los que no son de tu especialidad, están cerca."
+          },
+          {
+            "text": "Hay lazos muy íntimos, que sin saber, te unen a tierras desconocidas. Tu probabilidad de perderte en un terreno dominado por las bestias de tu especialidad se reduce un paso (p. ej.: 4 en 6 se reduce a 3 en 6)."
+          },
+          {
+            "text": "La melodía de la naturaleza puede escucharse si sintonizas con su ritmo. Cuando estás rodeado de criaturas de tu especialidad, ellas pueden alertarte con antelación de peligros acechantes."
+          },
+          {
+            "text": "La supervivencia no es más que la capacidad para adaptarse a la situación. Una vez al día, puedes adoptar una característica simple de una criatura de tu especialidad (dedos palmeados, visión nocturna, etc.). Añade una Fatiga tras cada uso."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "hexenbane",
     "name": "Erradicador de Brujería",
     "description": "Eres un mero dígito en la infalible mano de la justicia. Vas donde otros temen pisar, íntegro y tenaz.",
+    "names": [
+      "Percival",
+      "Felix",
+      "Isolde",
+      "Wolfram",
+      "Aldric",
+      "Eira",
+      "Oswin",
+      "Ivor",
+      "Brunhilda",
+      "Beatrix"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -379,12 +1417,142 @@
           "bulky"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "¿A qué Orden perteneces?",
+        "rows": [
+          {
+            "text": "Orden de las Encrucijadas. Tienes un buscador de Líneas Ley de bolsillo. Apunta hacia las Líneas Ley cercanas y otras fuentes de poder arcano. Si lo pierdes, el castigo es la muerte.",
+            "gear": [
+              {
+                "id": "pocket-leyfinder",
+                "name": "Buscador de Líneas Ley"
+              }
+            ]
+          },
+          {
+            "text": "Orden de la Estrella Sangrante. Tienes una maza de hierro estelar (1d8). Brilla tenuemente en la oscuridad y se calienta mucho en presencia de brujería.",
+            "gear": [
+              {
+                "id": "star-iron-mace",
+                "name": "Maza de hierro estelar",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Orden del Sello de Vidrio. Tienes una espada corta (1d8) y una cota de mallas (Armadura 2, Voluminosa). Tienes contactos en casi todos los pueblos (cuanto más rural, mejor) que están dispuestos a proporcionarte ayuda, comida o incluso armas.",
+            "gear": [
+              {
+                "name": "Espada corta",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              },
+              {
+                "id": "chainmail",
+                "name": "Cota de malla",
+                "armor": {
+                  "value": 2
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Orden del Ojo Blanco. Tienes un fragmento de cristal del Vacío. Mira a través de él con un ojo para ver marcas invisibles, criaturas, y otros efectos mágicos. Pierdes la visión de ese ojo durante la siguiente hora (quedas Exhausto).",
+            "gear": [
+              {
+                "id": "voidglass-shard",
+                "name": "Fragmento de cristal del Vacío"
+              }
+            ]
+          },
+          {
+            "text": "Orden de Canaas. Una vez al día puedes transformarte en lobo. Tienes una cadena de azogue. Sin ella, no puedes volver a tu forma original.",
+            "gear": [
+              {
+                "id": "quicksilver-chain",
+                "name": "Cadena de azogue"
+              }
+            ]
+          },
+          {
+            "text": "Orden del Velo Silencioso. Tienes una piedra apagafuegos (2 usos) envuelta en una arpillera. Una vez expuesta al aire, extingue cualquier llama cercana.",
+            "gear": [
+              {
+                "id": "quell-stone",
+                "name": "Piedra apagafuegos",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué votos hiciste?",
+        "rows": [
+          {
+            "name": "Honestidad",
+            "text": "Elige un tipo de arma (contundente, cortante, etc.). Los ataques contra ti de este tipo tienen Desventaja. Si rompes tu voto de honestidad, pierdes 1d4 de VOL."
+          },
+          {
+            "name": "Pobreza",
+            "text": "Tienes un Libro de Hechizos (Desmontar). Solo tú puedes usarlo. Si rompes tu voto de pobreza, explota (1d12 de daño a FUE). Desmontar: Puedes separar y volver a unir cualquier parte de tu cuerpo a voluntad, sin sufrir daño ni dolor. Mantienes el control sobre las partes separadas. Regenera cualquier página rasgada o dañada.",
+            "gear": [
+              {
+                "name": "Libro de Hechizos (Desmontar)"
+              }
+            ]
+          },
+          {
+            "name": "Altruismo",
+            "text": "Eres inmune a efectos mágicos como Encantar, Odio, Frenesí, etc. Si rompes tu voto, pierdes 1d6 de VOL."
+          },
+          {
+            "name": "Misericordia",
+            "text": "Elige un tipo de arma (contundente, cortante, etc.). Tus ataques con ese tipo de arma tienen Ventaja. Si rompes tus votos de misericordia, nunca podrás usar de nuevo ese tipo de arma."
+          },
+          {
+            "name": "Caridad",
+            "text": "Una vez al día puedes librarte de una Fatiga. Si rompes tus votos de caridad, pierdes para siempre un espacio de tu Inventario."
+          },
+          {
+            "name": "Valentía",
+            "text": "Cuando infliges Daño Crítico por primera vez, ganas +4 de PG, recuperando tu cantidad previa de PG al final de ese combate. Si rompes tus votos de valentía, mueres."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "scrivener",
     "name": "Escriba",
     "description": "Copias textos antiguos e iluminas manuscritos, grabando las voces de los ingeniosos, los grandes y los poderosos.",
+    "names": [
+      "Lazlo",
+      "Stilo",
+      "Akshara",
+      "Pisa",
+      "Ji-Yun",
+      "Kalamos",
+      "Hugo",
+      "Shui",
+      "Kalam",
+      "Julius"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -429,12 +1597,156 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué obras te has guardado?",
+        "rows": [
+          {
+            "text": "Lenguas Salvajes. Un conjunto de pergaminos encuadernados en cuero. Una obra seminal que cataloga los lenguajes ocultos de las bestias y cómo entenderlos.",
+            "gear": [
+              {
+                "id": "the-wild-tongue",
+                "name": "Lenguas Salvajes (libro)"
+              }
+            ]
+          },
+          {
+            "text": "Sinfonía Silenciosa. Encuadernada en una envoltura fluorescente. Es muy rara, cataloga los signos sutiles utilizados por aquellos que emplean la magia de invisibilidad.",
+            "gear": [
+              {
+                "id": "the-silent-symphony",
+                "name": "Sinfonía Silenciosa (libro)"
+              }
+            ]
+          },
+          {
+            "text": "Tratado sobre el Abismo. Un libro negro sin descripción. Un texto profundo y en gran parte teórico que describe las Raíces, así como información sobre la ubicación exacta de un Portal cercano.",
+            "gear": [
+              {
+                "id": "a-treatise-on-the-abyss",
+                "name": "Tratado sobre el Abismo (libro)"
+              }
+            ]
+          },
+          {
+            "text": "Vals de las Estrellas. Encuadernado con una fina cubierta de cuero y un cierre en forma de cometa. Detallados mapas astronómicos, movimientos celestes y festividades estelares. Muy valorado (100 mo) por su utilidad para los viajeros.",
+            "gear": [
+              {
+                "id": "the-star-waltz",
+                "name": "Vals de las Estrellas (libro)"
+              }
+            ]
+          },
+          {
+            "text": "La catedral y el Pabellón. Grandes pliegos con encuadernación rústica cubierto de vitela. Es realmente un libro de cuentos infantiles, pero los márgenes contienen información sobre viajar, comer y dormir en la floresta nubosa.",
+            "gear": [
+              {
+                "id": "the-cathedral-and-the-canopy",
+                "name": "La catedral y el Pabellón (libro)"
+              }
+            ]
+          },
+          {
+            "text": "Jardín de Cristal. Encuadernado en la cubierta de otro libro. Una obra herética, describe los materiales, procedimientos y ubicaciones óptimas para abrir un Portal.",
+            "gear": [
+              {
+                "id": "garden-of-glass",
+                "name": "Jardín de Cristal (libro)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué utilizas cuando necesitas compartir información confidencial?",
+        "rows": [
+          {
+            "name": "Tinta contra mentirijillas",
+            "text": "Brilla cuando se usa para escribir afirmaciones verdaderas, pero se desvanece si se usa para escribir falsedades.",
+            "gear": [
+              {
+                "id": "fib-ink",
+                "name": "Tinta contra mentirijillas"
+              }
+            ]
+          },
+          {
+            "name": "Piedras encriptadoras",
+            "text": "Un par de piedras negras afiladas. Cada una descifra cualquier mensaje escrito por la otra.",
+            "gear": [
+              {
+                "id": "cipher-stone",
+                "name": "Piedras encriptadoras"
+              }
+            ]
+          },
+          {
+            "name": "Pluma siemprepinta",
+            "text": "Una pluma que puede escribir sobre cualquier superficie, pero sigue necesitando tinta (Insignificante).",
+            "gear": [
+              {
+                "id": "everquill",
+                "name": "Pluma siemprepinta",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Vial susurrador",
+            "text": "Susurra un mensaje dentro del vial, y este lo reproducirá a quien lo abra a continuación.",
+            "gear": [
+              {
+                "id": "whisper-vial",
+                "name": "Vial susurrador"
+              }
+            ]
+          },
+          {
+            "name": "Lente sanguínea",
+            "text": "Extrae sangre de un objetivo sin que este lo sepa. Una gota robada, colocada en el ojo, revela recuerdos del objetivo del día anterior.",
+            "gear": [
+              {
+                "id": "sanguine-lens",
+                "name": "Lente sanguínea"
+              }
+            ]
+          },
+          {
+            "name": "Páginas reveladoras",
+            "text": "Un pergamino blanco. Quien lo despliega ve cómo sus acciones del día se revelan lentamente escritas en una caligrafía apretada.",
+            "gear": [
+              {
+                "id": "echo-leaf",
+                "name": "Páginas reveladoras",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fletchwind",
     "name": "Flechaveloz",
     "description": "Atacas desde lejos, pero eso no te convierte en cobarde. Haces música con la cuerda de tu arco: una advertencia, la silenciosa promesa de una muerte rápida.",
+    "names": [
+      "Flint",
+      "Feather",
+      "Crier",
+      "Thunder",
+      "Falcon",
+      "Pluck",
+      "Needle",
+      "Warsong",
+      "Hawk",
+      "Cai"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -485,12 +1797,159 @@
         },
         "note": "restaura 1d4 FUE"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Cómo aprendiste a usar tu arco?",
+        "rows": [
+          {
+            "text": "En combate. Si eres el primero en atacar, tu arco gana la cualidad Estallido en la primera ronda."
+          },
+          {
+            "text": "Practicando cetrería. Tienes un halcón [PG 3, FUE 5, DES 16, VOL 4, garras (1d6+1d6), mordedura (1d8)]. Solo come animales vivos."
+          },
+          {
+            "text": "Cazando. Al realizar la acción de supervivencia Forrajear, tu capacidad para conseguir raciones aumenta en un paso (por ejemplo, 1d4 se convierte en 1d6)."
+          },
+          {
+            "text": "Participando en torneos de tiro. Realizas el ataque con Ventaja si tu objetivo está inmóvil."
+          },
+          {
+            "text": "Entrenando. Si eres el primero en atacar, los ataques contra ti se realizan con Desventaja hasta que recibas daño en FUE."
+          },
+          {
+            "text": "Viajando. Cuando realizas la acción Viajar, tu experiencia reduce la posibilidad de perderte en un paso (p. ej. 4 en 6 se convierte en 3 en 6)."
+          }
+        ]
+      },
+      {
+        "question": "¿De qué tipo de madera está hecho tu arco?",
+        "rows": [
+          {
+            "name": "Tejo del oeste",
+            "text": "(1d6, Voluminoso). Puede blandirse como arma contundente (1d6). Ruidoso.",
+            "gear": [
+              {
+                "id": "western-yew-bow",
+                "name": "Arco de tejo del oeste",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Roble albar",
+            "text": "(1d8, Voluminoso). Si al golpear con él a un objetivo causas Daño Crítico, arrancas algo del blanco.",
+            "gear": [
+              {
+                "id": "sessile-oak-bow",
+                "name": "Arco de roble albar",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Pino piñonero",
+            "text": "(1d6, Voluminoso). Segrega una carga de savia pegajosa al día, puede ser utilizada (1 uso). La savia es altamente explosiva.",
+            "gear": [
+              {
+                "id": "stone-pine-bow",
+                "name": "Arco de pino piñonero",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Fresno blanco",
+            "text": "(1d6, Voluminoso). Puede ser usando como escudo en combate cuerpo a cuerpo (+1 de Armadura).",
+            "gear": [
+              {
+                "id": "white-ash-bow",
+                "name": "Arco de fresno blanco",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Bambú estriado",
+            "text": "(1d6). Plegable, sólo ocupa un espacio en el Inventario (pero se usa con las dos manos).",
+            "gear": [
+              {
+                "id": "striped-bamboo-bow",
+                "name": "Arco de bambú estriado",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Olmo montano",
+            "text": "(1d6, voluminoso). Protege al portador de venenos y toxinas siempre que lo lleve en la mano.",
+            "gear": [
+              {
+                "id": "wych-elm-bow",
+                "name": "Arco de olmo montano",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "bonekeeper",
     "name": "Guardahuesos",
     "description": "Eres el protector de los que ya no están. Escuchas los últimos susurros de los muertos cuando descienden bajo la fría e inquebrantable tierra.",
+    "names": [
+      "Rook",
+      "Ebon",
+      "Moro",
+      "Yew",
+      "Pall",
+      "Leth",
+      "Lenore",
+      "Barnaby",
+      "Vesper",
+      "Leder"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -529,12 +1988,163 @@
         "name": "Cadenas",
         "note": "3 metros"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué obtuviste de los muertos?",
+        "rows": [
+          {
+            "text": "Un amuleto con forma de cuervo. Puedes formular una pregunta a los muertos, pero ganarás una Fatiga por cada uso.",
+            "gear": [
+              {
+                "id": "crow-shaped-amulet",
+                "name": "Amuleto con forma de cuervo"
+              }
+            ]
+          },
+          {
+            "text": "Una herida mortal provocada por un resucitado desenfrenado. Te curaron, pero el daño que te hizo te convirtió en un paria. No necesitas aire ni sustento, pero eres susceptible al dolor y la muerte. Atrapado entre dos mundos, los muertos te ven como a uno de los suyos."
+          },
+          {
+            "text": "Un balde con sangre (Voluminoso) de un culto local a la muerte. Vacíalo para invocar a un seguidor hecho de lo que sea que este enterrado bajo el suelo. Tendrá PG 6, Armadura 1, FUE 13, DES 11, VOL 4, puños con esquirlas (1d8+1d8). Solo se puede invocar un seguidor a la vez. Si es derrotado, pierdes 1d4 de FUE permanentemente. Recarga: Llénalo de nuevo con la sangre de un guerrero moribundo.",
+            "gear": [
+              {
+                "id": "blood-pail",
+                "name": "Balde con sangre",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Un carromato funerario (+6 espacios) que utilizaste en tu último trabajo. Es tirado por un burro viejo y testarudo (+4 espacios, solo +2 espacios si tira del carromato, lento).",
+            "gear": [
+              {
+                "id": "burial-wagon",
+                "name": "Carromato funerario",
+                "quality": [
+                  "slow"
+                ],
+                "extraSlots": 6
+              },
+              {
+                "name": "Burro",
+                "extraSlots": 2
+              }
+            ]
+          },
+          {
+            "text": "Un Libro de Hechizos (Detectar Magia), robado de una antigua biblioteca. Tu familia sirve a una oscura deidad del inframundo, pero tú perdiste la fe. Aunque exiliado, continúas sirviéndola, incluso como apóstata. Detectar magia: puedes ver u oír auras mágicas cercanas. El libro se calienta al tocarlo cuando se usa magia cerca.",
+            "gear": [
+              {
+                "name": "Libro de Hechizos (Detectar Magia)"
+              }
+            ]
+          },
+          {
+            "text": "Una máscara de médico de la peste, después de que su dueño sucumbiera a la enfermedad que acabó con todos tus conocidos. ¡Debería habérsela puesto!",
+            "gear": [
+              {
+                "id": "plague-doctors-mask",
+                "name": "Máscara de médico de la peste"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué herramienta es indispensable en tu trabajo?",
+        "rows": [
+          {
+            "name": "Grillete",
+            "text": "Aunque viejo, sigue siendo efectivo incluso con los muy fuertes. No tienes la llave.",
+            "gear": [
+              {
+                "id": "manacles",
+                "name": "Grillete viejo"
+              }
+            ]
+          },
+          {
+            "name": "Esponja",
+            "text": "Supuestamente hecha de los restos de una rara criatura marina. Parece que nunca se seca.",
+            "gear": [
+              {
+                "id": "sponge",
+                "name": "Esponja que nunca se seca"
+              }
+            ]
+          },
+          {
+            "name": "Polea",
+            "text": "Ideal para mover lápidas, rocas o incluso cadáveres.",
+            "gear": [
+              {
+                "id": "pulley",
+                "name": "Polea"
+              }
+            ]
+          },
+          {
+            "name": "Incienso",
+            "text": "Perfecto para rituales o para mantener a raya a las moscas. Tranquilizante.",
+            "gear": [
+              {
+                "id": "incense",
+                "name": "Incienso ritual"
+              }
+            ]
+          },
+          {
+            "name": "Palanca",
+            "text": "Provoca 1d6 de daño. ¡A veces simplemente necesitas abrir esa maldita cosa!",
+            "gear": [
+              {
+                "id": "crowbar",
+                "name": "Palanca",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Repelente",
+            "text": "Un producto potente. Sin embargo, su etiqueta descolorida no deja claro qué es lo que repele. Quizás todo. 3 usos.",
+            "gear": [
+              {
+                "id": "repellent",
+                "name": "Repelente",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "marchguard",
     "name": "Guardia Fronterizo",
     "description": "Hiciste un juramento de sangre para patrullar la frontera y proteger el reino. Una vez hecho, el juramento no puede romperse.",
+    "names": [
+      "Gann",
+      "Light",
+      "Saoirse",
+      "Frost",
+      "Thorn",
+      "Reed",
+      "Dirk",
+      "Ragnar",
+      "Brie",
+      "Aasim"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -578,12 +2188,189 @@
           "value": 1
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Por qué decidiste hacer el juramento?",
+        "rows": [
+          {
+            "text": "Tu familia tiene una larga tradición de servicio, y fuiste entrenado desde pequeño en cómo sobrevivir en la naturaleza. Al realizar la acción de supervivencia Forrajear, tu rendimiento aumenta en un paso (por ejemplo, de 1d4 a 1d6)."
+          },
+          {
+            "text": "Como convicto, hacer el juramento es un medio de evitar tu castigo. Tienes un juego de ganzúas y una llave (Insignificante) de un refugio seguro.",
+            "gear": [
+              {
+                "id": "lockpicks",
+                "name": "Ganzúas"
+              },
+              {
+                "id": "key-to-a-safehouse",
+                "name": "Llave de un refugio seguro",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Siendo noble de nacimiento, te uniste para escapar de los problemas familiares. Tienes una lona de plumas de ganso (para dos personas), la robaste al irte de casa.",
+            "gear": [
+              {
+                "id": "goosefelt-tarp",
+                "name": "Lona de plumas de ganso"
+              }
+            ]
+          },
+          {
+            "text": "Cuando tu familia lo perdió todo, hiciste el juramento para evitar convertirte en una carga. Tienes raciones extra (3 usos) y cuchillos arrojadizos (1d6).",
+            "gear": [
+              {
+                "id": "rations",
+                "name": "Raciones",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              },
+              {
+                "id": "marchguards-throwing-knives",
+                "name": "Cuchillos arrojadizos",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Tu vida fue salvada por un miembro de la Guardia Fronteriza, y eso te inspiró a unirte a sus filas. Tienes una trampa de lazo y un cuaderno de bocetos lleno de dibujos detallados.",
+            "gear": [
+              {
+                "id": "snare-trap",
+                "name": "Trampa de lazo"
+              },
+              {
+                "id": "sketchbook",
+                "name": "Cuaderno de bocetos"
+              }
+            ]
+          },
+          {
+            "text": "Estabas en un lugar oscuro y decidiste que tu vida necesitaba un poco de disciplina. Aún no estás seguro de que haya sido una elección correcta. Tienes un abrigo de tela encerada y papel para mapear.",
+            "gear": [
+              {
+                "id": "oilskin-coat",
+                "name": "Abrigo de tela encerada"
+              },
+              {
+                "id": "mapping-paper",
+                "name": "Papel para mapear"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué portas como recordatorio de tu juramento?",
+        "rows": [
+          {
+            "name": "Insignia imponente",
+            "text": "Insignia de metal de honor de la Guardia. Puede abrirte puertas, pero siempre deja un rastro (Insignificante).",
+            "gear": [
+              {
+                "id": "impressive-pin",
+                "name": "Insignia imponente",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Brújula de juramento",
+            "text": "No apunta al norte, sino al integrante de la Guardia más cercano. También, te permite saber cuándo están cerca de tu posición.",
+            "gear": [
+              {
+                "id": "oath-compass",
+                "name": "Brújula de juramento"
+              }
+            ]
+          },
+          {
+            "name": "Piedras de atracción",
+            "text": "Dos piedras negras como el azabache. Cuando se separan, siempre ruedan una hacia la otra.",
+            "gear": [
+              {
+                "id": "pullstones",
+                "name": "Piedras de atracción"
+              }
+            ]
+          },
+          {
+            "name": "Vial de fuego",
+            "text": "Altamente alcohólico, pero extrañamente delicioso. Cuando se lanza, crea un muro de llamas de 3 metros de altura que se apaga después de unos minutos (1 uso).",
+            "gear": [
+              {
+                "id": "fireflask",
+                "name": "Vial de fuego",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Anillo de dolor",
+            "text": "Toca a una criatura herida para transferirte sus heridas. (Intercambia sus puntos de FUE perdida con la tuya). Recarga: Usa el anillo mientras estás completamente sano. Perderás 1 punto de FUE permanentemente (Insignificante).",
+            "gear": [
+              {
+                "id": "pain-band",
+                "name": "Anillo de dolor",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Desdicha cazadora",
+            "text": "Flechas de fuerte olor (3 usos). El aroma es lo suficientemente potente como para rastrearlas fácilmente.",
+            "gear": [
+              {
+                "id": "poachers-woe",
+                "name": "Desdicha cazadora",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "foundling",
     "name": "Huérfano",
     "description": "Una marca de nacimiento extraña, un olor peculiar: de alguna manera, el toque de otro lugar aún persiste. Dondequiera que estés, tienes dificultades para encajar.",
+    "names": [
+      "Faunus",
+      "Snowdrop",
+      "Wisp",
+      "Silverdew",
+      "Brim",
+      "Solstice",
+      "Steeleye",
+      "Artea",
+      "Gossamer",
+      "Hazel"
+    ],
+    "rolls": [
+      "omen"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -634,12 +2421,213 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Quién se hizo cargo de ti?",
+        "rows": [
+          {
+            "text": "Un viejo cazador. Ambos eran muy felices, hasta que la relación terminó. Coge un arco largo desgastado (1d8, Voluminoso) y un jubón de cuero (Armadura 1).",
+            "gear": [
+              {
+                "id": "weathered-longbow",
+                "name": "Arco largo desgastado",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "leather-jerkin",
+                "name": "Jubón de cuero",
+                "armor": {
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un boticario sabio que te enseñó las artes curativas pero siempre guardó las distancias. Tienes un bálsamo curativo (restaura 1d4 de FUE, 1 uso).",
+            "gear": [
+              {
+                "id": "healing-unguent",
+                "name": "Bálsamo curativo",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un druida, que te enseñó el lenguaje de los árboles. Cuando llegó el momento de partir, sólo te llevaste un báculo nudoso (1d8) y dejaste la promesa de que algún día volverías.",
+            "gear": [
+              {
+                "id": "gnarled-staff",
+                "name": "Báculo nudoso",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un rudo herrero de un aletargado pueblo ribereño. Siempre te mantuvo aislado. Ahora la forja está fría y has seguido adelante. Tienes un delantal de herrero (Insignificante) y una cota de malla remendada (Armadura 2, Voluminoso).",
+            "gear": [
+              {
+                "id": "smiths-apron",
+                "name": "Delantal de herrero",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "oft-mended-chain-mail",
+                "name": "Cota de malla remendada",
+                "armor": {
+                  "value": 2
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Una compañía de artistas ambulantes. Durante un tiempo, fueron como tu familia. Un día te despertaste y habían partido sin ninguna explicación. Tienes un libro de cuentos, una daga (1d6) y algunas preguntas sin respuestas.",
+            "gear": [
+              {
+                "id": "foundlings-storybook",
+                "name": "Libro de cuentos"
+              },
+              {
+                "id": "dagger",
+                "name": "Daga",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Monjes de un aislado monasterio en la floresta. Cuando sus normas se volvieron demasiado estrictas, te escabulliste. Tienes: hábito de monje (cálido, Insignificante) y Libro de Hechizos (controlar plantas). Controlar Plantas: Las plantas y árboles cercanos te obedecen y adquieren la habilidad de moverse a paso lento. Crecen hojas a lo largo de tu lomo y huele ligeramente a podredumbre.",
+            "gear": [
+              {
+                "id": "monks-habit",
+                "name": "Hábito de monje",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "name": "Libro de Hechizos (Controlar Plantas)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Cuál de tus posesiones te da suerte?",
+        "rows": [
+          {
+            "name": "Hierbas para pipa",
+            "text": "Tu carisma es tu amuleto. Las conversaciones tienden a fluir estupendamente tras fumar (6 usos).",
+            "gear": [
+              {
+                "id": "pipeweed",
+                "name": "Hierbas para pipa",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Jarra apestosa",
+            "text": "Al romper este frasco, se libera un olor tan repugnante que todos los que estén cerca deben realizar una Salvación de FUE o vomitar en el acto (1 uso).",
+            "gear": [
+              {
+                "id": "stink-jar",
+                "name": "Jarra apestosa",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Gusano de hiedra",
+            "text": "Gusano verde que a menudo se confunde con una mala hierba. Tragado entero, absorbe cualquier toxina o putrefacción del organismo antes de salir por la vía habitual.",
+            "gear": [
+              {
+                "id": "ivy-worm",
+                "name": "Gusano de hiedra"
+              }
+            ]
+          },
+          {
+            "name": "Piedra del sueño",
+            "text": "Piedra azul suave que ayuda a recordar los sueños con mayor claridad. Si se usa en exceso, puede causar adicción a los sueños.",
+            "gear": [
+              {
+                "id": "dream-stone",
+                "name": "Piedra del sueño"
+              }
+            ]
+          },
+          {
+            "name": "Vara mágica",
+            "text": "Un palo de madera del tamaño de un dedo que duplica su tamaño cada vez que se sumerge completamente en agua. No vuelve a encogerse.",
+            "gear": [
+              {
+                "id": "drowning-rod",
+                "name": "Vara mágica (crece con agua)"
+              }
+            ]
+          },
+          {
+            "name": "Pata de conejo",
+            "text": "La tienes desde siempre. Dicen que pertenecía a quien te abandonó, protege de la magia (salvación).",
+            "gear": [
+              {
+                "id": "rabbits-foot",
+                "name": "Pata de conejo",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "outrider",
     "name": "Jinete Escolta",
     "description": "Tus ingresos provienen de proteger caravanas, rastrear fugitivos o prestar tu espada a una causa. Tu camino no es solitario: siempre tendrás a tu caballo a tu lado.",
+    "names": [
+      "Ambrose",
+      "Lucius",
+      "Beauregard",
+      "Cornelius",
+      "Aria",
+      "Toph",
+      "Indigo",
+      "Delphine",
+      "Solene",
+      "Noa"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -695,12 +2683,170 @@
         "id": "spyglass",
         "name": "Catalejo"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué principio rige tu vida?",
+        "rows": [
+          {
+            "text": "No derramar sangre inocente: ningún testigo sufrirá daño bajo tu presencia. Tienes una rodela hecha a la medida (+1 de Armadura). Mientras la sostengas, no puedes ser movido por nadie siempre que ambos pies estén plantados en suelo firme.",
+            "gear": [
+              {
+                "id": "steadymade-buckler",
+                "name": "Rodela hecha a la medida",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "Venerar las herramientas de la muerte. Las armas deben ser respetadas y cuidadas meticulosamente. Tienes una piedra de afilar de hueso de dragón. Tras un ritual de afilado de media hora, los ataques con el arma tienen Ventaja hasta que provocan daño a FUE.",
+            "gear": [
+              {
+                "id": "wyrmbone-whetstone",
+                "name": "Piedra de afilar de hueso de dragón"
+              }
+            ]
+          },
+          {
+            "text": "Hasta la muerte, siempre: Nunca retrocedes en una pelea, sin importar tus probabilidades. Toma un silbato de la muerte, 1 carga. Su sonido asusta a todos los que lo oyen (Salvación de VOL o huyen). Recarga: Captura el último aliento de un guerrero moribundo.",
+            "gear": [
+              {
+                "id": "death-whistle",
+                "name": "Silbato de la muerte",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Respeta a los muertos: La muerte es un viaje que todos emprendemos y merece respeto. Tienes 30 mo adicionales. Siempre colocas dos piezas de oro en los párpados de un enemigo abatido. De alguna manera, siempre vuelven a ti.",
+            "gold": "30"
+          },
+          {
+            "text": "Cumple tu palabra: Tu palabra lo es todo. Una vez que has aceptado un trabajo, no lo sueltas hasta que lo terminas. Tienes un palo de cuentas viejo. Una vez que un juramento se marque en su superficie, el palo se endurece (1d8) hasta que se complete. El palo se romperá en dos si el juramento es roto.",
+            "gear": [
+              {
+                "id": "tally-stick",
+                "name": "Palo de cuentas viejo",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Paga tus deudas siempre: devuelves lo que debes, ya sea en monedas o en especies. No esperas menos de los demás. Tienes un libro de registros negruzco, y tira otra vez en la tabla de Vínculos.",
+            "rolls": [
+              "bond"
+            ],
+            "gear": [
+              {
+                "id": "blacked-out-ledger",
+                "name": "Libro de registros negruzco"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿De qué raza es tu caballo?",
+        "rows": [
+          {
+            "name": "Destrero pesado",
+            "text": "Una bestia hecha para la guerra, una criatura imponente. PG 8, Armadura 1, Pezuñas (1d10+1d10), +2 espacios.",
+            "gear": [
+              {
+                "id": "heavy-destrier",
+                "name": "Destrero pesado (caballo)",
+                "armor": {
+                  "value": 1
+                },
+                "extraSlots": 2
+              }
+            ]
+          },
+          {
+            "name": "Dandi patinegro",
+            "text": "Resistente y adaptable. Los terrenos Duros o Peligrosos se vuelven un paso más fáciles. PG 6, +4 espacios.",
+            "gear": [
+              {
+                "id": "blacklegged-dandy",
+                "name": "Dandi patinegro (caballo)",
+                "extraSlots": 4
+              }
+            ]
+          },
+          {
+            "name": "Colmillo firme",
+            "text": "Impresionantemente fuerte, capaz de transportar cargas pesadas. PG 4, +6 espacios (solo +2 espacios si transporta a dos personas).",
+            "gear": [
+              {
+                "id": "rivertooth",
+                "name": "Colmillo firme (caballo)",
+                "extraSlots": 6
+              }
+            ]
+          },
+          {
+            "name": "Cob Pío",
+            "text": "Inteligente, puede entender órdenes sencillas e incluso tiene instinto para el peligro. PG 6, +4 espacios.",
+            "gear": [
+              {
+                "id": "piebald-cob",
+                "name": "Cob Pío (caballo)",
+                "extraSlots": 4
+              }
+            ]
+          },
+          {
+            "name": "Pálido de Linden",
+            "text": "Altamente entrenado y ágil, puede realizar maniobras complejas en momentos de necesidad (no requiere Salvación de DES para huir). +3 espacios.",
+            "gear": [
+              {
+                "id": "linden-white",
+                "name": "Pálido de Linden (caballo)",
+                "extraSlots": 3
+              }
+            ]
+          },
+          {
+            "name": "Niebla errante",
+            "text": "Salvaje pero muy rápido, incluso en terrenos duros. Montura ligera. PG 4, +2 espacios.",
+            "gear": [
+              {
+                "id": "stray-fogger",
+                "name": "Niebla errante (caballo)",
+                "extraSlots": 2
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "jongleur",
     "name": "Juglar",
     "description": "¿Qué inspira más al alma que una canción, una estrofa y una buena actuación? ¿Por qué practicar durante años lo arcano cuando ya tienes la verdadera magia dentro de ti?",
+    "names": [
+      "Jax",
+      "Selene",
+      "Baladria",
+      "Ada",
+      "Mort",
+      "Saylor",
+      "Tripp",
+      "Lantos",
+      "Echo",
+      "Jubilo"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -747,12 +2893,170 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué pasó en tu última actuación?",
+        "rows": [
+          {
+            "text": "A pesar de tu preparación para realizar actos peligrosos, un actor murió y te culparon. Tienes un estoque corto (1d6) y usas una identidad falsa.",
+            "gear": [
+              {
+                "id": "jongleurs-rapier",
+                "name": "Estoque corto",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Al público le encantó tu melodía pegadiza sobre un noble y sus fracasos amorosos. Tienes un Libro de Hechizos (Leer mentes) y una orden de arresto. Leer mentes: Puedes oír los pensamientos superficiales de las criaturas cercanas. Utilizarlo prolongadamente puede hacer que el lector confunda los pensamientos de los demás con los suyos propios.",
+            "gear": [
+              {
+                "name": "Libro de Hechizos (Leer mentes)"
+              },
+              {
+                "name": "Orden de arresto",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Tu composición inaugural redujo a la audiencia a un amasijo balbuceante, murmurando sobre brillantes criaturas descendiendo del cielo nocturno. Más tarde, notaste que las notas se parecían a constelaciones estelares. Tienes un libro de astronomía y muchas preguntas.",
+            "gear": [
+              {
+                "id": "book-on-astronomy",
+                "name": "Libro de astronomía"
+              }
+            ]
+          },
+          {
+            "text": "Te burlaste de un olvidado dios de las mentiras y te maldijo por ello. Solo puedes hablar en rima perfecta. Irónicamente, esto te ha hecho más popular entre los tuyos. Tienes un tesauro (20 mo), si lo pierdes quedas Exhausto.",
+            "gear": [
+              {
+                "id": "thesaurus",
+                "name": "Tesauro maldito"
+              }
+            ]
+          },
+          {
+            "text": "Un accidente en el escenario te dejó una cicatriz. La multitud aplaudió, pensando que era parte del acto. Tienes una cota de malla de atrezo gastada (Armadura 1), una cicatriz memorable y miedo a los aplausos.",
+            "gear": [
+              {
+                "id": "stage-mail",
+                "name": "Cota de malla de atrezo",
+                "armor": {
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Tus dotes como titiritero solo eran superadas por tus capacidades como imitador. Eras tan bueno que te marcaron como brujo (literalmente) y te desterraron. Tienes una marioneta inquietante y un cráneo de conejo (Insignificante) que te protege contra encantamientos de control.",
+            "gear": [
+              {
+                "id": "uncanny-hand-puppet",
+                "name": "Marioneta inquietante"
+              },
+              {
+                "id": "rabbit-skull",
+                "name": "Cráneo de conejo",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿De qué baratija no te puedes desprender?",
+        "rows": [
+          {
+            "name": "Grilletes falsos",
+            "text": "Cómodos y de aspecto realista. Solo tú conoces el truco para liberarte de ellos.",
+            "gear": [
+              {
+                "id": "false-cuffs",
+                "name": "Grilletes falsos"
+              }
+            ]
+          },
+          {
+            "name": "Teatrillo de bolsillo",
+            "text": "Incluye juego de marionetas pequeñas y un escenario plegable. Bueno para distracciones rápidas.",
+            "gear": [
+              {
+                "id": "pocket-theatre",
+                "name": "Teatrillo de bolsillo"
+              }
+            ]
+          },
+          {
+            "name": "Violín espectral",
+            "text": "Un violín gris oscuro cuya inquietante melodía es replicada por un gemelo distante.",
+            "gear": [
+              {
+                "id": "ghost-violin",
+                "name": "Violín espectral"
+              }
+            ]
+          },
+          {
+            "name": "Librillo de cuentos trágicos",
+            "text": "Está prohibido en círculos respetables, este libro se vuelve menos obsceno y más estremecedor hacia el final. Valor: 100 mo.",
+            "gear": [
+              {
+                "id": "tragic-tales",
+                "name": "Librillo de cuentos trágicos"
+              }
+            ]
+          },
+          {
+            "name": "Máscara de mitos",
+            "text": "Una máscara de yeso que permite tomar la apariencia de un monstruo. Cuando te la quites, ganas una Fatiga.",
+            "gear": [
+              {
+                "id": "mythos-mask",
+                "name": "Máscara de mitos"
+              }
+            ]
+          },
+          {
+            "name": "Vidrio recuperable",
+            "text": "Una copa de vino que se puede romper varias veces y se reconstruye después de 24 horas. Hace un ruido muy fuerte.",
+            "gear": [
+              {
+                "id": "rebreak-glass",
+                "name": "Vidrio recuperable"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "prowler",
     "name": "Merodeador",
     "description": "Eres un espectro en la noche, una sombra fugaz que se desliza junto a su presa, invisible. Sabes que un día no te saldrás con la tuya. Lo esperas con ansias.",
+    "names": [
+      "Winda",
+      "Brielle",
+      "Theron",
+      "Chayse",
+      "Nuja",
+      "Dev",
+      "Raven",
+      "Baruani",
+      "Arawan",
+      "Sable"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -802,12 +3106,192 @@
           "stat": "fue"
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué fue lo último que cazaste?",
+        "rows": [
+          {
+            "text": "Una luciérnaga falsa. Atraía a acarreadores de agua con su cebo. Tienes una extremidad alquímica (1d8, Insignificante cuando se usa), para reemplazar la que te arrancó, y una lata de aceite (6 usos). La extremidad es inmune al calor y al veneno. Necesita ser engrasada diariamente.",
+            "gear": [
+              {
+                "id": "alchemical-limb",
+                "name": "Extremidad alquímica",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "oil-can",
+                "name": "Lata de aceite",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Una ortiga de hielo, que atrapaba y absorbía la fuerza vital a las ovejas. Perdiste tu paga porque el hongo que usaste para matarla terminó matando a la mitad del rebaño. Tienes una semilla de hielo (1 uso). Congela cualquier cuerpo de agua, sin importar el tamaño. ¡No te arriesgues a comerla!",
+            "gear": [
+              {
+                "id": "rime-seed",
+                "name": "Semilla de hielo",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Un rastrero de la ciénega plateada que mató a un ser querido. Ahora llevas su diente (Insignificante) en una cadena alrededor del cuello, como advertencia a otros de su especie. El diente vibra ligeramente cuando algo te acecha.",
+            "gear": [
+              {
+                "id": "silver-marsh-crawlers-tooth",
+                "name": "Diente de rastrero",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Un espíritu malicioso del bosque que envenenó una granja. Has recuperado una semilla corazón de las raíces de un árbol moribundo (plántala para crear un nuevo bosque). Además, tienes brazaletes de hierro (+1 de Armadura, Voluminosos).",
+            "gear": [
+              {
+                "id": "heartseed",
+                "name": "Semilla corazón"
+              },
+              {
+                "id": "iron-bracers",
+                "name": "Brazaletes de hierro",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Un lobo hueco que había estado asustando a viajantes. Te apiadaste de la criatura que estaba muerta de hambre y la cuidaste para que se recupere. Ahora te es leal hasta la muerte. Es un gran excavador. PG 5, FUE 11, DES 13, VOL 8, dientes (1d6)."
+          },
+          {
+            "text": "Un azul trinador. Sus gametos se pagan muy bien, si son extraídos con el debido cuidado. Tuviste éxito pero dejaste su nido a los lobos. Tienes un cuchillo de pelar (1d6), 20 mo extras y una terrible sensación de arrepentimiento.",
+            "gold": "20",
+            "gear": [
+              {
+                "id": "paring-knife",
+                "name": "Cuchillo de pelar",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué herramienta está siempre en tu mochila?",
+        "rows": [
+          {
+            "name": "Licor añejado",
+            "text": "Te mantiene caliente en los mejores momentos y puede usarse como explosivo en los peores (3 usos).",
+            "gear": [
+              {
+                "id": "fermented-spirits",
+                "name": "Licor añejado",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Marcador de rastro",
+            "text": "Un instrumento ruidoso que revela rastros cercanos, incluso cuando están ocultos.",
+            "gear": [
+              {
+                "id": "trail-shaker",
+                "name": "Marcador de rastro"
+              }
+            ]
+          },
+          {
+            "name": "Bálsamo somnoliento",
+            "text": "Una barra de cera. Si se hierve en agua, el vapor actúa como un agente somnífero.",
+            "gear": [
+              {
+                "id": "drowse-balm",
+                "name": "Bálsamo somnoliento"
+              }
+            ]
+          },
+          {
+            "name": "Picas y cuerda",
+            "text": "Para atravesar terrenos duros o para crear trampas y estructuras improvisadas.",
+            "gear": [
+              {
+                "id": "spike-and-cord",
+                "name": "Picas y cuerda"
+              }
+            ]
+          },
+          {
+            "name": "Sonajero de hierro",
+            "text": "Un generador de ruido para distraer o asustar a tu presa. Suena como una serpiente.",
+            "gear": [
+              {
+                "id": "iron-rattle",
+                "name": "Sonajero de hierro"
+              }
+            ]
+          },
+          {
+            "name": "Endurecedor",
+            "text": "Hace que cualquier material plano (tela, cuero, arena) sea tan duro como la piedra. Caro (20 mo por vial, 3 usos).",
+            "gear": [
+              {
+                "id": "hardening-glue",
+                "name": "Endurecedor",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "greenwise",
     "name": "Naturalista",
     "description": "Te adentras en las profundidades del Bosque, desentrañando sus secretos entre ramas ásperas y hojas susurrantes. No solo eres un erudito, también eres su confidente.",
+    "names": [
+      "Gunther",
+      "Moss",
+      "Fern",
+      "Lichen",
+      "Root",
+      "Willow",
+      "Sage",
+      "Yarrow",
+      "Rowan",
+      "Ash"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -858,12 +3342,181 @@
         ],
         "note": "efecto Proteger"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Cuándo te falló el Bosque?",
+        "rows": [
+          {
+            "text": "Cuando un espíritu malhumorado te maldijo por tomar algo que le pertenecía, señalándote como un enemigo jurado. Tienes una piedra de bezoar. Al tragarla por completo cura de cualquier veneno (1 uso, a menos de que la recuperes).",
+            "gear": [
+              {
+                "id": "bezoar-stone",
+                "name": "Piedra de bezoar",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Cuando un amigo muy cercano desapareció en el Bosque. Ahora ves su rostro en cualquier té que prepares. Tienes una poción somnífera (3 usos).",
+            "gear": [
+              {
+                "id": "soporific-concoction",
+                "name": "Poción somnífera",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Cuando fuiste envenenado y perdiste los sentidos del gusto y del olfato. Ahora puedes soportar gases nocivos y llevas contigo una antitoxina (2 usos).",
+            "gear": [
+              {
+                "id": "antitoxin",
+                "name": "Antitoxina",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Cuando tus experimentos cambiaron el tono de tu piel a un color verde y comenzaste a nutrirte como las plantas. No necesitas raciones, pero un día sin suficiente luz solar y agua te deja Exhausto."
+          },
+          {
+            "text": "Cuando tu impresionante ejemplar de flor aro gigante ganó un concurso local y mató a un juez. Huiste con el dinero del premio (100 mo) y una orden de arresto.",
+            "gold": "100",
+            "gear": [
+              {
+                "name": "Orden de arresto",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Cuando creaste una tintura restauradora que también causa, por accidente, infertilidad. Tienes una poción curativa que restaura completamente la FUE. Solo tú conoces sus efectos secundarios.",
+            "gear": [
+              {
+                "id": "greenwises-healing-potion",
+                "name": "Poción curativa (efectos secundarios desconocidos)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué te mantiene a salvo dentro del Bosque?",
+        "rows": [
+          {
+            "name": "Amadou",
+            "text": "Un hongo bermellón que arde con bastante facilidad (3 usos).",
+            "gear": [
+              {
+                "id": "amadou",
+                "name": "Amadou",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Delphinium",
+            "text": "Permite respirar debajo del agua hasta una hora (1 uso, aunque su utilización se puede fraccionar de acuerdo con el tiempo de utilización).",
+            "gear": [
+              {
+                "id": "delphinium",
+                "name": "Delphinium",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Tallo pegajoso",
+            "text": "Tallo leñoso que tras masticarse se endurece como un pegamento imposible de disolver (2 usos).",
+            "gear": [
+              {
+                "id": "tacky-stalk",
+                "name": "Tallo pegajoso",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mecha de luz tenue",
+            "text": "Colocada en el centro de una jaula de hierro forjado, proporciona luz tenue mientras pueda alimentarse del dolor y miedo próximos.",
+            "gear": [
+              {
+                "id": "wisp-lantern",
+                "name": "Mecha de luz tenue"
+              }
+            ]
+          },
+          {
+            "name": "Bomba de semillas",
+            "text": "Un saco de lona lleno de semillas que explotan al golpearlo con algo. Causa 1d6 daño (Estallido, 3 usos).",
+            "gear": [
+              {
+                "id": "seed-bomb",
+                "name": "Bomba de semillas",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Enredadera de zarza",
+            "text": "Atrapa a cualquier criatura de hasta el tamaño de un caballo (Salvación de FUE para liberarse, reusable).",
+            "gear": [
+              {
+                "id": "briarvine",
+                "name": "Enredadera de zarza"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "aurifex",
     "name": "Orífice",
     "description": "Eres un artesano de lo arcano, un forjador de las fuerzas sutiles. En el crisol de tu taller, las leyes que rigen este mundo se deforman para adaptarse a tus necesidades.",
+    "names": [
+      "Hestia",
+      "Basil",
+      "Rune",
+      "Prism",
+      "Ember",
+      "Quintess",
+      "Aludel",
+      "Mordant",
+      "Salaman",
+      "Jazia"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -904,12 +3557,182 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué experimento salió mal?",
+        "rows": [
+          {
+            "text": "Hubo una explosión y perdiste el sentido del olfato. Bueno, casi: puedes olfatear el oro como un cerdo las trufas. Tienes una lata de rapé (6 usos) para recuperar tu carencia. Úsala todos los días o te quedarás Exhausto.",
+            "gear": [
+              {
+                "id": "tin-of-snuff",
+                "name": "Lata de rapé",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Has desmaterializado a una querida mascota. Ahora te sigue a todas partes, invisible pero siempre presente. Aunque ella no puede interactuar en el reino físico, tú puedes percibir a través de sus sentidos (añade una Fatiga tras cada uso). La mascota sigue órdenes básicas."
+          },
+          {
+            "text": "Fuiste expuesto a un suero de la verdad de acción prolongada cuyos efectos aún no han desaparecido. El trastorno tiene sus ventajas: tampoco puedes repetir las mentiras que has oído."
+          },
+          {
+            "text": "Eras experto en la creación de oro falso, que era casi tan bueno como el real. Al final, descubrieron tu treta y tuviste que huir a toda prisa. Tienes un lingote de metal pesado y oro en polvo (3 usos).",
+            "gear": [
+              {
+                "id": "metal-ingot",
+                "name": "Lingote de metal pesado"
+              },
+              {
+                "id": "gold-powder",
+                "name": "Oro en polvo",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Tu receta alquímica funcionó, pero un rival robó el borrador de tu escrito antes de que se pudieran confirmar tus afirmaciones. Tienes un prototipo de trabuco (1d12, Estallido, Voluminoso) que tarda un turno en recargarse. Deseas cobrar venganza.",
+            "gear": [
+              {
+                "id": "blunderbuss",
+                "name": "Trabuco prototipo",
+                "damage": {
+                  "dice": [
+                    "1d12"
+                  ],
+                  "blast": true
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ridiculizado por descubrir cómo convertir el oro en plomo, eres un hazmerreír. Tienes una botella de disolvente universal (2 usos) que disuelve todo lo que toca en sus partes constituyentes.",
+            "gear": [
+              {
+                "id": "universal-solvent",
+                "name": "Disolvente universal",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué maravilla alquímica es el producto de tu última genialidad?",
+        "rows": [
+          {
+            "name": "Gomina pirofórica",
+            "text": "Líquido verde pegajoso que se incendia al contacto con el aire y arde durante 8 horas. No puede extinguirse (1 uso).",
+            "gear": [
+              {
+                "id": "pyrophoric-gel",
+                "name": "Gomina pirofórica",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Esfera explosiva",
+            "text": "Una bola de hierro del tamaño de una cabeza, llena de polvo explosivo que estalla al impactar (1d12, Estallido, Voluminosa, 1 uso).",
+            "gear": [
+              {
+                "id": "blast-sphere",
+                "name": "Esfera explosiva",
+                "damage": {
+                  "dice": [
+                    "1d12"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Aqua vitae",
+            "text": "Purifica cualquier líquido, convirtiéndolo en agua pura. Beberla cura 1d6 de FUE (1 uso).",
+            "gear": [
+              {
+                "id": "aqua-vita",
+                "name": "Aqua vitae",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Piedra imitadora",
+            "text": "Captura una frase corta que puede repetir posteriormente.",
+            "gear": [
+              {
+                "id": "mimic-stone",
+                "name": "Piedra imitadora"
+              }
+            ]
+          },
+          {
+            "name": "Polvo chispeante",
+            "text": "Se enciende fácil y rápidamente. Útil para encender fuego o como artefacto incendiario (3 usos).",
+            "gear": [
+              {
+                "id": "spark-dust",
+                "name": "Polvo chispeante",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Homúnculo",
+            "text": "Una réplica de arcilla en miniatura de ti mismo que sigue todas tus órdenes. Odia estar vinculado a ti y se queja amargamente siempre que puede. Cualquier daño infligido al homúnculo, te afecta a ti. PG 3, FUE 4, DES 13, VOL 5."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fungal-forager",
     "name": "Recolector Fúngico",
     "description": "Sigues los susurros de la tierra profunda, el pulso rítmico del bosque de micelio que crece bajo la superficie. La oscuridad no te causa terror. Además, te encantan las setas.",
+    "names": [
+      "Unther",
+      "Woozy",
+      "Hilda",
+      "Current",
+      "Leif",
+      "Ratan",
+      "Mourella",
+      "Lal",
+      "Per",
+      "Madrigal"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -953,12 +3776,182 @@
         "id": "metal-pail",
         "name": "Cubo de metal"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Qué hongo extraño has descubierto?",
+        "rows": [
+          {
+            "text": "Trompeta chillona. Cuando se expone a la luz, grita tan fuerte que todos los ataques cercanos (incluidos los tuyos) quedan en Desventaja (2 usos).",
+            "gear": [
+              {
+                "id": "shrieking-trumpet",
+                "name": "Trompeta chillona",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Seta antorcha. Cuando se aplasta, crea una luz azul fría durante un breve periodo de tiempo. (2 usos).",
+            "gear": [
+              {
+                "id": "torch-fungus",
+                "name": "Seta antorcha",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Trufa asesina. Amarga, altamente tóxica y muy rara (vale 50 mo entre los asesinos). Ilegal en casi todos lados (1 uso).",
+            "gear": [
+              {
+                "id": "murderous-truffle",
+                "name": "Trufa asesina",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Píleo infernal. La exposición directa a su aroma provoca náuseas intensas, incluso vómitos. Si se usa en un lugar cerrado, los presentes huyen del sitio. Contenido en una botella de cristal (1 uso).",
+            "gear": [
+              {
+                "id": "hellcap",
+                "name": "Píleo infernal",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Brotecopa. Ingiérelo para reducirte al tamaño de un ratón (tus pertenencias permanecen del mismo tamaño). Recuperas tu tamaño original en una hora, pero de manera intermitente (1 uso).",
+            "gear": [
+              {
+                "id": "sproutcup",
+                "name": "Brotecopa",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Raízflor. Un hongo blanco que solo se encuentra en cadáveres profundamente enterrados. Ingiérelo para restaurar 1d6 VOL. Soñarás con los muertos y sus historias (1 uso).",
+            "gear": [
+              {
+                "id": "rootflower",
+                "name": "Raízflor",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué te mantiene en tus cabales, incluso en la más absoluta oscuridad?",
+        "rows": [
+          {
+            "name": "Caracol brillante",
+            "text": "Emite una bioluminiscencia tenue. Se alimenta con una ración cada dos días.",
+            "gear": [
+              {
+                "id": "glowsnail",
+                "name": "Caracol brillante"
+              }
+            ]
+          },
+          {
+            "name": "Chal de seda de polilla",
+            "text": "Una manta resistente a la intemperie, también puede apagar un fuego sin sufrir daños.",
+            "gear": [
+              {
+                "id": "silk-moth-shawl",
+                "name": "Chal de seda de polilla"
+              }
+            ]
+          },
+          {
+            "name": "Flor de leche",
+            "text": "Un estimulante ligero. Masticarlo te hace inmune al Pánico durante la siguiente hora (3 usos).",
+            "gear": [
+              {
+                "id": "milkflower",
+                "name": "Flor de leche",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luxbrújula",
+            "text": "Vibra suavemente a medida que se acerca al sol. Eventualmente, el ruido se vuelve ensordecedor.",
+            "gear": [
+              {
+                "id": "luxcompass",
+                "name": "Luxbrújula"
+              }
+            ]
+          },
+          {
+            "name": "Tejido de pereza",
+            "text": "Un tejido duro y resistente a la intemperie, útil para colgarse de los árboles. Cuando tu personaje está dentro de él, suma +1 de Armadura.",
+            "gear": [
+              {
+                "id": "sloth-tarp",
+                "name": "Tejido de pereza"
+              }
+            ]
+          },
+          {
+            "name": "Grasa minera",
+            "text": "Ideal para desencajar una gema, una herramienta o una extremidad de una grieta estrecha. Altamente explosivo (3 usos).",
+            "gear": [
+              {
+                "id": "miners-grease",
+                "name": "Grasa minera",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "half-witch",
     "name": "Semibruja",
     "description": "Nacida tanto en el mundo de los mortales como del que no se ve a simple vista, eres enigmática para unos y aterradora para otros.",
+    "names": [
+      "Solena",
+      "Veles",
+      "Bryn",
+      "Sabine",
+      "Razvan",
+      "Rowena",
+      "Galen",
+      "Nyx",
+      "Vex",
+      "Iwan"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -1004,12 +3997,157 @@
         "id": "ghillie-suit",
         "name": "Ropa de camuflaje"
       }
+    ],
+    "tables": [
+      {
+        "question": "¿Con qué regresaste de la corte de las Hadas Unseelie?",
+        "rows": [
+          {
+            "text": "Un violín de rosa negra (Voluminoso). Su música causa una intensa tristeza e inmovilidad en los mortales cercanos (el resto solo quedan fascinados). No sabes cómo tocarlo.",
+            "gear": [
+              {
+                "id": "black-rose-fiddle",
+                "name": "Violín de rosa negra",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Piernas de papel. Eres extremadamente ligera y puedes caer desde varios pisos de altura sin lastimarte. Intenta evitar que se te rasgen o mojen."
+          },
+          {
+            "text": "Pesadilla viviente que habita en ti y se manifiesta cuando estás en peligro. Tiene tus mismos Puntos de Características y PG; ataca con garras (1d8+1d8). Desaparece al recibir Daño Crítico (recibe 1d4 de daño a VOL), reaparece en la siguiente luna llena."
+          },
+          {
+            "text": "Un cuervo, como familiar, [PG 8, FUE 3, DES 11, VOL 13, pico (1d6)]. Habla como un ser inteligente y está completamente entregado a ti."
+          },
+          {
+            "text": "Espina de zarza. Puede perforar cualquier material orgánico (provoca mucho dolor) pero, al ser removida, no deja rastro de la perforación.",
+            "gear": [
+              {
+                "id": "briar-thorn",
+                "name": "Espina de zarza"
+              }
+            ]
+          },
+          {
+            "text": "Conoces el nombre verdadero de una criatura férica. Puedes invocar al propietario de ese nombre para que te sirva, pero solo una vez. También, puedes vender el nombre a un precio alto, si consigues un buen comprador."
+          }
+        ]
+      },
+      {
+        "question": "¿Qué poción portas y con qué ingredientes raros lo elaboraste?",
+        "rows": [
+          {
+            "name": "Cenizas revitalizantes",
+            "text": "Restos de un espíritu de los árboles. Espolvoréalos para reaviviar la llama de un fuego extinguido, o devolver a la vida a una criatura que ha muerto hace apenas unos instantes (3 usos).",
+            "gear": [
+              {
+                "id": "rebirth-ash",
+                "name": "Cenizas revitalizantes",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Pluma de glamur",
+            "text": "Plumas de un ave de fuego. Puede hacer que cualquier criatura se parezca a otra (o incluso a una cosa) de manera convincente (1 uso).",
+            "gear": [
+              {
+                "id": "glamour-feather",
+                "name": "Pluma de glamur",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Semilla de espino blanco",
+            "text": "Semilla de un fruto del Otro Mundo, recogida durante el equinoccio de primavera. Al plantarla, brota un refugio lujoso que se derrumba al día siguiente, al salir la luna (1 uso).",
+            "gear": [
+              {
+                "id": "hawthorn-seed",
+                "name": "Semilla de espino blanco",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Savia del árbol de piedra",
+            "text": "Savia obtenida a cambio de sangre. Se endurece cuando se frota sobre cualquier tipo de superficie (+1 de Armadura, 3 usos).",
+            "gear": [
+              {
+                "id": "stonetree-sap",
+                "name": "Savia del árbol de piedra",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                },
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Polvo nocturno",
+            "text": "Hecho a partir de la quema ritual de seis búhos. Al lanzarlo al aire, el día se convierte en noche por un breve período de tiempo (2 usos).",
+            "gear": [
+              {
+                "id": "nightdust-powder",
+                "name": "Polvo nocturno",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Piedra arcana",
+            "text": "Recolectada de un río que fluye desde el Otro Mundo. Al sacarla de su lata de hierro, puede absorber los efectos de un poder mágico activo. Al destruirla, el poder se libera (1 uso).",
+            "gear": [
+              {
+                "id": "hex-stone",
+                "name": "Piedra arcana",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "rill-runner",
     "name": "Surcador de Arroyos",
     "description": "Cantas las historias que se cuentan sobre los ríos y lagos, tus talentos calman a amigos y elementos por igual. Has visto más que la mayoría, pero nunca parece ser suficiente para ti.",
+    "names": [
+      "Gale",
+      "Piper",
+      "Brook",
+      "Adair",
+      "Stone",
+      "Dale",
+      "Wren",
+      "Cliff",
+      "Rain",
+      "Robin"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -1056,6 +4194,130 @@
             "1d6"
           ]
         }
+      }
+    ],
+    "tables": [
+      {
+        "question": "¿Cuál es tu canción más celebrada?",
+        "rows": [
+          {
+            "text": "El paso doble del remendador. Narra las graciosas peripecias de un viajero que debe entregar unos regalos. Tienes un silbato de caña. Cualquiera que esté al alcance de su silbido, debe superar una tirada de VOL si pretende realizar una acción violenta.",
+            "gear": [
+              {
+                "id": "reed-whistle",
+                "name": "Silbato de caña"
+              }
+            ]
+          },
+          {
+            "text": "La sílfide y su amante. Narra la atrevida historia del espíritu y su amor perdido. Tienes un nudo de brisa (3 cargas). Crea una fuerte brisa a voluntad. Recarga: átalo a un mástil durante una tormenta.",
+            "gear": [
+              {
+                "id": "breeze-knot",
+                "name": "Nudo de brisa",
+                "uses": {
+                  "count": 3,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "text": "La devoción de Harper. Narra la triste y corta historia de un músico que se enamoró de una estrella. Tienes un laúd azul cielo. Revela las constelaciones, sin importar el clima que haga.",
+            "gear": [
+              {
+                "id": "celestial-lute",
+                "name": "Laúd azul cielo"
+              }
+            ]
+          },
+          {
+            "text": "La carpa pescadora. Una célebre canción sobre una enorme carpa que siempre parece escabullirse. Tienes un carrete de hilo de pesca (5 usos). Cada zambullida en el río garantiza una captura, aunque puede que lo que captures no sea agradable.",
+            "gear": [
+              {
+                "id": "river-twine",
+                "name": "Carrete de hilo de pesca",
+                "uses": {
+                  "count": 5,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Melodía de la corriente plateada. Es como una canción de cuna pero sin letra alguna, imita el sonido de la corriente del agua. Tienes una flauta de piedra que puede calmar las aguas de casi cualquier río.",
+            "gear": [
+              {
+                "id": "stone-flute",
+                "name": "Flauta de piedra"
+              }
+            ]
+          },
+          {
+            "text": "El zorzal y el prado. Narra una historia melancólica cantada a dos voces. Tienes una pluma de ave para escribir (1 uso, Insignificante). Un mapa dibujado con esta pluma revela el curso más rápido entre dos puntos.",
+            "gear": [
+              {
+                "id": "rill-runners-feather-quill",
+                "name": "Pluma de ave para escribir",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "¿Qué ha costeado tus travesías?",
+        "rows": [
+          {
+            "name": "Actuaciones",
+            "text": "Las actuaciones en tabernas siempre dan alojamiento y comida. ¡A veces incluso te dan propinas! Tienes 1d6 mo extra.",
+            "gold": "1d6"
+          },
+          {
+            "name": "Escolta",
+            "text": "Acompañas a aquellos que tienen miedo de viajar solos. Tienes un estoque (1d8).",
+            "gear": [
+              {
+                "name": "Estoque",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Comercio",
+            "text": "Compras barato y vendes caro, siempre ganando lo suficiente para sobrevivir. Tienes un objeto por valor de 20 mo o menos en la Tabla de Mercado."
+          },
+          {
+            "name": "Transporte",
+            "text": "Entregas paquetes “frágiles” por todo el país. Tienes al menos un contacto en toda ciudad importante."
+          },
+          {
+            "name": "Amigo de marineros",
+            "text": "Navegando sobre aguas turbulentas y contra vientos peligrosos, siempre te aseguras de que el barco llegue a su destino. Tu pasaje siempre es gratuito."
+          },
+          {
+            "name": "Guía",
+            "text": "Guías a caravanas y viajeros a través de tierras fluviales. Tienes un mapa relevante para tu próximo viaje.",
+            "gear": [
+              {
+                "name": "Mapa",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   }

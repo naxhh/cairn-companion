@@ -235,6 +235,14 @@
 	gap: 0.4em;
 }
 
+.cairn-background-table {
+	margin-top: 0.6em;
+}
+
+.cairn-background-table ol {
+	margin: 0.2em 0;
+}
+
 .cairn-inventory-header {
 	display: flex;
 	align-items: center;

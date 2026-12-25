@@ -3,6 +3,18 @@
     "id": "aurifex",
     "name": "Aurifex",
     "description": "You are an artisan of the arcane, a smith of subtle forces. In the crucible of your workshop, the laws that govern this world are warped to suit your needs.",
+    "names": [
+      "Hestia",
+      "Basil",
+      "Rune",
+      "Prism",
+      "Ember",
+      "Quintess",
+      "Aludel",
+      "Mordant",
+      "Salaman",
+      "Jazia"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -43,12 +55,182 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "What went horribly wrong?",
+        "rows": [
+          {
+            "text": "There was an explosion, and you lost your sense of smell. Well, almost: you can sniff out gold as a pig does truffles. Take a Tin of Snuff (6 uses) to dampen the impact. Use it every day or become deprived.",
+            "gear": [
+              {
+                "id": "tin-of-snuff",
+                "name": "Tin of Snuff",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "You dematerialized a beloved pet. Now it follows you around, invisible but always present. Although it cannot interact with the physical realm, you are able to share its senses. (Add a Fatigue each time.) It follows basic commands."
+          },
+          {
+            "text": "You were exposed to a long-acting truth serum whose effects have yet to wear off. The disorder has its advantages: you cannot repeat lies you've heard, either."
+          },
+          {
+            "text": "You were adept at creating fake gold, which is almost as good. Eventually, your ruse was discovered, and you had to make a hasty retreat. Take a heavy Metal Ingot and Gold Powder (3 uses).",
+            "gear": [
+              {
+                "id": "metal-ingot",
+                "name": "Metal Ingot"
+              },
+              {
+                "id": "gold-powder",
+                "name": "Gold Powder",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Your alchemical recipe worked, but a rival stole the blueprint before your claims could be proven. Take a prototype Blunderbuss (1d12, blast, bulky) that takes one round to reload, and a taste for revenge.",
+            "gear": [
+              {
+                "id": "blunderbuss",
+                "name": "Blunderbuss",
+                "damage": {
+                  "dice": [
+                    "1d12"
+                  ],
+                  "blast": true
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Ridiculed for discovering how to turn gold into lead, you were a laughing stock. Take a bottle of Universal Solvent (2 uses) that dissolves anything it touches into its constituent parts.",
+            "gear": [
+              {
+                "id": "universal-solvent",
+                "name": "Universal Solvent",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What alchemical marvel is the product of your latest ingenuity?",
+        "rows": [
+          {
+            "name": "Pyrophoric Gel",
+            "text": "A sticky green fluid that catches fire when exposed to air, then burns for 8 hours. Cannot be extinguished (1 use).",
+            "gear": [
+              {
+                "id": "pyrophoric-gel",
+                "name": "Pyrophoric Gel",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Blast Sphere",
+            "text": "A head-sized iron ball filled with explosive powder that detonates on impact (1d12, blast, bulky, 1 use).",
+            "gear": [
+              {
+                "id": "blast-sphere",
+                "name": "Blast Sphere",
+                "damage": {
+                  "dice": [
+                    "1d12"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Aqua Vita",
+            "text": "Purifies any liquid, converting it to pure water. Drinking it cures 1d6 STR (1 use).",
+            "gear": [
+              {
+                "id": "aqua-vita",
+                "name": "Aqua Vita",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mimic Stone",
+            "text": "Records a short phrase that can later be played back.",
+            "gear": [
+              {
+                "id": "mimic-stone",
+                "name": "Mimic Stone"
+              }
+            ]
+          },
+          {
+            "name": "Spark Dust",
+            "text": "Ignites easily and quickly. Useful for starting a fire or as an incendiary device (3 uses).",
+            "gear": [
+              {
+                "id": "spark-dust",
+                "name": "Spark Dust",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Homunculus",
+            "text": "A miniature clay replica of yourself that follows your every command. It hates being enthralled to you and complains bitterly whenever possible. Any damage done to the homunculus is also done to you. 3 HP, 4 STR, 13 DEX, 5 WIL"
+          }
+        ]
+      }
     ]
   },
   {
     "id": "barber-surgeon",
     "name": "Barber-Surgeon",
     "description": "You walk the line between healer and harrower, knowing the frailty of the flesh but also the secrets that lie within. With the right tools, life and death are merely words.",
+    "names": [
+      "Wilmot",
+      "Patch",
+      "Lancet",
+      "Sawbones",
+      "Theo",
+      "Cutwell",
+      "Humor",
+      "Landsford",
+      "Goodeye",
+      "Johanna"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -102,12 +284,151 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "How have you \"improved\" yourself?",
+        "rows": [
+          {
+            "text": "You have a replacement eye that can magnify objects, act as a telescope, and provide minimal night vision. You cannot wear anything metal on your head, and the presence of strong magnets make you deprived."
+          },
+          {
+            "text": "One foot is mostly metal (kick, 1d6), and you treat some Tough terrain as Easy. Carry a Oil Can (6 uses). Without a daily application, you are deprived and noisy.",
+            "gear": [
+              {
+                "id": "oil-can",
+                "name": "Oil Can",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "One of your fingers has been swapped, the bone replaced by gold and iron. Take a Hook and a Screwdriver that can attach to the fingertip.",
+            "gear": [
+              {
+                "name": "Hook"
+              },
+              {
+                "name": "Screwdriver"
+              }
+            ]
+          },
+          {
+            "text": "Both ears have been surgically enhanced, tripling your hearing. You can focus on a specific sound, such as a conversation, at a great distance. You wear an ear flap to protect against sudden loud noises (WIL save to avoid temporary paralysis)."
+          },
+          {
+            "text": "Your chest is lined with alchemical sigils, toughening the skin (1 Armor). Wearing other metallic armor nullifies the effect."
+          },
+          {
+            "text": "One arm is fully metal and comes off at the shoulder. It can be used as a weapon (1d8, bulky when not attached) and can move independently if you are within sight of it."
+          }
+        ]
+      },
+      {
+        "question": "What rare tool is essential to your work?",
+        "rows": [
+          {
+            "name": "Regrowth Salve",
+            "text": "Regrows a body part over the course of a day. 1 use.",
+            "gear": [
+              {
+                "id": "regrowth-salve",
+                "name": "Regrowth Salve",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Graftgrub",
+            "text": "A small worm that can fuse inanimate objects with parts of the body. 1 use.",
+            "gear": [
+              {
+                "id": "graftgrub",
+                "name": "Graftgrub",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Woundwax",
+            "text": "Heals wounds from fire or chemicals (restoring full STR) but nothing else. 2 uses.",
+            "gear": [
+              {
+                "id": "woundwax",
+                "name": "Woundwax",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Quicksilver",
+            "text": "A stimulant. Go first in combat, and automatically pass any WIL saves for one hour. Addictive: Save STR or become deprived after 24 hours without it. 4 uses.",
+            "gear": [
+              {
+                "id": "quicksilver",
+                "name": "Quicksilver",
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Pneuma Pump",
+            "text": "Portable iron lungs (bulky). Enables life-saving surgery or underwater breathing.",
+            "gear": [
+              {
+                "id": "pneuma-pump",
+                "name": "Pneuma Pump",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Lodestone",
+            "text": "Draws out dangerous elements from the body and acts as a powerful magnetic force.",
+            "gear": [
+              {
+                "id": "lodestone",
+                "name": "Lodestone"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "beast-handler",
     "name": "Beast Handler",
     "description": "You alone can walk among the creatures of the wild, fearless and in control. You share a connection with animals that others can only dream of... so long as you don't become their snack.",
+    "names": [
+      "Amara",
+      "Wulf",
+      "Mireille",
+      "Soren",
+      "Freki",
+      "Aster",
+      "Gerrik",
+      "Boreas",
+      "Veda",
+      "Matheus"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -155,12 +476,137 @@
         "name": "Rope",
         "note": "25ft"
       }
+    ],
+    "tables": [
+      {
+        "question": "What creature is your specialty?",
+        "rows": [
+          {
+            "name": "Arachnids",
+            "text": "Take a Quick-Flame Rod and an Oil Can (6 uses). It can destroy a large spider nest in seconds.",
+            "gear": [
+              {
+                "id": "quick-flame-rod",
+                "name": "Quick-Flame Rod"
+              },
+              {
+                "id": "oil-can",
+                "name": "Oil Can",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Felines",
+            "text": "Take a sack of Whiskerwort. Its odor can calm and control even the largest of cats.",
+            "gear": [
+              {
+                "name": "Sack of Whiskerwort"
+              }
+            ]
+          },
+          {
+            "name": "Canines",
+            "text": "Take a wreath of Wolfsbane and a Large Net. Effective against werewolves as well.",
+            "gear": [
+              {
+                "id": "wolfsbane-wreath",
+                "name": "Wolfsbane Wreath"
+              },
+              {
+                "id": "large-net",
+                "name": "Large Net"
+              }
+            ]
+          },
+          {
+            "name": "Birds",
+            "text": "Take a Warble-Whistle (3 charges). It can imitate any bird call and can even be used to send simple messages. Recharge: Feed a baby bird as its mother would, then blow.",
+            "gear": [
+              {
+                "id": "warble-whistle",
+                "name": "Warble-Whistle",
+                "uses": {
+                  "count": 3,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Rodents",
+            "text": "Take a Pan Flute that emits a high-pitched sound that only rodents can hear. So long as you play, they will follow, even to their deaths.",
+            "gear": [
+              {
+                "id": "pan-flute",
+                "name": "Pan Flute"
+              }
+            ]
+          },
+          {
+            "name": "Serpents",
+            "text": "Take a Warming Stone that generates an irresistible heat and a vial of Antitoxin (2 uses).",
+            "gear": [
+              {
+                "id": "warming-stone",
+                "name": "Warming Stone"
+              },
+              {
+                "id": "antitoxin",
+                "name": "Antitoxin",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What have you learned from the creatures of the wild?",
+        "rows": [
+          {
+            "text": "That there is far more to the world than meets the eye. With quiet concentration, you can borrow the senses of a nearby creature of your specialty."
+          },
+          {
+            "text": "That the behavior of beasts is a language in itself. When observing beasts of your specialty you gain insight into weather patterns and impending disasters."
+          },
+          {
+            "text": "That the pulse of the hunt is a powerful impulse. You have a sense for when predators, even those not of your specialty are near."
+          },
+          {
+            "text": "That the land is a language unto itself. Your chance of becoming lost in a terrain dominated by the beasts of your specialty is reduced by one step (e.g. 4-in-6 becomes 3-in-6)."
+          },
+          {
+            "text": "That nature's symphony can be heard if you attune to its rhythm. When surrounded by creatures of your specialty, they can alert you to approaching danger before it arrives."
+          },
+          {
+            "text": "That survival is all about adaptability. Once per day, you may take on a simple feature from a creature of your specialty (webbed fingers, night vision, etc.). Add a Fatigue each time."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "bonekeeper",
     "name": "Bonekeeper",
     "description": "You are a shepherd to the departed. You listen to the final whispers of the dead as they descend into the cold, unyielding earth. You know that to fully celebrate the gift of life, we must honor its finale as well.",
+    "names": [
+      "Rook",
+      "Ebon",
+      "Moro",
+      "Yew",
+      "Pall",
+      "Leth",
+      "Bea",
+      "Barnaby",
+      "Vesper",
+      "Leder"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -199,12 +645,163 @@
         "name": "Chains",
         "note": "10ft"
       }
+    ],
+    "tables": [
+      {
+        "question": "What did you take from the dead?",
+        "rows": [
+          {
+            "text": "A crow-shaped amulet. You can ask a question of the dead but must add a Fatigue each time. They do not always speak truthfully.",
+            "gear": [
+              {
+                "id": "crow-shaped-amulet",
+                "name": "Crow-Shaped Amulet"
+              }
+            ]
+          },
+          {
+            "text": "A mortal wound from a freed revenant. You were healed, but the disfigurement has made you a pariah. You require neither air nor sustenance but are still subject to pain and death. Trapped between worlds, the dead see you as one of their own."
+          },
+          {
+            "text": "A Blood Pail (bulky) from a local death-cult. Empty it to raise a servant built from whatever is buried below, with 6 HP, 1 Armor, 13 STR, 11 DEX, 4 WIL, and shard fists (1d8+1d8). Only one servant can be raised at a time. If destroyed, you permanently lose 1d4 STR. Recharge: Fill with the blood of a dying warrior.",
+            "gear": [
+              {
+                "id": "blood-pail",
+                "name": "Blood Pail",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "A burial wagon (+6 slots, slow) from your last job. It came with a stubborn old donkey (+4 slots, only +2 slots if pulling wagon).",
+            "gear": [
+              {
+                "id": "burial-wagon",
+                "name": "Burial Wagon",
+                "quality": [
+                  "slow"
+                ],
+                "extraSlots": 6
+              },
+              {
+                "name": "Donkey",
+                "extraSlots": 2
+              }
+            ]
+          },
+          {
+            "text": "The Detect Magic Spellbook, stolen from an ancient library. Your family worked in service to an obscure underworld deity, but you lost your faith. Though exiled, you continue to serve, even as an apostate. Detect Magic: You can see or hear nearby magical auras. Becomes warm to the touch when magic is used nearby.",
+            "gear": [
+              {
+                "name": "Spellbook (Detect Magic)"
+              }
+            ]
+          },
+          {
+            "text": "A plague doctor's mask, after its owner succumbed to the disease that wiped out everyone you once knew. They should have kept it on.",
+            "gear": [
+              {
+                "id": "plague-doctors-mask",
+                "name": "Plague Doctor's Mask"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What tool was invaluable in your work?",
+        "rows": [
+          {
+            "name": "Manacles",
+            "text": "Though old, it's still effective even against the very strong. You don't have the key.",
+            "gear": [
+              {
+                "id": "manacles",
+                "name": "Manacles"
+              }
+            ]
+          },
+          {
+            "name": "Sponge",
+            "text": "Supposedly made from the remains of a rare sea creature. It never seems to dry out.",
+            "gear": [
+              {
+                "id": "sponge",
+                "name": "Sponge"
+              }
+            ]
+          },
+          {
+            "name": "Pulley",
+            "text": "Great for moving gravestones, rocks, or even bodies.",
+            "gear": [
+              {
+                "id": "pulley",
+                "name": "Pulley"
+              }
+            ]
+          },
+          {
+            "name": "Incense",
+            "text": "Perfect for rituals or to keep the flies at bay. Cools the blood.",
+            "gear": [
+              {
+                "id": "incense",
+                "name": "Incense"
+              }
+            ]
+          },
+          {
+            "name": "Crowbar",
+            "text": "1d6 damage. Sometimes you just need to get the damn thing open!",
+            "gear": [
+              {
+                "id": "crowbar",
+                "name": "Crowbar",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Repellent",
+            "text": "Powerful stuff. Its faded label makes it unclear what it is actually meant to repel, though. Perhaps everything. 3 uses.",
+            "gear": [
+              {
+                "id": "repellent",
+                "name": "Repellent",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "cutpurse",
     "name": "Cutpurse",
     "description": "You live in the grey space between those who have power and those who don’t. You find opportunity where others see only chaos. With nimble fingers, you unburden both the richest merchant and the lowliest guard.",
+    "names": [
+      "Arlo",
+      "Lyra",
+      "Eamon",
+      "Salina",
+      "Elara",
+      "Freya",
+      "Bull",
+      "Sparrow",
+      "Ivy",
+      "Silas"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -256,12 +853,198 @@
           "petty"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "What was your last big job?",
+        "rows": [
+          {
+            "text": "A noble's summer home. The place was full of fancy wine (+20gp) but not much else. Take Fence Cutters.",
+            "gold": "20",
+            "gear": [
+              {
+                "id": "fence-cutters",
+                "name": "Fence Cutters"
+              }
+            ]
+          },
+          {
+            "text": "A bank. (You were caught.) You bear a brand only visible by firelight, and anyone who sees the mark can ask you for a beer. Take Retractable Wires.",
+            "gear": [
+              {
+                "id": "retractable-wires",
+                "name": "Retractable Wires"
+              }
+            ]
+          },
+          {
+            "text": "A guild warehouse. Take a Ladder (bulky, 10ft) and Blinding Powder (1 use).",
+            "gear": [
+              {
+                "id": "cutpurses-ladder",
+                "name": "Cutpurse's Ladder",
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "blinding-powder",
+                "name": "Blinding Powder",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Moneylender. Someone beat you to the job but left behind a Scroll of Arcane Eye (petty). Arcane Eye: You can see through a magical floating eyeball that flies around at your command.",
+            "gear": [
+              {
+                "name": "Scroll (Arcane Eye)",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Constable's quarters. You escaped but left some friends behind. Take Strong Silk Rope (30ft) and a queasy feeling.",
+            "gear": [
+              {
+                "id": "strong-silk-rope",
+                "name": "Strong Silk Rope"
+              }
+            ]
+          },
+          {
+            "text": "A university. You were seen but not pursued. You still don't know why. Take Smoke Pellets (3 uses).",
+            "gear": [
+              {
+                "id": "smoke-pellets",
+                "name": "Smoke Pellets",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What helps you steal?",
+        "rows": [
+          {
+            "name": "Catring",
+            "text": "2 charges. Climb up walls and fall safely. Recharge: Place the ring on a stray cat's tail.",
+            "gear": [
+              {
+                "id": "catring",
+                "name": "Catring",
+                "uses": {
+                  "count": 2,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Gildfinger",
+            "text": "1 charge. A finger glove that mimics any mundane key. Recharge: Bundle it with at least 100gp for a night.",
+            "gear": [
+              {
+                "id": "gildfinger",
+                "name": "Gildfinger",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Glimpse Glass",
+            "text": "3 uses. A monocle that lets you see through walls or other obstructions. It shatters after the last use.",
+            "gear": [
+              {
+                "id": "glimpse-glass",
+                "name": "Glimpse Glass",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Sweetwhistle",
+            "text": "1 charge. Listeners hear a soft, familiar voice in the distance that they cannot resist following. Recharge: Lose a dear memory. (Describe it.)",
+            "gear": [
+              {
+                "id": "sweetwhistle",
+                "name": "Sweetwhistle",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Vagrant's Veil",
+            "text": "1 charge. Wear it to blend seamlessly into crowds, appearing as a simple pauper. Recharge: Donate the day's winnings to the poor. Petty",
+            "gear": [
+              {
+                "id": "vagrants-veil",
+                "name": "Vagrant's Veil",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Reverse Teetotum",
+            "text": "1 use. When spun, time skips backwards 30 seconds. Everyone remembers what happened.",
+            "gear": [
+              {
+                "id": "reverse-teetotum",
+                "name": "Reverse Teetotum",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fieldwarden",
     "name": "Fieldwarden",
     "description": "Protectors of the harvest, defense against pests, thieves, and beasts. A position of great honor, while it lasts: many guardians do not live out their natural lives. Roll a second time on the Bonds table.",
+    "names": [
+      "Seed",
+      "Thresh",
+      "Dibber",
+      "Sow",
+      "Stalk",
+      "Harrow",
+      "Cobb",
+      "Flax",
+      "Briar",
+      "Rye"
+    ],
+    "rolls": [
+      "bond"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -319,12 +1102,182 @@
         },
         "note": "pick the type"
       }
+    ],
+    "tables": [
+      {
+        "question": "What got the better of you?",
+        "rows": [
+          {
+            "text": "A voracious swarm of pests that swallowed crops and animals alike. With nothing to defend, you left. Take Gale Seed Extract (3 uses). Ingesting it lets you sprint with a speed four times your regular rate. Afterward you add two Fatigue.",
+            "gear": [
+              {
+                "id": "gale-seed-extract",
+                "name": "Gale Seed Extract",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A crop spirit, angered by a poor tithing. The fires consumed nearly everything, and afterward you were able to gather a pouch of Fireseeds (1d8, blast, 4 uses).",
+            "gear": [
+              {
+                "id": "fieldwardens-fireseeds",
+                "name": "Fieldwarden's Fireseeds",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "An antlered, toothy demon that nearly ended you. Take a blood-stained Bone Knife (1d6). On Critical Damage, its next attack becomes enhanced from contact with blood.",
+            "gear": [
+              {
+                "id": "bone-knife",
+                "name": "Bone Knife",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "The Withering, a type of stem rot from the Roots. Take a Diseased Crop (6 uses) that quickly decays any plant it touches.",
+            "gear": [
+              {
+                "id": "diseased-crop",
+                "name": "Diseased Crop",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Wolves, or so you thought. You are now a Werewolf [8 HP, 15 STR, 14 DEX, claws (1d6+1d6), bite (1d8)]. Your WIL remains the same. You can turn at will (once per day) but must make a WIL save to revert. Anyone left alive from your attacks must make a WIL save to avoid infection."
+          },
+          {
+            "text": "Crop thieves. Not all of them survived, but you were outnumbered. Start with +1d4 HP and a Cusped Falchion (1d8).",
+            "hp": "1d4",
+            "gear": [
+              {
+                "id": "cusped-falchion",
+                "name": "Cusped Falchion",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What tool saved your life?",
+        "rows": [
+          {
+            "name": "Bloodvine Whip",
+            "text": "1d8 damage. On Critical Damage, it drains the target's blood, granting the weapon's next attack the blast quality",
+            "gear": [
+              {
+                "id": "bloodvine-whip",
+                "name": "Bloodvine Whip",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Clatter Keeper",
+            "text": "A hand-cranked device that emits a loud noise, frightening away most creatures.",
+            "gear": [
+              {
+                "id": "clatter-keeper",
+                "name": "Clatter Keeper"
+              }
+            ]
+          },
+          {
+            "name": "Sun Stick",
+            "text": "Provides ample warmth and light for up to one hour. Recharge: Leave in heavy sunlight for a full day. 1 use.",
+            "gear": [
+              {
+                "id": "sun-stick",
+                "name": "Sun Stick",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Root Tether",
+            "text": "When thrown, binds a creature as large as a wolf to the soil for a short time.",
+            "gear": [
+              {
+                "id": "root-tether",
+                "name": "Root Tether"
+              }
+            ]
+          },
+          {
+            "name": "Greenwhistle",
+            "text": "A small flute that calms plants, making passage through areas heavy with plant life a bit easier.",
+            "gear": [
+              {
+                "id": "greenwhistle",
+                "name": "Greenwhistle"
+              }
+            ]
+          },
+          {
+            "name": "Everbloom Band",
+            "text": "A circlet adorned with flowers that never wilt. On Critical Damage, the flowers dissolve into dust, but you act as if your save succeeded (STR loss still occurs).",
+            "gear": [
+              {
+                "id": "everbloom-band",
+                "name": "Everbloom Band"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fletchwind",
     "name": "Fletchwind",
     "description": "You strike from afar, but that does not make you a coward. You are a musician, the song of your bowstring naught but a warning, singing the silent promise of a quick death.",
+    "names": [
+      "Flint",
+      "Feather",
+      "Crier",
+      "Thunder",
+      "Falcon",
+      "Pluck",
+      "Needle",
+      "Warsong",
+      "Hawk",
+      "Cai"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -376,12 +1329,156 @@
         },
         "note": "restores 1d4 STR"
       }
+    ],
+    "tables": [
+      {
+        "question": "How did you earn your bow?",
+        "rows": [
+          {
+            "text": "War. If you are first to attack, your bow gains the blast property for the first round."
+          },
+          {
+            "text": "Falconry. You keep a falcon [3 hp, 5 STR, 16 DEX, 4 WIL, claws (1d6+1d6), bite (1d8)]. It only eats live game."
+          },
+          {
+            "text": "Hunting. When taking the Supply action, your ability to secure Rations increases by one step (e.g. 1d4 becomes 1d6)."
+          },
+          {
+            "text": "Tournaments. Attacks with your bow are enhanced if the target is immobile."
+          },
+          {
+            "text": "Training. If you are the first to attack, melee attacks against you are impaired until you take STR damage."
+          },
+          {
+            "text": "Scouting. When taking the Travel action, your presence decreases the chance of getting lost by one step (e.g. 4-in-6 becomes 3-in-6)."
+          }
+        ]
+      },
+      {
+        "question": "What kind of wood is your bow made from?",
+        "rows": [
+          {
+            "text": "Western Yew (1d6, bulky). Can be wielded as a blunt weapon (1d6). Noisy.",
+            "gear": [
+              {
+                "id": "western-yew-bow",
+                "name": "Western Yew Bow",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Sessile Oak (1d8, bulky). Slams into targets. On Critical Damage something is torn off.",
+            "gear": [
+              {
+                "id": "sessile-oak-bow",
+                "name": "Sessile Oak Bow",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Stone Pine (1d6, bulky). Produces one use of Sticky Sap per day. The sap is highly explosive.",
+            "gear": [
+              {
+                "id": "stone-pine-bow",
+                "name": "Stone Pine Bow",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "White Ash (1d6, bulky). Can be used in place of a shield in melee combat (+1 Armor).",
+            "gear": [
+              {
+                "id": "white-ash-bow",
+                "name": "White Ash Bow",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Striped Bamboo (1d6). Collapsible, it only requires one slot (but still requires both hands).",
+            "gear": [
+              {
+                "id": "striped-bamboo-bow",
+                "name": "Striped Bamboo Bow",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Wych Elm (1d6, bulky). Protects the bearer from poisons and toxins, so long as they are holding it.",
+            "gear": [
+              {
+                "id": "wych-elm-bow",
+                "name": "Wych Elm Bow",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "foundling",
     "name": "Foundling",
     "description": "An odd birthmark, a strange smell: somehow, the touch of elsewhere still lingers. Wherever you are, you have trouble fitting in. Roll on the Omens table (even if you're not the youngest player), but keep the results private for now.",
+    "names": [
+      "Faunus",
+      "Snowdrop",
+      "Wisp",
+      "Silverdew",
+      "Brim",
+      "Solstice",
+      "Steeleye",
+      "Artea",
+      "Gossamer",
+      "Hazel"
+    ],
+    "rolls": [
+      "omen"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -432,12 +1529,213 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "Who took you in?",
+        "rows": [
+          {
+            "text": "An old hunter. You were both quite happy, until it all ended. Take a Weathered Longbow (1d8, bulky) and a Leather Jerkin (1 Armor).",
+            "gear": [
+              {
+                "id": "weathered-longbow",
+                "name": "Weathered Longbow",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "leather-jerkin",
+                "name": "Leather Jerkin",
+                "armor": {
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "A wizened apothecary, who taught you the healing arts but maintained a clinical detachment. Take a Healing Unguent (restores 1d4 STR, 1 use).",
+            "gear": [
+              {
+                "id": "healing-unguent",
+                "name": "Healing Unguent",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A druid, who taught you the language of trees. When it came time to, you took with you only a Gnarled Staff (1d8) and left a promise that one day you would return.",
+            "gear": [
+              {
+                "id": "gnarled-staff",
+                "name": "Gnarled Staff",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "A gruff blacksmith from a sleepy river town. You were always kept at arm's length. Now the forge is cold, and you've moved on. Take a Smith's Apron (petty) and a set of Oft-mended Chain Mail (2 Armor, bulky).",
+            "gear": [
+              {
+                "id": "smiths-apron",
+                "name": "Smith's Apron",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "oft-mended-chain-mail",
+                "name": "Oft-mended Chain Mail",
+                "armor": {
+                  "value": 2
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "A troupe of traveling entertainers. For a time, they were like family to you. One day you woke up and they were gone with no explanation. Take a Storybook, a Dagger (1d6), and some burning questions.",
+            "gear": [
+              {
+                "id": "foundlings-storybook",
+                "name": "Foundling's Storybook"
+              },
+              {
+                "id": "dagger",
+                "name": "Dagger",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "The monks of a secluded forest monastery. When their rules became too strict, and you snuck away. Take a Monk's Habit (warm, petty) and a Spellbook of Control Plants. Control Plants: Nearby plants and trees obey you and gain the ability to move at a slow pace. Leaves grow along the spine, and it smells faintly of decay.",
+            "gear": [
+              {
+                "id": "monks-habit",
+                "name": "Monk's Habit",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "name": "Spellbook (Control Plants)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What keeps bad tidings at bay?",
+        "rows": [
+          {
+            "name": "Pipeweed",
+            "text": "Your good luck charm. Conversations tend to flow more easily after a smoke. 6 uses.",
+            "gear": [
+              {
+                "id": "pipeweed",
+                "name": "Pipeweed",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Stink Jar",
+            "text": "Shattering this jar releases an odor so foul all nearby must make a STR save or immediately vomit. 1 use.",
+            "gear": [
+              {
+                "id": "stink-jar",
+                "name": "Stink Jar",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Ivy Worm",
+            "text": "A green worm often mistaken for a weed. Swallowed whole, it absorbs any toxins or rot in the body before exiting through the usual way.",
+            "gear": [
+              {
+                "id": "ivy-worm",
+                "name": "Ivy Worm"
+              }
+            ]
+          },
+          {
+            "name": "Dream Stone",
+            "text": "A smooth blue stone that helps recall dreams more clearly. Overuse can cause dream-addiction.",
+            "gear": [
+              {
+                "id": "dream-stone",
+                "name": "Dream Stone"
+              }
+            ]
+          },
+          {
+            "name": "Drowning Rod",
+            "text": "A finger-sized wooden stick that doubles in size each time it is fully submerged in water. It does not shrink down again.",
+            "gear": [
+              {
+                "id": "drowning-rod",
+                "name": "Drowning Rod"
+              }
+            ]
+          },
+          {
+            "name": "Rabbit's Foot",
+            "text": "You were wearing it when they found you. They say it is the foot of she who left you and that it protects you from witch magic. Petty.",
+            "gear": [
+              {
+                "id": "rabbits-foot",
+                "name": "Rabbit's Foot",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "fungal-forager",
     "name": "Fungal Forager",
     "description": "You follow the whisperings of the deep earth, the rhythmic pulse of the mycelium forest that grows beneath the surface. The dark holds no terror for you. Also, you really love mushrooms.",
+    "names": [
+      "Unther",
+      "Woozy",
+      "Hilda",
+      "Current",
+      "Leif",
+      "Ratan",
+      "Mourella",
+      "Lal",
+      "Per",
+      "Madrigal"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -481,12 +1779,182 @@
         "id": "metal-pail",
         "name": "Metal Pail"
       }
+    ],
+    "tables": [
+      {
+        "question": "What strange fungus did you discover?",
+        "rows": [
+          {
+            "text": "Shrieking Trumpet. When exposed to light, it screams so loudly that all nearby attacks (including your own) are impaired. 2 uses.",
+            "gear": [
+              {
+                "id": "shrieking-trumpet",
+                "name": "Shrieking Trumpet",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Torch Fungus. When crushed, it creates a cold blue light for a short while. 2 uses.",
+            "gear": [
+              {
+                "id": "torch-fungus",
+                "name": "Torch Fungus",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Murderous Truffle. Pungent, highly toxic, and very rare (worth 50gp to assassins). Illegal pretty much everywhere. 1 use.",
+            "gear": [
+              {
+                "id": "murderous-truffle",
+                "name": "Murderous Truffle",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Hellcap. Exposure to its aroma causes intense nausea and vomiting. Either way, it clears the room. Bottled (1 use).",
+            "gear": [
+              {
+                "id": "hellcap",
+                "name": "Hellcap",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Sproutcup. Ingest to shrink down to the size of a mouse. (Your belongings stay the same size.) You return to normal size within the hour, often in fits and starts. 1 use.",
+            "gear": [
+              {
+                "id": "sproutcup",
+                "name": "Sproutcup",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Rootflower. A white fungus found only on corpses deep underground. Ingest to restore 1d6 WIL. You will dream of the dead and their stories. 1 use.",
+            "gear": [
+              {
+                "id": "rootflower",
+                "name": "Rootflower",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What keeps you sane, even in utter darkness?",
+        "rows": [
+          {
+            "name": "Glowsnail",
+            "text": "Casts a soft, bioluminescent light. Feeds on one ration every two days.",
+            "gear": [
+              {
+                "id": "glowsnail",
+                "name": "Glowsnail"
+              }
+            ]
+          },
+          {
+            "name": "Silk Moth Shawl",
+            "text": "A weatherproof blanket, it can also douse a fire without being damaged.",
+            "gear": [
+              {
+                "id": "silk-moth-shawl",
+                "name": "Silk Moth Shawl"
+              }
+            ]
+          },
+          {
+            "name": "Milkflower",
+            "text": "A gentle stimulant. Chewing it makes you immune to panic for the next hour. 3 uses.",
+            "gear": [
+              {
+                "id": "milkflower",
+                "name": "Milkflower",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luxcompass",
+            "text": "Hums softly as it moves closer to the Sun. Eventually the noise becomes unbearably loud.",
+            "gear": [
+              {
+                "id": "luxcompass",
+                "name": "Luxcompass"
+              }
+            ]
+          },
+          {
+            "name": "Sloth-Tarp",
+            "text": "A tough and weatherproof fabric, useful for hanging off trees. When inside, you have +1 Armor.",
+            "gear": [
+              {
+                "id": "sloth-tarp",
+                "name": "Sloth-Tarp"
+              }
+            ]
+          },
+          {
+            "name": "Miner's Grease",
+            "text": "Great for dislodging a gem, tool, or limb from a tight crack. Highly explosive. 3 uses.",
+            "gear": [
+              {
+                "id": "miners-grease",
+                "name": "Miner's Grease",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "greenwise",
     "name": "Greenwise",
     "description": "You delve deep into the Wood, prying its secrets from between rough boughs and whispering leaves. To this verdant kingdom, you are no mere scholar but its confidant as well.",
+    "names": [
+      "Gunther",
+      "Moss",
+      "Fern",
+      "Lichen",
+      "Root",
+      "Willow",
+      "Sage",
+      "Yarrow",
+      "Rowan",
+      "Ash"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -537,12 +2005,181 @@
         ],
         "note": "Ward once per day"
       }
+    ],
+    "tables": [
+      {
+        "question": "How has the Wood failed you?",
+        "rows": [
+          {
+            "text": "An ill-tempered forest spirit cursed you for stealing, marking you as an enemy of their kind. Take a Bezoar Stone. Ingesting it cures any poison (1 use, unless retrieved).",
+            "gear": [
+              {
+                "id": "bezoar-stone",
+                "name": "Bezoar Stone",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A close friend disappeared into the forest. Now you see their face in any tea you brew. Take a Soporific Concoction (3 uses).",
+            "gear": [
+              {
+                "id": "soporific-concoction",
+                "name": "Soporific Concoction",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "You were poisoned, losing your sense of taste and smell. You can now withstand noxious fumes and always carry Antitoxin (2 uses).",
+            "gear": [
+              {
+                "id": "antitoxin",
+                "name": "Antitoxin",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Your radical experiments turned your skin green, and you now gain nourishment as a plant. You don't need Rations, but a day without sufficient sunlight and water leaves you deprived."
+          },
+          {
+            "text": "Your impressive corpseflower won a local contest then promptly killed a judge. You fled, but not without the Prize Money (100gp) and a warrant for your arrest.",
+            "gold": "100",
+            "gear": [
+              {
+                "name": "Warrant for your arrest",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "You created a restorative tincture that also causes accidental infertility. Take a Healing Potion that completely restores STR. Only you know of its unintended side-effects.",
+            "gear": [
+              {
+                "id": "greenwises-healing-potion",
+                "name": "Greenwise's Healing Potion"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What keeps you safe while in the Wood?",
+        "rows": [
+          {
+            "name": "Amadou",
+            "text": "A vermilion fungus that catches fire quite easily. 3 uses.",
+            "gear": [
+              {
+                "id": "amadou",
+                "name": "Amadou",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Delphinium",
+            "text": "Breathe water for up to one hour. 1 use, but can be divided into fractional doses.",
+            "gear": [
+              {
+                "id": "delphinium",
+                "name": "Delphinium",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Tacky Stalk",
+            "text": "A woody reed that hardens into a permanent adhesive when chewed. 2 uses.",
+            "gear": [
+              {
+                "id": "tacky-stalk",
+                "name": "Tacky Stalk",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Wisp Lantern",
+            "text": "Caged in wrought iron, provides a dim light so long as the wisp is able to feed on nearby pain and fear.",
+            "gear": [
+              {
+                "id": "wisp-lantern",
+                "name": "Wisp Lantern"
+              }
+            ]
+          },
+          {
+            "name": "Seed Bomb",
+            "text": "A canvas sack filled with seeds that explode on impact. 1d6 damage (blast, 3 uses).",
+            "gear": [
+              {
+                "id": "seed-bomb",
+                "name": "Seed Bomb",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ],
+                  "blast": true
+                },
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Briarvine",
+            "text": "Entangles any creature up to horse size (STR to break free). Reusable.",
+            "gear": [
+              {
+                "id": "briarvine",
+                "name": "Briarvine"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "half-witch",
     "name": "Half Witch",
     "description": "Born of both the mortal world and the unseen, you are an enigma to some and feared by many. Yours is the tale of what happens when two worlds collide.",
+    "names": [
+      "Solena",
+      "Veles",
+      "Bryn",
+      "Sabine",
+      "Razvan",
+      "Rowena",
+      "Galen",
+      "Nyx",
+      "Vex",
+      "Iwan"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -589,12 +2226,157 @@
         "id": "ghillie-suit",
         "name": "Ghillie Suit"
       }
+    ],
+    "tables": [
+      {
+        "question": "What did you bring back from the Unseelie Court?",
+        "rows": [
+          {
+            "text": "A Black Rose Fiddle (bulky). Its music causes intense sadness and immobility in nearby mortals. (Others are merely fascinated.) You don't know how to play.",
+            "gear": [
+              {
+                "id": "black-rose-fiddle",
+                "name": "Black Rose Fiddle",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Paper legs. You are extremely light, and can fall a few stories without getting hurt. Try to avoid tearing them or getting them wet."
+          },
+          {
+            "text": "A Living Nightmare that dwells within you but manifests whenever you are in danger. It has your same Attributes and HP and attacks with claws (1d8+1d8). It disappears on Critical Damage (take 1d4 WIL damage), re-appearing again on the next full moon."
+          },
+          {
+            "text": "A Raven Familiar [8 HP, 3 STR, 11 DEX, 13 WIL, beak, (1d6)]. It speaks as an intelligent being and is entirely devoted to you."
+          },
+          {
+            "text": "A Briar Thorn. It can pierce any organic material (quite painfully) but when removed leaves no trace of the intrusion.",
+            "gear": [
+              {
+                "id": "briar-thorn",
+                "name": "Briar Thorn"
+              }
+            ]
+          },
+          {
+            "text": "A Fae creature's True Name. Use it to summon its owner for an act of great service, but only once. It could also fetch a hefty price, from the right buyer."
+          }
+        ]
+      },
+      {
+        "question": "What concoction do you carry, and what rare ingredients did you gather to make it?",
+        "rows": [
+          {
+            "name": "Rebirth Ash",
+            "text": "Remnants of a bark spirit. Sprinkle to reignite a fire that has died or return to life a creature that has died only moments before. 3 uses.",
+            "gear": [
+              {
+                "id": "rebirth-ash",
+                "name": "Rebirth Ash",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Glamour Feather",
+            "text": "Plume of a firebird. Can make any creature appear convincingly as someone (or something) else. 1 use.",
+            "gear": [
+              {
+                "id": "glamour-feather",
+                "name": "Glamour Feather",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Hawthorn Seed",
+            "text": "An acorn from the other side, gathered on the spring equinox. When planted, it sprouts a luxurious shelter, collapsing at moonrise the next day. 1 use.",
+            "gear": [
+              {
+                "id": "hawthorn-seed",
+                "name": "Hawthorn Seed",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Stonetree Sap",
+            "text": "Sap obtained in exchange for blood. Hardens when rubbed on any surface (+1 Armor). 3 uses.",
+            "gear": [
+              {
+                "id": "stonetree-sap",
+                "name": "Stonetree Sap",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                },
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Nightdust Powder",
+            "text": "Made from the ritual burning of six owls. When tossed in the air, day turns to night for a short while. 2 uses.",
+            "gear": [
+              {
+                "id": "nightdust-powder",
+                "name": "Nightdust Powder",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Hex Stone",
+            "text": "Gathered from a river that flows from the other side. Removed from its iron tin, it can absorb the effects of an active magical effect. If destroyed, the magic is released. 1 use.",
+            "gear": [
+              {
+                "id": "hex-stone",
+                "name": "Hex Stone",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "hexenbane",
     "name": "Hexenbane",
     "description": "You are a mere digit on the unerring hand of justice. You go where others fear to tread, unyielding and unbroken.",
+    "names": [
+      "Percival",
+      "Felix",
+      "Isolde",
+      "Wolfram",
+      "Aldric",
+      "Eira",
+      "Oswin",
+      "Ivor",
+      "Brunhilda",
+      "Beatrix"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -647,12 +2429,136 @@
           "bulky"
         ]
       }
+    ],
+    "tables": [
+      {
+        "question": "To which order do you belong?",
+        "rows": [
+          {
+            "text": "Order of the Crossroads. Take a Pocket Leyfinder. It points to nearby ley lines and other sources of arcane power. If you lose it, the punishment is death.",
+            "gear": [
+              {
+                "id": "pocket-leyfinder",
+                "name": "Pocket Leyfinder"
+              }
+            ]
+          },
+          {
+            "text": "Order of the Bleeding Star. Take a Star-Iron Mace (1d8). It shines faintly in darkness and becomes very hot in the presence of witchcraft.",
+            "gear": [
+              {
+                "id": "star-iron-mace",
+                "name": "Star-Iron Mace",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order of the Glass Sigil. Take a short sword (1d8) and chainmail (2 Armor, bulky). You have contacts in most towns (the more rural, the better) willing to provide aid, food, or even weapons.",
+            "gear": [
+              {
+                "name": "Short Sword",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              },
+              {
+                "id": "chainmail",
+                "name": "Chainmail",
+                "armor": {
+                  "value": 2
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Order of the Blank Eye. Take a Voidglass Shard. Peer through it to see invisible marks, creatures, and other magical effects. Lose the use of your eye for an hour afterwards (you are deprived).",
+            "gear": [
+              {
+                "id": "voidglass-shard",
+                "name": "Voidglass Shard"
+              }
+            ]
+          },
+          {
+            "text": "Order of Canaas. Once per day, you can change into a wolf. Take a Quicksilver Chain. Without it, you are unable to shift back.",
+            "gear": [
+              {
+                "id": "quicksilver-chain",
+                "name": "Quicksilver Chain"
+              }
+            ]
+          },
+          {
+            "text": "Order of the Silent Veil. Take a Quell Stone (2 uses) wrapped in burlap. Extinguishes any nearby flames once exposed to air.",
+            "gear": [
+              {
+                "id": "quell-stone",
+                "name": "Quell Stone",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What was your vow?",
+        "rows": [
+          {
+            "text": "Honesty. Choose a weapon type (blunt, blade, etc). Attacks against you of this type are impaired. If your vow is broken, you lose 1d4 WIL."
+          },
+          {
+            "text": "Poverty. You carry the Disassemble Spellbook. Only you can use it. If your vow is broken, it explodes (1d12 STR damage). Disassemble: Any of your body parts may be detached and reattached at will, without causing pain or damage. You can still control them. Regenerates any torn or defaced pages.",
+            "gear": [
+              {
+                "name": "Spellbook (Disassemble)"
+              }
+            ]
+          },
+          {
+            "text": "Selflessness. You are immune to mind-altering magical effects, such as charm, hatred, frenzy, and so on. If you break this vow, you lose 1d6 WIL."
+          },
+          {
+            "text": "Mercy. Choose a weapon type (blunt, blade, etc). Attacks with this weapon are enhanced. If your vow is broken, you can never use that weapon type again."
+          },
+          {
+            "text": "Charity. Once per day you can shrug off a Fatigue. If your vow is ever broken, you permanently lose one inventory slot."
+          },
+          {
+            "text": "Valor. The first time you inflict Critical Damage, you receive +1d4 HP, returning to the previous limit at the end of combat. If your vow is broken, you die."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "jongleur",
     "name": "Jongleur",
     "description": "What inspires the soul more than song, words, and spectacle? Why practice for years to master the arcane when you've already got real magic inside?",
+    "names": [
+      "Jax",
+      "Selene",
+      "Baladria",
+      "Ada",
+      "Mort",
+      "Saylor",
+      "Tripp",
+      "Lantos",
+      "Echo",
+      "Jubilo"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -699,12 +2605,170 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "What happened at your final performance?",
+        "rows": [
+          {
+            "text": "Despite your training in the deadly arts, an actor died and you were blamed. Take a light-weight Rapier (1d6) and a false identity.",
+            "gear": [
+              {
+                "id": "jongleurs-rapier",
+                "name": "Jongleur's Rapier",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "The crowd loved your catchy tune about a noble and his romantic failings. The noble in question, not so much. Take the Read Mind Spellbook and a warrant for your arrest. Read Mind: You can hear the surface thoughts of nearby creatures. Long-term possession can cause the reader to mistake the thoughts of others as their own.",
+            "gear": [
+              {
+                "name": "Spellbook (Read Mind)"
+              },
+              {
+                "name": "Warrant for your arrest",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Your debut composition reduced the audience to a gibbering mess, murmuring of bright creatures descending from the night sky. Later you noticed that the notes resembled stellar constellations. Take a Book On Astronomy, and a lot of questions.",
+            "gear": [
+              {
+                "id": "book-on-astronomy",
+                "name": "Book on Astronomy"
+              }
+            ]
+          },
+          {
+            "text": "You mocked a forgotten trickster god and were cursed for it. You speak only in perfect rhyme. Ironically, this has only made you more popular among your peers. Take a Thesaurus (20gp). Without it, you are deprived.",
+            "gear": [
+              {
+                "id": "thesaurus",
+                "name": "Thesaurus"
+              }
+            ]
+          },
+          {
+            "text": "You were scarred in an on-stage accident. The crowd cheered, thinking it was part of the act. Take well-worn Stage Mail (1 Armor), a memorable scar, and a fear of applause.",
+            "gear": [
+              {
+                "id": "stage-mail",
+                "name": "Stage Mail",
+                "armor": {
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Your respectable puppeteering skills were matched only by your mimicry. You were so good you were branded a witch (literally) and banished. Take an Uncanny Hand-Puppet and a Rabbit Skull (petty) that protects against charms.",
+            "gear": [
+              {
+                "id": "uncanny-hand-puppet",
+                "name": "Uncanny Hand-Puppet"
+              },
+              {
+                "id": "rabbit-skull",
+                "name": "Rabbit Skull",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What trinket were you unable to leave behind?",
+        "rows": [
+          {
+            "name": "False Cuffs",
+            "text": "Comfortable, realistic-looking cuffs. Only you know the trick to get out of them.",
+            "gear": [
+              {
+                "id": "false-cuffs",
+                "name": "False Cuffs"
+              }
+            ]
+          },
+          {
+            "name": "Pocket Theatre",
+            "text": "A set of small puppets and a folding stage. Good for quick distractions.",
+            "gear": [
+              {
+                "id": "pocket-theatre",
+                "name": "Pocket Theatre"
+              }
+            ]
+          },
+          {
+            "name": "Ghost Violin",
+            "text": "A dark-gray violin that plays a haunting tune, mirrored by an invisible, distant twin.",
+            "gear": [
+              {
+                "id": "ghost-violin",
+                "name": "Ghost Violin"
+              }
+            ]
+          },
+          {
+            "name": "Tragic Tales",
+            "text": "Banned in proper company, this book becomes less bawdy and more harrowing towards the end. Worth 100gp.",
+            "gear": [
+              {
+                "id": "tragic-tales",
+                "name": "Tragic Tales"
+              }
+            ]
+          },
+          {
+            "name": "Mythos Mask",
+            "text": "A plaster mask that allows one to take on a monster's countenance. Once it comes off, add a Fatigue.",
+            "gear": [
+              {
+                "id": "mythos-mask",
+                "name": "Mythos Mask"
+              }
+            ]
+          },
+          {
+            "name": "Rebreak Glass",
+            "text": "A wine flute that can be broken multiple times, reforming after 24 hours. Makes a really loud noise.",
+            "gear": [
+              {
+                "id": "rebreak-glass",
+                "name": "Rebreak Glass"
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "kettlewright",
     "name": "Kettlewright",
     "description": "You are known by the smell of molten metal and the jingle of tin. You are no mere merchant but an artisan of fire and metal.",
+    "names": [
+      "Fergus",
+      "Eon",
+      "Bram",
+      "Idris",
+      "Hester",
+      "Darragh",
+      "Seren",
+      "Rónán",
+      "Berek",
+      "Lorenz"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -749,12 +2813,244 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "What is your trade?",
+        "rows": [
+          {
+            "text": "You build small contraptions for local guilds (and don't ask too many questions). Take an extra 40gp and a wanted poster with your face on it. Given time and materials, you can open almost any door or vault.",
+            "gold": "40",
+            "gear": [
+              {
+                "name": "Wanted poster",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "You deal in home goods and tools, hawking your wares to townspeople across the lands. Take 20gp worth of items from the gear table. You are fluent in the Traveler's Cant."
+          },
+          {
+            "text": "You were a military smelter, before peace destroyed your livelihood. Take a smelting hammer (1d10, bulky) and a tin helm (+1 Armor). Given time and adequate materials, you can repair armor.",
+            "gear": [
+              {
+                "id": "smelting-hammer",
+                "name": "Smelting Hammer",
+                "damage": {
+                  "dice": [
+                    "1d10"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "tin-helm",
+                "name": "Tin Helm",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "You sell rare and quality items to monasteries and nobles alike. Take a Spyglass, a Necklace (petty) worth 20gp, and a Scroll of Mirrorwalk (petty).",
+            "gear": [
+              {
+                "id": "spyglass",
+                "name": "Spyglass"
+              },
+              {
+                "id": "kettlewrights-necklace",
+                "name": "Kettlewright's Necklace",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "scroll-of-mirrorwalk",
+                "name": "Scroll of Mirrorwalk",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "You offer protection as a service, quietly watching for threats as money exchanges hands. You start with +1d4 HP, and carry a Long Sword (1d10, bulky) and a Gambeson (+1 Armor).",
+            "hp": "1d4",
+            "gear": [
+              {
+                "id": "long-sword",
+                "name": "Long Sword",
+                "damage": {
+                  "dice": [
+                    "1d10"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "gambeson",
+                "name": "Gambeson",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "You scavenge raw tin and iron from battlefields, pulling teeth from still-twitching corpses. Start with a young Donkey (+4 slots, slow), a Crossbow (1d8 damage, bulky), and a Saw (1d6).",
+            "gear": [
+              {
+                "name": "Donkey",
+                "quality": [
+                  "slow"
+                ],
+                "extraSlots": 4
+              },
+              {
+                "id": "crossbow",
+                "name": "Crossbow",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "bulky"
+                ]
+              },
+              {
+                "id": "kettlewrights-saw",
+                "name": "Kettlewright's Saw",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What never fails to get you out of trouble?",
+        "rows": [
+          {
+            "name": "Fire Eggs",
+            "text": "Six small pellets made of sea salt, wood, and crockery-dust. They explode at low heat (1d8, blast) but the flames dissipate quickly.",
+            "gear": [
+              {
+                "id": "fire-eggs",
+                "name": "Fire Eggs",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ],
+                  "blast": true
+                }
+              }
+            ]
+          },
+          {
+            "name": "Black Tar",
+            "text": "Versatile: both sticky and highly flammable. 3 uses.",
+            "gear": [
+              {
+                "id": "black-tar",
+                "name": "Black Tar",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Spiked Boots",
+            "text": "Cracks heads (1d8) as easily as it does ice and muck. Travel is also a bit slower, but easier.",
+            "gear": [
+              {
+                "id": "reinforced-spiked-boots",
+                "name": "Reinforced Spiked Boots",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Tinker's Paste",
+            "text": "Seals shut any fist-sized opening. 3 uses.",
+            "gear": [
+              {
+                "id": "tinkers-paste",
+                "name": "Tinker's Paste",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fireworks",
+            "text": "A dazzling albeit dangerous display. Enough explosive material to blow off a finger or three. 2 uses remain.",
+            "gear": [
+              {
+                "id": "fireworks",
+                "name": "Fireworks",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Carrion Cat",
+            "text": "A clever pet, small enough to hide in your pack (bulky), but strong enough to scare off smaller predators. Requires one Ration a day, and it must be meat.",
+            "gear": [
+              {
+                "id": "carrion-cat",
+                "name": "Carrion Cat",
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "marchguard",
     "name": "Marchguard",
     "description": "Bound by blood Oath to patrol the border and protect the realm. Once sworn, the Oath cannot be broken. The Guard always finds their own.",
+    "names": [
+      "Gann",
+      "Light",
+      "Saoirse",
+      "Frost",
+      "Thorn",
+      "Reed",
+      "Dirk",
+      "Ragnar",
+      "Brie",
+      "Aasim"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -798,12 +3094,186 @@
           "value": 1
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "Why did you take the Oath?",
+        "rows": [
+          {
+            "text": "Your family has a long tradition of serving, and you were trained from an early age on how to survive in the wild. When taking the Supply action, your yield increases by one step (e.g. 1d4 > 1d6)."
+          },
+          {
+            "text": "As a convict, the Oath was simply a means of avoiding punishment. Take a set of Lockpicks and the Key (petty) to a safehouse.",
+            "gear": [
+              {
+                "id": "lockpicks",
+                "name": "Lockpicks"
+              },
+              {
+                "id": "key-to-a-safehouse",
+                "name": "Key to a Safehouse",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Noble-born, you joined to escape family trouble. Take a Goosefelt Tarp (fits two) that you stole before leaving home.",
+            "gear": [
+              {
+                "id": "goosefelt-tarp",
+                "name": "Goosefelt Tarp"
+              }
+            ]
+          },
+          {
+            "text": "When your family lost everything, you took the Oath to avoid becoming a burden. Take extra Rations (3 uses) and a brace of Throwing Knives (1d6).",
+            "gear": [
+              {
+                "id": "rations",
+                "name": "Rations",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              },
+              {
+                "id": "marchguards-throwing-knives",
+                "name": "Marchguard's Throwing Knives",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Your life was saved by a member of the Marchguard, and you were inspired to join their ranks. Take a Snare Trap and a Sketchbook filled with detailed drawings.",
+            "gear": [
+              {
+                "id": "snare-trap",
+                "name": "Snare Trap"
+              },
+              {
+                "id": "sketchbook",
+                "name": "Sketchbook"
+              }
+            ]
+          },
+          {
+            "text": "You were in a dark place and decided that your life needed a little direction. You're still not so sure it was the right choice. Take an Oilskin Coat and Mapping Paper.",
+            "gear": [
+              {
+                "id": "oilskin-coat",
+                "name": "Oilskin Coat"
+              },
+              {
+                "id": "mapping-paper",
+                "name": "Mapping Paper"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What do you carry as proof of your Oath?",
+        "rows": [
+          {
+            "name": "Impressive Pin",
+            "text": "A metal badge of honor from the Guard. It can open doors but leaves a trail. Petty.",
+            "gear": [
+              {
+                "id": "impressive-pin",
+                "name": "Impressive Pin",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Oath Compass",
+            "text": "Points not towards North, but instead to the nearest member of the Guard. It also lets you know when they're getting close.",
+            "gear": [
+              {
+                "id": "oath-compass",
+                "name": "Oath Compass"
+              }
+            ]
+          },
+          {
+            "name": "Pullstones",
+            "text": "Two jet-black stones. When separated, the stones will always roll toward one another.",
+            "gear": [
+              {
+                "id": "pullstones",
+                "name": "Pullstones"
+              }
+            ]
+          },
+          {
+            "name": "Fireflask",
+            "text": "Highly alcoholic, yet strangely delicious. When thrown, it creates a wall of flames 10ft high that burns out after a few minutes. 1 use.",
+            "gear": [
+              {
+                "id": "fireflask",
+                "name": "Fireflask",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Pain Band",
+            "text": "Touch an injured creature to transfer their wounds to you. (Exchange their lost STR with your own.) Recharge: Wear the ring while in perfect health. You will lose 1 STR, permanently. Petty.",
+            "gear": [
+              {
+                "id": "pain-band",
+                "name": "Pain Band",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Poacher's Woe",
+            "text": "Strongly-scented arrows (3 uses). The scent is powerful enough to track with ease.",
+            "gear": [
+              {
+                "id": "poachers-woe",
+                "name": "Poacher's Woe",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "mountebank",
     "name": "Mountebank",
     "description": "Wits are your sharpest weapon, a facade your strongest shield. But when you do lose, you lose badly.",
+    "names": [
+      "Ambrose",
+      "Lucius",
+      "Beauregard",
+      "Cornelius",
+      "Aria",
+      "Toph",
+      "Indigo",
+      "Delphine",
+      "Solene",
+      "Noa"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -849,12 +3319,189 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "How was your fraud exposed?",
+        "rows": [
+          {
+            "text": "Your \"patients\" kept reporting miraculous recoveries, despite your lack of training. Start with Bandages (3 uses) and a knack for healing.",
+            "gear": [
+              {
+                "id": "bandages",
+                "name": "Bandages",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "After seducing a wealthy patron, their family hired a criminal gang to retrieve you. You got away and need to lay low. Start with Beauty Cream, 2 uses. Apply to appear irresistibly beautiful for the next 12 hours.",
+            "gear": [
+              {
+                "id": "beauty-cream",
+                "name": "Beauty Cream",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "You were a peddler of fake prophesies, but when one turned out to be true, it drew unwanted attention. Roll on the Omens table, but keep the result to yourself. Start with a concealable Knife (1d6, petty).",
+            "rolls": [
+              "omen"
+            ],
+            "gear": [
+              {
+                "id": "concealable-knife",
+                "name": "Concealable Knife",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Your latest stunt destroyed a priceless artifact and injured a dozen bystanders. Start with a Captain's Uniform (petty), a Ceremonial Sword (harmless, 60gp), and a Bouquet of Flowers.",
+            "gear": [
+              {
+                "id": "captains-uniform",
+                "name": "Captain's Uniform",
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "ceremonial-sword",
+                "name": "Ceremonial Sword"
+              },
+              {
+                "name": "Bouquet of Flowers"
+              }
+            ]
+          },
+          {
+            "text": "You were cursed by a hedgewitch for fooling some innocent village folk. Magic acts unpredictably in your hands (WIL save to avoid disaster). If you are the target of magic, the same applies to its wielder."
+          },
+          {
+            "text": "Your \"seances\" with the dead were in actuality a ruse involving a cleverly hidden spellbook of Auditory Illusion. Inevitably, a patron discovered your secret. Start with the Spellbook and a bundle of scarves. Auditory Illusion: You create illusory sounds that seem to come from a direction of your choice. Produces random and occasionally inopportune sounds throughout the day.",
+            "gear": [
+              {
+                "name": "Spellbook (Auditory Illusion)"
+              },
+              {
+                "name": "Bundle of Scarves"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What keepsake could always identify you?",
+        "rows": [
+          {
+            "name": "Royal Crest",
+            "text": "Born into royalty, you chose a different life. The crest grants you access but also alerts your family of your whereabouts. Petty.",
+            "gear": [
+              {
+                "id": "royal-crest",
+                "name": "Royal Crest",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Miracle Oil",
+            "text": "A smelly, slippery concoction. 2 uses.",
+            "gear": [
+              {
+                "id": "miracle-oil",
+                "name": "Miracle Oil",
+                "uses": {
+                  "count": 2,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Surgeon's Soap",
+            "text": "A lye and ash block that makes skin temporarily transparent, revealing the anatomy within. 4 uses.",
+            "gear": [
+              {
+                "id": "surgeons-soap",
+                "name": "Surgeon's Soap",
+                "uses": {
+                  "count": 4,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Goat Powder",
+            "text": "Derived from the placenta of a baby goat. Temporarily cures any affliction, but symptoms return within hours.",
+            "gear": [
+              {
+                "id": "goat-powder",
+                "name": "Goat Powder"
+              }
+            ]
+          },
+          {
+            "name": "Cursed Sapphire",
+            "text": "Worth 200gp, it noticeably returns to your pocket shortly after you spend it. You can't seem to get rid of it.",
+            "gear": [
+              {
+                "id": "cursed-sapphire",
+                "name": "Cursed Sapphire"
+              }
+            ]
+          },
+          {
+            "name": "Alchemical Tattoo",
+            "text": "A dog, cat, or bird that can leave your body on demand. It follows your commands to the best of its abilities and can pass its injuries (as STR loss) back onto you. Petty.",
+            "gear": [
+              {
+                "id": "alchemical-tattoo",
+                "name": "Alchemical Tattoo",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "outrider",
     "name": "Outrider",
     "description": "Your coin comes from escorting caravans, tracking fugitives, or lending your blade to a cause. You've been a savior, an executioner, a hero, and even a villain. Yours is not a solitary path, however: you'll always have your horse.",
+    "names": [
+      "Drake",
+      "Cyra",
+      "Keir",
+      "Darius",
+      "Valen",
+      "Rorik",
+      "Yara",
+      "Rui",
+      "Talon",
+      "Jory"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -910,12 +3557,170 @@
         "id": "spyglass",
         "name": "Spyglass"
       }
+    ],
+    "tables": [
+      {
+        "question": "What personal code or principle do you uphold?",
+        "rows": [
+          {
+            "text": "No innocent blood: No bystander will come to harm on your watch. Take a Steadymade Buckler (+1 Armor). While holding this shield, you cannot be moved so long as both feet are planted on firm ground.",
+            "gear": [
+              {
+                "id": "steadymade-buckler",
+                "name": "Steadymade Buckler",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                }
+              }
+            ]
+          },
+          {
+            "text": "Revere the tools of death: Weapons are to be respected and maintained. Take a Wyrmbone Whetstone. Following a half-hour ritual sharpening, attacks with the weapon are enhanced until STR damage is dealt.",
+            "gear": [
+              {
+                "id": "wyrmbone-whetstone",
+                "name": "Wyrmbone Whetstone"
+              }
+            ]
+          },
+          {
+            "text": "To the death, always: You never back down from a fight, no matter the odds. Take a Death-Whistle, 1 charge. Its scream frightens away all who hear it (save WIL or flee). Recharge: Capture the final breath of a dying warrior.",
+            "gear": [
+              {
+                "id": "death-whistle",
+                "name": "Death-Whistle",
+                "uses": {
+                  "count": 1,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Revere the dead: Death is a journey we all take, and it deserves respect. Take an extra 30gp. You always place two gold pieces on the eyelids of a slain foe. Somehow, you always find the coin.",
+            "gold": "30"
+          },
+          {
+            "text": "Loyalty to the work: Your word is your bond. Once you've accepted a job, you see it through to the end. Take a weathered Tally Stick. Once a vow is marked onto its face, the stick hardens (1d8) until it is complete. The stick will snap in half if the vow is ever broken.",
+            "gear": [
+              {
+                "id": "tally-stick",
+                "name": "Tally Stick",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Always pay your debts: You always repay what you owe, whether in coin or in kind. You expect nothing less from all others. Take a Blacked-Out Ledger, then roll a second time on the Bonds table.",
+            "rolls": [
+              "bond"
+            ],
+            "gear": [
+              {
+                "id": "blacked-out-ledger",
+                "name": "Blacked-Out Ledger"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What breed is your horse?",
+        "rows": [
+          {
+            "name": "Heavy Destrier",
+            "text": "A beast built for war, an imposing creature. 8 HP, 1 Armor, hooves (1d10+1d10), +2 slots.",
+            "gear": [
+              {
+                "id": "heavy-destrier",
+                "name": "Heavy Destrier",
+                "armor": {
+                  "value": 1
+                },
+                "extraSlots": 2
+              }
+            ]
+          },
+          {
+            "name": "Blacklegged Dandy",
+            "text": "Hardy and adaptable. Tough or Perilous terrain are one step easier. 6 HP. +4 slots.",
+            "gear": [
+              {
+                "id": "blacklegged-dandy",
+                "name": "Blacklegged Dandy",
+                "extraSlots": 4
+              }
+            ]
+          },
+          {
+            "name": "Rivertooth",
+            "text": "Impressively strong, capable of carrying heavy loads. 4 HP. +6 slots (only +2 slots if carrying two people).",
+            "gear": [
+              {
+                "id": "rivertooth",
+                "name": "Rivertooth",
+                "extraSlots": 6
+              }
+            ]
+          },
+          {
+            "name": "Piebald Cob",
+            "text": "Intelligent, it can understand simple commands and even has an instinct for danger. 6 HP. +4 slots.",
+            "gear": [
+              {
+                "id": "piebald-cob",
+                "name": "Piebald Cob",
+                "extraSlots": 4
+              }
+            ]
+          },
+          {
+            "name": "Linden White",
+            "text": "Highly trained and agile, it can perform intricate maneuvers in a time of need (no DEX save to flee). 4 HP. +3 slots.",
+            "gear": [
+              {
+                "id": "linden-white",
+                "name": "Linden White",
+                "extraSlots": 3
+              }
+            ]
+          },
+          {
+            "name": "Stray Fogger",
+            "text": "Wild but very fast (even in Tough terrain). Rides light. 4 HP. +2 slots.",
+            "gear": [
+              {
+                "id": "stray-fogger",
+                "name": "Stray Fogger",
+                "extraSlots": 2
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "prowler",
     "name": "Prowler",
     "description": "You are a specter in the night, a fleeting shadow that slips by its prey, unseen. Each kill is a test of cunning and animal determination, a contest between life and death. You know that one day you will lose. You look forward to it.",
+    "names": [
+      "Winda",
+      "Brielle",
+      "Theron",
+      "Chayse",
+      "Nuja",
+      "Dev",
+      "Raven",
+      "Arawan",
+      "Sable",
+      "Baruani"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -964,12 +3769,192 @@
           "stat": "fue"
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "What did you last hunt?",
+        "rows": [
+          {
+            "text": "A mock firefly, baiting water carriers with its glowing lure. Take an Alchemical Limb (1d8, petty when worn) to replace the one it tore off and an Oil Can (6 uses). The limb is immune to heat and poison. Needs to be oiled daily.",
+            "gear": [
+              {
+                "id": "alchemical-limb",
+                "name": "Alchemical Limb",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                },
+                "quality": [
+                  "petty"
+                ]
+              },
+              {
+                "id": "oil-can",
+                "name": "Oil Can",
+                "uses": {
+                  "count": 6,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "An ice nettle, trapping and draining sheep. You lost your commission when the fungus you introduced killed half the flock. Take a Rime Seed (1 use). It freezes any body of water, no matter the size. Don't eat it.",
+            "gear": [
+              {
+                "id": "rime-seed",
+                "name": "Rime Seed",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A silver marsh crawler that killed someone close to you. You now carry its Tooth (petty) on a chain around your neck as a warning to others of its kind. The tooth hums softly when something is stalking you.",
+            "gear": [
+              {
+                "id": "silver-marsh-crawlers-tooth",
+                "name": "Silver Marsh Crawler's Tooth",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "A malicious forest spirit that poisoned a homestead. You saved a Heartseed from the roots of a dying tree. (Plant it to create a new forest.) Also, take Iron Bracers (+1 Armor, bulky).",
+            "gear": [
+              {
+                "id": "heartseed",
+                "name": "Heartseed"
+              },
+              {
+                "id": "iron-bracers",
+                "name": "Iron Bracers",
+                "armor": {
+                  "value": 1,
+                  "bonus": true
+                },
+                "quality": [
+                  "bulky"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "A hollow wolf that had been frightening travelers. You took pity on the half-starved creature and nursed it back to health. Now it is loyal to you unto death. It is also a great tunneler. 5 HP, 11 STR, 13 DEX, 8 WIL, teeth (1d6)."
+          },
+          {
+            "text": "An azure warbler. The gametes attract a sizeable profit, if properly extracted. You succeeded but left its nest to the wolves. Take a Paring Knife (1d6), an extra 20gp, and a pang of regret.",
+            "gold": "20",
+            "gear": [
+              {
+                "id": "paring-knife",
+                "name": "Paring Knife",
+                "damage": {
+                  "dice": [
+                    "1d6"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What tool is always in your pack?",
+        "rows": [
+          {
+            "name": "Fermented Spirits",
+            "text": "Keeps you warm at the best of times and as an explosive at the worst. 3 Uses.",
+            "gear": [
+              {
+                "id": "fermented-spirits",
+                "name": "Fermented Spirits",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Trail Shaker",
+            "text": "A noisy instrument that reveals nearby trails, even when deeply hidden.",
+            "gear": [
+              {
+                "id": "trail-shaker",
+                "name": "Trail Shaker"
+              }
+            ]
+          },
+          {
+            "name": "Drowse Balm",
+            "text": "A wax bar. If boiled in water, the steam acts as a soporific agent.",
+            "gear": [
+              {
+                "id": "drowse-balm",
+                "name": "Drowse Balm"
+              }
+            ]
+          },
+          {
+            "name": "Spike and Cord",
+            "text": "For traversing difficult terrain or for creating makeshift traps and structures.",
+            "gear": [
+              {
+                "id": "spike-and-cord",
+                "name": "Spike and Cord"
+              }
+            ]
+          },
+          {
+            "name": "Iron Rattle",
+            "text": "A noisemaker for distracting or scaring your quarry. Sounds convincingly like a snake.",
+            "gear": [
+              {
+                "id": "iron-rattle",
+                "name": "Iron Rattle"
+              }
+            ]
+          },
+          {
+            "name": "Hardening Glue",
+            "text": "Makes any flat material (cloth, leather, sand) as hard as stone. Expensive (20gp a bottle, 3 uses).",
+            "gear": [
+              {
+                "id": "hardening-glue",
+                "name": "Hardening Glue",
+                "uses": {
+                  "count": 3,
+                  "unit": "use"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "rill-runner",
     "name": "Rill Runner",
     "description": "You sing the stories of rivers and lakes, your talents soothing friends and the elements alike. You've seen more than most, but somehow it never seems to be enough.",
+    "names": [
+      "Gale",
+      "Piper",
+      "Brook",
+      "Adair",
+      "Stone",
+      "Dale",
+      "Wren",
+      "Cliff",
+      "Rain",
+      "Robin"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -1017,12 +4002,148 @@
           ]
         }
       }
+    ],
+    "tables": [
+      {
+        "question": "What songs are you best known for?",
+        "rows": [
+          {
+            "text": "The Tinker's Two-Step. A humorous fairy tale about a gift-giving traveler. Start with a Reed Whistle. Anyone in earshot must pass a WIL save to perform an act of violence.",
+            "gear": [
+              {
+                "id": "reed-whistle",
+                "name": "Reed Whistle"
+              }
+            ]
+          },
+          {
+            "text": "The Sylph and Her Lover. A bawdy tale of lost love. Start with a Breeze Knot (3 charges). Creates a strong breeze. Recharge: Tie it to a mast during a storm.",
+            "gear": [
+              {
+                "id": "breeze-knot",
+                "name": "Breeze Knot",
+                "uses": {
+                  "count": 3,
+                  "unit": "charge"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Harper's Devotion. A sad, short tale about a musician that falls in love with a star. Start with a Celestial Lute. Reveals the constellations above, no matter the weather.",
+            "gear": [
+              {
+                "id": "celestial-lute",
+                "name": "Celestial Lute"
+              }
+            ]
+          },
+          {
+            "text": "The Reed Fisher. A celebrated song about a massive carp that always seems to get away. Begin with a spool of River Twine (5 uses). Each dip into the river guarantees a catch, though it might not be pleasant.",
+            "gear": [
+              {
+                "id": "river-twine",
+                "name": "River Twine",
+                "uses": {
+                  "count": 5,
+                  "unit": "use"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Song of the Silver Stream. A wordless lullaby that mimics flowing water. Take a Stone Flute that can calm almost any river.",
+            "gear": [
+              {
+                "id": "stone-flute",
+                "name": "Stone Flute"
+              }
+            ]
+          },
+          {
+            "text": "The Thrush and the Meadow. A moody tale told in alternating chorus. Start with a Feather Quill (1 use, petty). A map drawn with this quill reveals the most expedient course between any two points.",
+            "gear": [
+              {
+                "id": "rill-runners-feather-quill",
+                "name": "Rill Runner's Feather Quill",
+                "uses": {
+                  "count": 1,
+                  "unit": "use"
+                },
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "What pays your way across the land?",
+        "rows": [
+          {
+            "name": "Performance",
+            "text": "Performing at taverns always yields both room and board. Sometimes you even get tips! Start with an extra 10gp.",
+            "gold": "10"
+          },
+          {
+            "name": "Bodyguard",
+            "text": "You are a protector for those afraid to travel alone. Start with a Rapier (1d8).",
+            "gear": [
+              {
+                "name": "Rapier",
+                "damage": {
+                  "dice": [
+                    "1d8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "Wares",
+            "text": "You buy low and sell high, always making just enough to get by. Take a single item worth 20gp (or less) from the gear table."
+          },
+          {
+            "name": "Transport",
+            "text": "You deliver \"delicate\" packages throughout the lands. You have at least one contact in any major town."
+          },
+          {
+            "name": "Sailor's Friend",
+            "text": "Over troubled waters and dangerous winds, you always make sure a ship reaches its destination. For you, passage is always free."
+          },
+          {
+            "name": "Guide",
+            "text": "You shepherd caravans and travelers across water-soaked lands. Start a map (petty) relevant to your next journey.",
+            "gear": [
+              {
+                "name": "Map",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "scrivener",
     "name": "Scrivener",
     "description": "You copy ancient texts and illuminate manuscripts, recording the voices of the clever, the great, and the powerful. You will prove that the pen truly is mightier than the sword.",
+    "names": [
+      "Lazlo",
+      "Stilo",
+      "Akshara",
+      "Pisa",
+      "Ji-Yun",
+      "Kalamos",
+      "Hugo",
+      "Shui",
+      "Kalam",
+      "Julius"
+    ],
     "gear": [
       {
         "gold": "3d6"
@@ -1065,6 +4186,138 @@
         "name": "Badge",
         "quality": [
           "petty"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "question": "What work did you keep for yourself?",
+        "rows": [
+          {
+            "text": "The Wild Tongue. A bundle of leather-bound scrolls. A seminal work, cataloging the hidden languages of beasts and how to understand them.",
+            "gear": [
+              {
+                "id": "the-wild-tongue",
+                "name": "The Wild Tongue"
+              }
+            ]
+          },
+          {
+            "text": "The Silent Symphony. Bound in fluorescent wrap. Very rare, it chronicles the subtle signs used by those employing invisibility magic.",
+            "gear": [
+              {
+                "id": "the-silent-symphony",
+                "name": "The Silent Symphony"
+              }
+            ]
+          },
+          {
+            "text": "A Treatise on the Abyss. A nondescript black book. An in-depth, largely theoretical text describing the Roots, as well as information about the location of a nearby Gate.",
+            "gear": [
+              {
+                "id": "a-treatise-on-the-abyss",
+                "name": "A Treatise on the Abyss"
+              }
+            ]
+          },
+          {
+            "text": "The Star Waltz. A comet-shaped clasp bound in a fine leather cover. Detailed astronomical charts, celestial movements, and stellar festivals. Highly valued (100gp) for its usefulness to travelers.",
+            "gear": [
+              {
+                "id": "the-star-waltz",
+                "name": "The Star Waltz"
+              }
+            ]
+          },
+          {
+            "text": "The Cathedral and the Canopy. Large-leaf binding over vellum. Nominally a children's storybook, the margins detail information about traveling, eating, and sleeping in the cloud forests.",
+            "gear": [
+              {
+                "id": "the-cathedral-and-the-canopy",
+                "name": "The Cathedral and the Canopy"
+              }
+            ]
+          },
+          {
+            "text": "Garden of Glass. Bound in the cover of another book. A heretical work, it describes the materials, procedures, and optimal locations required to open a Gate.",
+            "gear": [
+              {
+                "id": "garden-of-glass",
+                "name": "Garden of Glass"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "How do you transcribe sensitive information?",
+        "rows": [
+          {
+            "name": "Fib Ink",
+            "text": "Glows when used to write true statements but fades if used to write false ones.",
+            "gear": [
+              {
+                "id": "fib-ink",
+                "name": "Fib Ink"
+              }
+            ]
+          },
+          {
+            "name": "Cipher Stone",
+            "text": "A pair of sharp black stones. Each one decrypts any message written by the other.",
+            "gear": [
+              {
+                "id": "cipher-stone",
+                "name": "Cipher Stone"
+              }
+            ]
+          },
+          {
+            "name": "Everquill",
+            "text": "A quill that writes on any surface. You still need ink. Petty.",
+            "gear": [
+              {
+                "id": "everquill",
+                "name": "Everquill",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Whisper Vial",
+            "text": "Whisper a message into the vial, and it will play it back to whoever opens it next.",
+            "gear": [
+              {
+                "id": "whisper-vial",
+                "name": "Whisper Vial"
+              }
+            ]
+          },
+          {
+            "name": "Sanguine Lens",
+            "text": "Extracts blood from a target without their knowledge. A stolen drop placed on the eye reveals memories from the past day.",
+            "gear": [
+              {
+                "id": "sanguine-lens",
+                "name": "Sanguine Lens"
+              }
+            ]
+          },
+          {
+            "name": "Echo Leaf",
+            "text": "A blank parchment. Whomever unfurls it sees their actions of the day slowly revealed in a tight scrawl. Petty.",
+            "gear": [
+              {
+                "id": "echo-leaf",
+                "name": "Echo Leaf",
+                "quality": [
+                  "petty"
+                ]
+              }
+            ]
+          }
         ]
       }
     ]
