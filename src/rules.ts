@@ -1,7 +1,7 @@
 // Cairn 2e rules as plain functions. Nothing here may depend on Obsidian, so
 // `npm test` can run it in Node.
 
-import type { BackgroundRow, BackgroundTable, GearItem, Grant } from "./values";
+import type { Armor, BackgroundRow, BackgroundTable, GearItem, Grant } from "./values";
 
 /* Dice */
 
@@ -87,6 +87,30 @@ export function countSlots(items: Carried[], fatigue = 0): { used: number; limit
 	return { used, limit };
 }
 
+/* Armor */
+
+const MAX_ARMOR = 3;
+
+/** Armor given by what is carried: the best base armor plus every "+1", up to 3. */
+export function armorFromItems(items: { armor: Armor | null; extraSlots: number }[]): number {
+	let base = 0;
+	let bonus = 0;
+	for (const { armor, extraSlots } of items) {
+		// The armor of a mount is its own.
+		if (!armor || extraSlots > 0) continue;
+		if (armor.bonus) bonus += armor.value;
+		else base = Math.max(base, armor.value);
+	}
+	return Math.min(MAX_ARMOR, base + bonus);
+}
+
+/* Saves */
+
+/** 1 always succeeds and 20 always fails. */
+export function saveSucceeds(roll: number, stat: number): boolean {
+	return roll === 1 || (roll !== 20 && roll <= stat);
+}
+
 /* New characters */
 
 export interface Attributes {
@@ -164,8 +188,6 @@ export function rollCharacter(from: CharacterSources, youngest: boolean, random:
 }
 
 /* Damage */
-
-const MAX_ARMOR = 3;
 
 export interface DamageResult {
 	absorbed: number;

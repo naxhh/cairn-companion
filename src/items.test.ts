@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { getStrings } from "./i18n";
-import { addItem, changeQty, changeUses, newEntries, readItem, readItems, removeItem } from "./items";
+import { addItem, changeQty, characterArmor, changeUses, newEntries, readItem, readItems, removeItem } from "./items";
 import { countSlots } from "./rules";
 
 const catalog: Record<string, Record<string, unknown>> = {
@@ -12,6 +12,8 @@ const catalog: Record<string, Record<string, unknown>> = {
 	ring: { quality: ["petty"] },
 	cart: { extraSlots: 4, quality: ["bulky"] },
 	horse: { extraSlots: 4 },
+	mail: { armor: { value: 2 }, quality: ["bulky"] },
+	helm: { armor: { value: 1, bonus: true } },
 };
 const lookup = (name: string) => catalog[name.toLowerCase()];
 const slots = (list: unknown[], fatigue = 0) => countSlots(readItems(list, lookup), fatigue);
@@ -33,6 +35,16 @@ test("quantity takes slots, uses don't", () => {
 test("carts and mounts add slots", () => {
 	assert.deepEqual(slots([{ name: "Horse", qty: 1 }, "Sword"]), { used: 1, limit: 14 });
 	assert.deepEqual(slots(["Cart"]), { used: 2, limit: 14 });
+});
+
+test("armor comes from what is carried unless the note says another", () => {
+	const inventory = ["Mail", { name: "Helm", qty: 2 }, { name: "Odd charm", armor: "+1" }];
+	const armor = (fm: Record<string, unknown>) => characterArmor(fm, lookup);
+	assert.deepEqual(armor({ inventory: ["Mail"] }), { armor: 2, fromItems: 2 });
+	assert.deepEqual(armor({ armor: "", inventory: ["Mail"], insignificant: ["Helm"] }), { armor: 3, fromItems: 3 });
+	assert.deepEqual(armor({ armor: 0, inventory }), { armor: 0, fromItems: 3 });
+	assert.deepEqual(armor({ armor: "1", inventory: [{ name: "Helm", qty: 2 }] }), { armor: 1, fromItems: 1 });
+	assert.deepEqual(armor({}), { armor: 0, fromItems: 0 });
 });
 
 test("older notes counted uses in qty", () => {

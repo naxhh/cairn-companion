@@ -1,5 +1,5 @@
 import type { CairnStrings } from "./i18n";
-import { combineRolls, parseFormula, rollDice } from "./rules";
+import { combineRolls, parseFormula, rollDice, saveSucceeds } from "./rules";
 
 /**
  * External dice roller API. Based on the TTRPG-Community dice-roller plugin
@@ -55,14 +55,21 @@ export class DiceRoller {
 		}
 	}
 
-	async rollSave(outputEl: HTMLElement, statValue: number, label: string, strings: CairnStrings, graphical = false) {
+	/** Returns whether the save succeeded, or null if it couldn't be rolled. */
+	async rollSave(
+		outputEl: HTMLElement,
+		statValue: number,
+		label: string,
+		strings: CairnStrings,
+		graphical = false
+	): Promise<boolean | null> {
 		outputEl.empty();
 		outputEl.addClass("cairn-roll-output-active");
 
 		try {
 			const roller = this.roller.getRoller("1d20");
 			const total = Number(await roller.roll(graphical));
-			const success = total === 1 || (total !== 20 && total <= statValue);
+			const success = saveSucceeds(total, statValue);
 			
 			outputEl.createSpan({ text: `${label}: `, cls: "cairn-roll-label" });
 			outputEl.createSpan({ text: String(total) });
@@ -70,8 +77,10 @@ export class DiceRoller {
 				text: ` vs ${statValue} → ${success ? strings.dice.success : strings.dice.fail}`,
 				cls: success ? "cairn-success" : "cairn-fail",
 			});
+			return success;
 		} catch (e) {
 			console.error("Error rolling save:", e);
+			return null;
 		}
 	}
 }

@@ -1,5 +1,6 @@
 import { asString, normalize } from "./utils";
 import type { CairnStrings } from "./i18n";
+import { armorFromItems } from "./rules";
 import { Armor, armorText, damageText, GearItem, Quality, readArmor, readExtraSlots, readQualities, readUses } from "./values";
 
 // Inventory lists as they are in a character's frontmatter:
@@ -56,6 +57,12 @@ export function readItem(raw: unknown, lookup: Lookup): Item {
 
 export function readItems(list: unknown, lookup: Lookup): Item[] {
 	return asEntries(list).map((raw) => readItem(raw, lookup));
+}
+
+/** A character's armor: what the note says, or what the carried items give if it says nothing. */
+export function characterArmor(fm: Record<string, unknown>, lookup: Lookup): { armor: number; fromItems: number } {
+	const fromItems = armorFromItems([fm.inventory, fm.insignificant].flatMap((list) => readItems(list, lookup)));
+	return { armor: asString(fm.armor) === "" ? fromItems : Number(fm.armor) || 0, fromItems };
 }
 
 /** The entry of a new item. What its catalog object doesn't say is written in the entry itself. */

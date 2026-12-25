@@ -2,11 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
 	applyDamage,
+	armorFromItems,
 	combineRolls,
 	parseFormula,
 	rollAttributes,
 	rollCharacter,
 	rollDice,
+	saveSucceeds,
 	splitDiceText,
 	swapAttributes,
 } from "./rules";
@@ -77,6 +79,24 @@ test("armor is subtracted first and capped at 3", () => {
 test("STR 0 is death, not a save", () => {
 	const r = applyDamage({ hp: 1, str: 2, armor: 0 }, 9);
 	assert.deepEqual([r.hp, r.str, r.strLost, r.dead, r.criticalSave], [0, 0, 2, true, false]);
+});
+
+test("armor is the best base plus the bonuses, up to 3", () => {
+	const items = (...armor: [number, boolean?][]) => armor.map(([value, bonus]) => ({ armor: { value, bonus }, extraSlots: 0 }));
+	assert.equal(armorFromItems([]), 0);
+	assert.equal(armorFromItems([{ armor: null, extraSlots: 0 }]), 0);
+	assert.equal(armorFromItems(items([1], [2])), 2);
+	assert.equal(armorFromItems(items([1], [1, true])), 2);
+	assert.equal(armorFromItems(items([1, true], [1, true])), 2);
+	assert.equal(armorFromItems(items([3], [1, true])), 3);
+	const destrier = { armor: { value: 1 }, extraSlots: 2 };
+	assert.equal(armorFromItems([destrier, ...items([1, true])]), 1);
+});
+
+test("a save succeeds with the attribute or less, and 1 and 20 don't look at it", () => {
+	assert.deepEqual([10, 11].map((roll) => saveSucceeds(roll, 10)), [true, false]);
+	assert.equal(saveSucceeds(1, 0), true);
+	assert.equal(saveSucceeds(20, 20), false);
 });
 
 /* New characters */
