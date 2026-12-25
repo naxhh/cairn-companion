@@ -54,7 +54,8 @@ export function buildInventorySection(
 		}
 		for (const item of items) {
 			const li = list.createEl("li");
-			li.createSpan({ text: plugin.index.displayName("object", item.name), cls: "cairn-inv-name" });
+			const name = plugin.index.displayName("object", item.name);
+			li.createSpan({ text: name, cls: "cairn-inv-name" });
 			if (item.note) li.createSpan({ text: item.note, cls: "cairn-inv-note" });
 			li.createSpan({ text: ` ×${item.qty}`, cls: "cairn-inv-qty" });
 
@@ -65,23 +66,25 @@ export function buildInventorySection(
 					cls: "cairn-dice-btn",
 					attr: { "aria-label": `${s.sheet.rollDamageAria} (${formula})` },
 				});
-				rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, item.name, plugin.settings.graphicalDice);
+				rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, name, plugin.settings.graphicalDice);
 			}
-			if (formulas.length > 0) appendAdvantageButtons(li, plugin, rollOutput, item.name);
+			if (formulas.length > 0) appendAdvantageButtons(li, plugin, rollOutput, name);
 
-			const button = (text: string, fn: (list: unknown) => unknown[], label?: string) => {
-				const btn = li.createEl("button", { text, cls: "cairn-inv-btn", attr: label ? { "aria-label": label } : {} });
+			const button = (parent: HTMLElement, text: string, fn: (list: unknown) => unknown[], label?: string) => {
+				const btn = parent.createEl("button", { text, cls: "cairn-inv-btn", attr: label ? { "aria-label": label } : {} });
 				btn.onclick = () => change(fn);
 			};
-			button("−", (l) => changeQty(l, item.name, -1, lookup));
-			button("+", (l) => changeQty(l, item.name, 1, lookup));
+			const qtyButtons = li.createSpan({ cls: "cairn-inv-group" });
+			button(qtyButtons, "−", (l) => changeQty(l, item.name, -1, lookup));
+			button(qtyButtons, "+", (l) => changeQty(l, item.name, 1, lookup));
 			if (item.uses !== null) {
 				const left = s.values[item.usesUnit](item.maxUses ?? item.uses);
-				li.createSpan({ text: item.maxUses === null ? left : `${item.uses}/${left}`, cls: "cairn-inv-uses" });
-				button("−", (l) => changeUses(l, item.name, -1, lookup), s.sheet.spendUse);
-				button("+", (l) => changeUses(l, item.name, 1, lookup), s.sheet.recoverUse);
+				const uses = li.createSpan({ cls: "cairn-inv-group" });
+				uses.createSpan({ text: item.maxUses === null ? left : `${item.uses}/${left}`, cls: "cairn-inv-uses" });
+				button(uses, "−", (l) => changeUses(l, item.name, -1, lookup), s.sheet.spendUse);
+				button(uses, "+", (l) => changeUses(l, item.name, 1, lookup), s.sheet.recoverUse);
 			}
-			button("🗑", (l) => removeItem(l, item.name, lookup));
+			button(li, "🗑", (l) => removeItem(l, item.name, lookup));
 		}
 	}
 	draw();

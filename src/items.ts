@@ -125,10 +125,13 @@ export function removeItem(list: unknown, name: string, lookup: Lookup): unknown
 	return edit(list, name, lookup, (item) => (item.qty = 0));
 }
 
-/** Spends or recovers uses. When one runs out and there are more, the next one is started. */
+/** Spends or recovers uses, up to its maximum. When one runs out and there are more, the next one is started. */
 export function changeUses(list: unknown, name: string, delta: number, lookup: Lookup): unknown[] {
 	return edit(list, name, lookup, (item) => {
-		item.uses = Math.max(0, (item.uses ?? 0) + delta);
+		const uses = item.uses ?? 0;
+		// An old note can have more than the maximum. They can still be spent.
+		const most = Math.max(uses, item.maxUses ?? Infinity);
+		item.uses = Math.min(most, Math.max(0, uses + delta));
 		if (item.uses === 0 && item.qty > 1 && item.maxUses !== null) {
 			item.qty -= 1;
 			item.uses = item.maxUses;

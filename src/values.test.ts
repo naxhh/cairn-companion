@@ -68,7 +68,8 @@ test("damage, attacks and gear as text", () => {
 		{ gold: "3d6" },
 		{ name: "Helmet", armor: { value: 1, bonus: true }, note: "dim", uses: { count: 6, unit: "use" } },
 		{ name: "Lantern" },
+		{ name: "Trap", damage: { dice: [], flat: 4, stat: "fue" } },
 		"Sack of flour (Bulky)",
 	];
-	assert.deepEqual(gearTexts(gear, en), ["3d6 Gold Pieces", "Helmet (+1 Armor, dim, 6 uses)", "Lantern", "Sack of flour (Bulky)"]);
+	assert.deepEqual(gearTexts(gear, en), ["3d6 Gold Pieces", "Helmet (+1 Armor, dim, 6 uses)", "Lantern", "Trap (4 to STR)", "Sack of flour (Bulky)"]);
 });
