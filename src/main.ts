@@ -6,6 +6,7 @@ import {
 	Plugin,
 	PluginSettingTab,
 	SettingDefinitionItem,
+	TAbstractFile,
 	TFile,
 	normalizePath,
 	stringifyYaml,
@@ -31,6 +32,7 @@ export default class CairnPlugin extends Plugin {
 	settings: CairnSettings;
 	index: CairnIndex;
 	private reindexTimer: number | null = null;
+	private changedFiles = new Set<TFile>(); // to be read by the next reindex
 	private autoLinker: CairnAutoLinker = new CairnAutoLinker(this);
 	public diceRoller: DiceRoller = new DiceRoller();
 	cards: Set<CairnCard> = new Set(); // cards on screen, redrawn after a reindex
@@ -147,9 +149,13 @@ export default class CairnPlugin extends Plugin {
 
 		this.addSettingTab(new CairnSettingTab(this.app, this, this.diceRoller));
 
-		this.registerEvent(this.app.metadataCache.on("changed", () => this.scheduleReindex()));
-		this.registerEvent(this.app.vault.on("delete", () => this.scheduleReindex()));
-		this.registerEvent(this.app.vault.on("rename", () => this.scheduleReindex()));
+		// Deleting or moving a folder also sends an event for each file in it.
+		const onChange = (file: TAbstractFile) => {
+			if (file instanceof TFile) this.scheduleReindex(file);
+		};
+		this.registerEvent(this.app.metadataCache.on("changed", onChange));
+		this.registerEvent(this.app.vault.on("delete", onChange));
+		this.registerEvent(this.app.vault.on("rename", onChange));
 	}
 
 	onunload() {
@@ -162,14 +168,26 @@ export default class CairnPlugin extends Plugin {
 		return TYPES.reduce((n, t) => n + this.index.list(t).length, 0);
 	}
 
-	scheduleReindex() {
+	/** Reads a changed note again, once there have been no changes for a moment. */
+	scheduleReindex(file?: TFile) {
 		if (!this.settings.autoReindex) return;
+		if (file) this.changedFiles.add(file);
 		if (this.reindexTimer) window.clearTimeout(this.reindexTimer);
-		this.reindexTimer = window.setTimeout(() => this.reindex(), 500);
+		this.reindexTimer = window.setTimeout(() => {
+			const changed = [...this.changedFiles].filter((f) => this.index.update(f));
+			this.changedFiles.clear();
+			if (changed.length > 0) this.afterIndexChange();
+		}, 500);
 	}
 
+	/** Reads the whole vault again. */
 	reindex() {
+		this.changedFiles.clear();
 		this.index.rebuild();
+		this.afterIndexChange();
+	}
+
+	private afterIndexChange() {
 		this.autoLinker.rebuild();
 		for (const card of this.cards) card.refresh();
 	}
