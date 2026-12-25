@@ -1,6 +1,11 @@
+All files under this folder are under the license CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
 
-All files under this folder are a structured transcription of the SRD of 
-Cairn 2e, by Yochai Gal, under the license CC-BY-SA 4.0 (cairnrpg.com).
-The spanish translation is done by "La esquina del rol" under the same CC-BY-SA 4.0 (es.cairnrpg.com) license.
+- en: a structured transcription of the SRD of Cairn 2e, by Yochai Gal (https://cairnrpg.com).
+- es: from the Spanish translation of Cairn 2e by "La Esquina del Rol"
+  (https://laesquinadelrol.itch.io/guia-del-jugador). The stats and gear of the hirelings come from the
+  English SRD, without an official translation.
 
-If you modify or re-distribute the data files do it under the CC-BY-SA 4.0 license not the MIT one. See https://creativecommons.org/licenses/by-sa/4.0/
+The content was turned into structured data, with small changes to the texts.
+
+If you modify or re-distribute the data files do it under the CC BY-SA 4.0 license, not the MIT one.

@@ -7,6 +7,11 @@ import { resolve } from "path";
 const banner = `/*
 Cairn Companion - Obsidian plugin
 Compiled automatically, do not edit directly. Edit src/main.ts
+
+The code is under the MIT license. The Cairn 2e content is under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/), adapted from the Cairn 2e SRD by Yochai Gal
+(https://cairnrpg.com) and its Spanish translation by La Esquina del Rol
+(https://laesquinadelrol.itch.io/guia-del-jugador).
 */`;
 
 const prod = process.argv[2] === "production";

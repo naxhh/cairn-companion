@@ -488,7 +488,7 @@ export const es: CairnStrings = {
 		languageName: "Idioma de los datos incorporados",
 		languageDesc:
 			"Objetos, hechizos, monstruos y trasfondos oficiales vienen empaquetados con el plugin. " +
-			"Elige el idioma; si un idioma todavía no tiene datos, se usa Español como reserva.",
+			"Elige el idioma.",
 		languageEs: "Español",
 		languageEn: "English",
 		defaultFolderName: "Carpeta por defecto",
@@ -509,13 +509,13 @@ export const es: CairnStrings = {
 		reindexButton: "Reindexar",
 		reindexNotice: (n) => `Reindexado: ${n} entradas.`,
 		reloadDataName: "Recargar datos incorporados",
-		reloadDataDesc: "Vuelve a leer los archivos JSON del plugin (útil si los editaste o añadiste un idioma nuevo).",
+		reloadDataDesc: "Vuelve a cargar el catálogo incorporado y todas tus notas.",
 		reloadButton: "Recargar",
 		reloadNotice: (n) => `Datos recargados: ${n} entradas.`,
 		createSamplesName: "Crear ejemplos personalizados",
 		createSamplesDesc:
 			"Añade una nota de ejemplo por tipo en tus carpetas (incluida una ficha de personaje ya rellena) " +
-			"y una nota «cairn-ejemplos/Ejemplos de uso» con todos los bloques.",
+			"y una nota «cairn-examples/Ejemplos de uso» con todos los bloques.",
 		createSamplesButton: "Crear ejemplos",
 		createSamplesNotice: "Ejemplos creados.",
 		diceRollerName: "Plugin de dados",
@@ -784,7 +784,7 @@ export const en: CairnStrings = {
 		languageName: "Built-in data language",
 		languageDesc:
 			"Official objects, spells, monsters, and backgrounds ship bundled with the plugin. " +
-			"Pick a language; if a language doesn't have data yet, Spanish is used as a fallback.",
+			"Pick a language.",
 		languageEs: "Español",
 		languageEn: "English",
 		defaultFolderName: "Default folder",
@@ -805,7 +805,7 @@ export const en: CairnStrings = {
 		reindexButton: "Reindex",
 		reindexNotice: (n) => `Reindexed: ${n} entries.`,
 		reloadDataName: "Reload built-in data",
-		reloadDataDesc: "Re-reads the plugin's JSON files (useful if you edited them or added a new language).",
+		reloadDataDesc: "Loads the built-in catalog and all your notes again.",
 		reloadButton: "Reload",
 		reloadNotice: (n) => `Data reloaded: ${n} entries.`,
 		createSamplesName: "Create custom examples",
