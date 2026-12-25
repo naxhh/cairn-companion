@@ -80,7 +80,7 @@ export function buildInventorySection(
 		}
 		for (const item of items) {
 			const li = list.createEl("li");
-			li.createSpan({ text: item.name, cls: "cairn-inv-name" });
+			li.createSpan({ text: plugin.index.displayName("object", item.name), cls: "cairn-inv-name" });
 			li.createSpan({ text: ` ×${item.qty}`, cls: "cairn-inv-qty" });
 
 			const objEntry = plugin.index.find("object", item.name);

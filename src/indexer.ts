@@ -10,6 +10,7 @@ import { BUILTIN_CATALOGS, BUILTIN_ROLL_TABLES } from "./data";
 
 export interface CairnEntry {
 	type: CairnType;
+	id: string | null; // catalog id, the same in every language; null = not in the catalog
 	name: string;
 	file: TFile | null; // null = entrada incorporada, sin nota propia
 	frontmatter: Record<string, unknown>;
@@ -19,13 +20,34 @@ export interface CairnEntry {
 }
 
 export interface BuiltinRaw {
+	id: string;
 	name: string;
 	description?: string;
 	aliases?: string[];
 	[key: string]: unknown;
 }
 
+const key = (type: CairnType, name: string) => `${type}:${normalize(name)}`;
+
+// Catalog names of every language → id. An id is the same entry in all of them.
+const MAIN_NAMES = new Map<string, string>();
+const ALL_NAMES = new Map<string, string>();
+for (const catalogs of Object.values(BUILTIN_CATALOGS)) {
+    for (const t of DATA_TYPES) {
+        for (const raw of catalogs[t]) {
+            MAIN_NAMES.set(key(t, raw.name), raw.id);
+            for (const n of [raw.name, ...(raw.aliases ?? [])]) ALL_NAMES.set(key(t, n), raw.id);
+        }
+    }
+}
+
+function builtinEntry(type: CairnType, raw: BuiltinRaw): CairnEntry {
+    const { id, name, description = "", aliases = [], ...frontmatter } = raw;
+    return { type, id, name, file: null, frontmatter, description, aliases, source: "builtin" };
+}
+
 export class CairnIndex {
+    // By name and alias: the user's notes and the catalog in their language.
     entries: Record<CairnType, Map<string, CairnEntry>> = {
         object: new Map(),
         skill: new Map(),
@@ -38,6 +60,9 @@ export class CairnIndex {
         omen: new Map(),
         character: new Map(),
     };
+
+    // By type and catalog id. Includes entries that only exist in another language.
+    private byId = new Map<string, CairnEntry>();
 
     builtin: Record<Exclude<CairnType, "character">, BuiltinRaw[]> = {
         object: [],
@@ -59,6 +84,7 @@ export class CairnIndex {
 
     clear() {
         for (const t of TYPES) this.entries[t].clear();
+        this.byId.clear();
     }
 
     private loadBuiltinData() {
@@ -77,21 +103,10 @@ export class CairnIndex {
         this.clear();
 
         for (const t of DATA_TYPES) {
-            for (const raw of this.builtin[t]) {
-                if (!raw || typeof raw.name !== "string" || !raw.name.trim()) continue;
-                const { name, description, aliases, ...rest } = raw;
-                const entry: CairnEntry = {
-                    type: t,
-                    name,
-                    file: null,
-                    frontmatter: rest,
-                    description: typeof description === "string" ? description : "",
-                    aliases: Array.isArray(aliases) ? aliases.map(String) : [],
-                    source: "builtin",
-                };
-                this.entries[t].set(normalize(name), entry);
-                for (const a of entry.aliases) this.entries[t].set(normalize(a), entry);
+            for (const catalogs of Object.values(BUILTIN_CATALOGS)) {
+                for (const raw of catalogs[t]) this.byId.set(key(t, raw.id), builtinEntry(t, raw));
             }
+            for (const raw of this.builtin[t]) this.add(builtinEntry(t, raw));
         }
 
         const files = this.app.vault.getMarkdownFiles();
@@ -111,21 +126,39 @@ export class CairnIndex {
                 ? [rawAliases]
                 : [];
 
-            // Take over every name of the entry this one replaces, so its
-            // aliases don't keep pointing to the old one.
-            const replaced = this.find(type, name);
-            if (replaced && normalize(replaced.name) === normalize(name)) {
-                aliases.push(...replaced.aliases.filter((a) => this.find(type, a) === replaced && !aliases.includes(a)));
+            const id = MAIN_NAMES.get(key(type, name)) ?? null;
+            // Take over every name of the entry this one replaces, so none
+            // keeps pointing to the old one.
+            const replaced = id === null ? this.entries[type].get(normalize(name)) : this.byId.get(key(type, id));
+            if (replaced && (id !== null || normalize(replaced.name) === normalize(name))) {
+                const known = new Set([name, ...aliases].map(normalize));
+                for (const n of [replaced.name, ...replaced.aliases]) {
+                    if (this.entries[type].get(normalize(n)) === replaced && !known.has(normalize(n))) aliases.push(n);
+                }
             }
 
-            const entry: CairnEntry = { type, name, file, frontmatter: fm, description: "", aliases, source: "vault" };
-            this.entries[type].set(normalize(name), entry);
-            for (const a of aliases) this.entries[type].set(normalize(a), entry);
+            this.add({ type, id, name, file, frontmatter: fm, description: "", aliases, source: "vault" });
         }
     }
 
+    private add(entry: CairnEntry) {
+        for (const n of [entry.name, ...entry.aliases]) this.entries[entry.type].set(normalize(n), entry);
+        if (entry.id !== null) this.byId.set(key(entry.type, entry.id), entry);
+    }
+
+    /** Looks an entry up by name or alias. Catalog names in another language work too. */
     find(type: CairnType, name: string): CairnEntry | undefined {
-        return this.entries[type].get(normalize(name));
+        const id = ALL_NAMES.get(key(type, name));
+        return this.entries[type].get(normalize(name)) ?? (id === undefined ? undefined : this.get(type, id));
+    }
+
+    get(type: CairnType, id: string): CairnEntry | undefined {
+        return this.byId.get(key(type, id));
+    }
+
+    /** The name as written, or its translation if it is a catalog name in another language. */
+    displayName(type: CairnType, name: string): string {
+        return this.entries[type].has(normalize(name)) ? name : this.find(type, name)?.name ?? name;
     }
 
     list(type: CairnType): CairnEntry[] {

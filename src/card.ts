@@ -118,14 +118,14 @@ async function renderEntryCard(
 
 	const header = container.createDiv({ cls: "cairn-card-header" });
 	header.createSpan({ text: TYPE_ICONS[type], cls: "cairn-icon" });
-	const titleEl = header.createEl(entry && entry.file ? "a" : "span", { text: name, cls: "cairn-title" });
+	const titleEl = header.createEl(entry && entry.file ? "a" : "span", { text: plugin.index.displayName(type, name), cls: "cairn-title" });
 	if (type === "character" && entry) {
 		const freshBgFm =
 			(entry.file ? plugin.app.metadataCache.getFileCache(entry.file)?.frontmatter : undefined) ??
 			entry.frontmatter;
 		const background = (freshBgFm as Record<string, unknown>)["background"];
 		if (typeof background === "string" && background) {
-			header.createEl("em", { text: background, cls: "cairn-character-background" });
+			header.createEl("em", { text: plugin.index.displayName("background", background), cls: "cairn-character-background" });
 		}
 	}
 	if (entry && entry.source === "builtin") {
