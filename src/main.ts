@@ -7,6 +7,7 @@ import {
 	PluginSettingTab,
 	SettingDefinitionItem,
 	TFile,
+	normalizePath,
 	stringifyYaml,
 	getLanguage,
 } from "obsidian";
@@ -167,13 +168,33 @@ export default class CairnPlugin extends Plugin {
 		}
 	}
 
-	async createEntryNote(type: CairnType, name: string): Promise<TFile | null> {
+	/** The note that already holds this entry, or a free path to create it at. */
+	private async findNoteOrFreePath(type: CairnType, name: string): Promise<TFile | string> {
 		const folderPath = this.settings.defaultFolder;
 		await this.ensureFolder(folderPath);
-		const safeName = name.replace(/[\\/:*?"<>|]/g, "-");
-		const path = `${folderPath}/${safeName}.md`;
-		const existing = this.app.vault.getAbstractFileByPath(path);
-		if (existing instanceof TFile) return existing;
+		const label = this.strings().types[type];
+		for (let i = 0; ; i++) {
+			const suffix = i === 0 ? "" : i === 1 ? ` (${label})` : ` (${label} ${i})`;
+			const safeName = (name + suffix).replace(/[\\/:*?"<>|]/g, "-");
+			const path = normalizePath(`${folderPath}/${safeName}.md`);
+			// Ignore case: "Shield.md" and "shield.md" are the same file on Windows and macOS.
+			const existing = this.app.vault.getMarkdownFiles().find((f) => f.path.toLowerCase() === path.toLowerCase());
+			if (!existing) return path;
+			if ((await this.noteType(existing)) === type) return existing;
+		}
+	}
+
+	private async noteType(file: TFile): Promise<unknown> {
+		const cache = this.app.metadataCache.getFileCache(file);
+		if (cache) return cache.frontmatter?.["cairn_type"];
+		// Just created, not parsed by Obsidian yet.
+		const raw = await this.app.vault.cachedRead(file);
+		return raw.match(/^cairn_type:\s*["']?(\w+)/m)?.[1];
+	}
+
+	async createEntryNote(type: CairnType, name: string): Promise<TFile | null> {
+		const path = await this.findNoteOrFreePath(type, name);
+		if (path instanceof TFile) return path;
 		try {
 			return await this.app.vault.create(path, templatesFor(this.strings())[type](name));
 		} catch (e) {
@@ -183,14 +204,10 @@ export default class CairnPlugin extends Plugin {
 	}
 
 	async materializeBuiltin(entry: CairnEntry): Promise<TFile | null> {
-		const folderPath = this.settings.defaultFolder;
-		await this.ensureFolder(folderPath);
-		const safeName = entry.name.replace(/[\\/:*?"<>|]/g, "-");
-		const path = `${folderPath}/${safeName}.md`;
-		const existing = this.app.vault.getAbstractFileByPath(path);
-		if (existing instanceof TFile) {
+		const path = await this.findNoteOrFreePath(entry.type, entry.name);
+		if (path instanceof TFile) {
 			new Notice(this.strings().notices.copyExists);
-			return existing;
+			return path;
 		}
 		const fmObj: Record<string, unknown> = Object.assign(
 			{ cairn_type: entry.type, name: entry.name },
