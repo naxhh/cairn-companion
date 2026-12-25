@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyDamage, combineRolls, parseFormula, rollDice, splitDiceText } from "./rules";
+import {
+	applyDamage,
+	combineRolls,
+	parseFormula,
+	rollAttributes,
+	rollCharacter,
+	rollDice,
+	splitDiceText,
+	swapAttributes,
+} from "./rules";
 
 const attacks = (text: string) => splitDiceText(text).map((s) => [s.label, ...s.formulas]);
 const formulas = (text: string) => splitDiceText(text).flatMap((s) => s.formulas);
@@ -68,4 +77,56 @@ test("armor is subtracted first and capped at 3", () => {
 test("STR 0 is death, not a save", () => {
 	const r = applyDamage({ hp: 1, str: 2, armor: 0 }, 9);
 	assert.deepEqual([r.hp, r.str, r.strLost, r.dead, r.criticalSave], [0, 0, 2, true, false]);
+});
+
+/* New characters */
+
+/** Dice that always give the lowest (0) or the highest (0.999) result. */
+const always = (n: number) => () => n;
+
+const sources = {
+	background: {
+		gear: [{ gold: "3d6" }, { name: "Rope" }, { name: "Bow", fromTable: true }],
+		tables: [
+			{ question: "Why?", rows: [{ text: "a", gold: "20", gear: [{ name: "Hook" }] }, { text: "b", hp: "1d4", rolls: ["omen" as const] }] },
+			{ question: "How?", rows: [{ text: "c", gear: [{ name: "Long bow" }] }, { text: "d", rolls: ["bond" as const] }] },
+		],
+	},
+	traits: { hair: ["Bald", "Long"], vice: ["Lazy", "Rude"] },
+	bonds: [
+		{ name: "Gem", description: "", gear: [{ name: "Gem" }] },
+		{ name: "Debt", description: "", gold: "5" },
+	],
+	omens: [{ name: "Fire", description: "" }, { name: "Flood", description: "" }],
+};
+
+test("attributes are 3d6 and two of them can be swapped", () => {
+	assert.deepEqual(rollAttributes(always(0)), { fue: 3, des: 3, vol: 3 });
+	assert.deepEqual(rollAttributes(always(0.999)), { fue: 18, des: 18, vol: 18 });
+	assert.deepEqual(swapAttributes({ fue: 8, des: 12, vol: 10 }, "fue", "vol"), { fue: 10, des: 12, vol: 8 });
+});
+
+test("a new character gets what the background, its tables and the bond give", () => {
+	const low = rollCharacter(sources, false, always(0));
+	assert.deepEqual([low.hp, low.age, low.gold], [1, 12, 3 + 20]);
+	assert.deepEqual(low.gear.map((g) => g.name), ["Rope", "Hook", "Long bow", "Gem"]);
+	assert.deepEqual(low.traits, { hair: "Bald", vice: "Lazy" });
+	assert.deepEqual([low.bonds.length, low.omen, low.secretOmens], [1, null, []]);
+
+	const high = rollCharacter(sources, false, always(0.999));
+	assert.deepEqual([high.hp, high.age, high.gold], [6 + 4, 50, 18 + 5]);
+	assert.deepEqual(high.bonds.map((b) => b.name), ["Debt", "Gem"]); // two different ones
+	assert.deepEqual(high.secretOmens.map((o) => o.name), ["Flood"]);
+	assert.equal(high.omen, null);
+});
+
+test("only the youngest character gets an omen of their own", () => {
+	assert.equal(rollCharacter(sources, true, always(0)).omen?.name, "Fire");
+	const both = rollCharacter(sources, true, always(0.999));
+	assert.deepEqual([both.secretOmens.map((o) => o.name), both.omen?.name], [["Flood"], "Fire"]);
+});
+
+test("a background without tables or gear is enough", () => {
+	const c = rollCharacter({ ...sources, background: { tables: [] } }, false, always(0));
+	assert.deepEqual([c.rows, c.gold, c.gear.map((g) => g.name)], [[], 0, ["Gem"]]);
 });

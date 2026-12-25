@@ -1,6 +1,8 @@
 // Cairn 2e rules as plain functions. Nothing here may depend on Obsidian, so
 // `npm test` can run it in Node.
 
+import type { BackgroundRow, BackgroundTable, GearItem, Grant } from "./values";
+
 /* Dice */
 
 // d6, 2d6, 1d6+1, d8+d8. In "1d6 - 2d4" the 2 is not a modifier.
@@ -83,6 +85,82 @@ export function countSlots(items: Carried[], fatigue = 0): { used: number; limit
 		limit += qty * extraSlots;
 	}
 	return { used, limit };
+}
+
+/* New characters */
+
+export interface Attributes {
+	fue: number;
+	des: number;
+	vol: number;
+}
+
+export function rollAttributes(random: () => number = Math.random): Attributes {
+	return { fue: rollDice("3d6", random), des: rollDice("3d6", random), vol: rollDice("3d6", random) };
+}
+
+export function swapAttributes(a: Attributes, one: keyof Attributes, other: keyof Attributes): Attributes {
+	return { ...a, [one]: a[other], [other]: a[one] };
+}
+
+export interface Named {
+	name: string;
+	description: string;
+}
+
+export interface CharacterSources {
+	background: Grant & { tables: BackgroundTable[] };
+	traits: Record<string, string[]>;
+	bonds: (Named & Grant)[];
+	omens: Named[];
+}
+
+export interface NewCharacter {
+	hp: number;
+	age: number;
+	gold: number;
+	traits: Record<string, string>;
+	rows: BackgroundRow[]; // the result of each of the background's tables
+	bonds: Named[];
+	omen: Named | null; // only for the youngest character
+	secretOmens: Named[]; // from the background, which asks to keep them private
+	gear: GearItem[];
+}
+
+/** Everything that is rolled for a character besides the attributes. */
+export function rollCharacter(from: CharacterSources, youngest: boolean, random: () => number = Math.random): NewCharacter {
+	const pick = <T>(list: T[]): T => list[Math.floor(random() * list.length)];
+	const amount = (text: string) => (/d/i.test(text) ? rollDice(text, random) : Number(text));
+	/** Rolls several times on a table, without repeating results. */
+	const pickSeveral = <T>(list: T[], count: number): T[] => {
+		const left = [...list];
+		const picked: T[] = [];
+		while (picked.length < count && left.length > 0) picked.push(...left.splice(Math.floor(random() * left.length), 1));
+		return picked;
+	};
+
+	const rows = from.background.tables.map((t) => pick(t.rows));
+	const extraRolls = [from.background, ...rows].flatMap((g) => g.rolls ?? []);
+	const secretCount = extraRolls.filter((r) => r === "omen").length;
+	const bonds = pickSeveral(from.bonds, 1 + extraRolls.filter((r) => r === "bond").length);
+	const omens = pickSeveral(from.omens, secretCount + (youngest ? 1 : 0));
+
+	const grants: Grant[] = [from.background, ...rows, ...bonds];
+	const items = grants.flatMap((g) => g.gear ?? []);
+	const coins = [...grants, ...items].flatMap((g) => g.gold ?? []);
+	const extraHp = grants.flatMap((g) => g.hp ?? []);
+	return {
+		hp: extraHp.reduce((n, hp) => n + amount(hp), rollDice("1d6", random)),
+		age: rollDice("2d20", random) + 10,
+		gold: coins.reduce((n, c) => n + amount(c), 0),
+		traits: Object.fromEntries(Object.entries(from.traits).map(([k, list]) => [k, pick(list)])),
+		rows,
+		bonds,
+		omen: omens[secretCount] ?? null,
+		secretOmens: omens.slice(0, secretCount),
+		// Coins were counted already. "fromTable": one of the rows has the item.
+		gear: items.filter((i) => !i.gold && !i.fromTable),
+	};
 }
 
 /* Damage */

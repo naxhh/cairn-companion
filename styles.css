@@ -276,6 +276,12 @@
 	flex: 1;
 }
 
+.cairn-inv-note {
+	flex: 2;
+	opacity: 0.7;
+	font-size: 0.85em;
+}
+
 .cairn-inv-qty,
 .cairn-inv-uses {
 	opacity: 0.7;

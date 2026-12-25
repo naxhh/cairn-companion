@@ -69,6 +69,33 @@ export const asList = (v: unknown): unknown[] => (Array.isArray(v) ? (v as unkno
 
 /* Reading */
 
+const DICE_TERM = String.raw`\d*d\d+(?:\s*\+\s*\d*d\d+)*`;
+
+/** Starting gear written as text: "Rations (3 uses)", "3d6 gold pieces", "Sword (1d6, Bulky)". */
+export function readGearItem(v: unknown): GearItem {
+	if (isObject(v)) return v;
+	const text = asString(v).trim();
+	const coins = text.match(new RegExp(`^(${DICE_TERM}|\\d+)\\s*(?:gold|gp|monedas|mo\\b|oro)`, "i"));
+	if (coins) return { gold: coins[1] };
+
+	const [, name, details] = text.match(/^(.*?)\s*\((.*)\)$/) ?? [null, text, ""];
+	const item: GearItem = { name };
+	const notes: string[] = [];
+	for (const part of details.split(/\s*,\s*/).filter(Boolean)) {
+		const armor = part.match(/^(\+?\s*\d)\s*(?:de\s+)?arm|^arm\w*\s*(\+?\s*\d)$/i);
+		const qualities = readQualities(part);
+		if (new RegExp(`^${DICE_TERM}$`, "i").test(part)) item.damage = { dice: part.replace(/\s/g, "").split("+") };
+		else if (/^(?:blast|estallido)$/i.test(part) && item.damage) item.damage.blast = true;
+		else if (armor) item.armor = readArmor(armor[1] ?? armor[2]) ?? undefined;
+		else if (/^\d+\s*(?:use|uso|charge|carga)s?$/i.test(part)) item.uses = readUses(part) ?? undefined;
+		else if (/^\+\d+\s*(?:slot|espacio)s?$/i.test(part)) item.extraSlots = readExtraSlots({ quality: part });
+		else if (qualities.length > 0 && /^\S+$/.test(part)) item.quality = [...(item.quality ?? []), ...qualities];
+		else notes.push(part);
+	}
+	if (notes.length > 0) item.note = notes.join(", ");
+	return item;
+}
+
 export function readArmor(v: unknown): Armor | null {
 	if (isObject(v)) return v as unknown as Armor;
 	const m = asString(v).match(/^\s*(\+?)\s*(\d+)/);

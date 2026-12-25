@@ -52,6 +52,7 @@ export function buildInventorySection(
 		for (const item of items) {
 			const li = list.createEl("li");
 			li.createSpan({ text: plugin.index.displayName("object", item.name), cls: "cairn-inv-name" });
+			if (item.note) li.createSpan({ text: item.note, cls: "cairn-inv-note" });
 			li.createSpan({ text: ` ×${item.qty}`, cls: "cairn-inv-qty" });
 
 			const formulas = splitDiceText(damageText(item.damage, s)).flatMap((d) => d.formulas);

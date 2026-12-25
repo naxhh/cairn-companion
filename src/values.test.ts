@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { getStrings } from "./i18n";
-import { armorText, attackTexts, damageText, gearTexts, qualityTexts, readArmor, readExtraSlots, readQualities, readUses, usesText } from "./values";
+import { armorText, attackTexts, damageText, gearTexts, qualityTexts, readArmor, readExtraSlots, readGearItem, readQualities, readUses, usesText } from "./values";
 
 const en = getStrings("en");
 const es = getStrings("es");
@@ -33,6 +33,24 @@ test("qualities in any language, and extra slots written as a quality", () => {
 	assert.equal(readExtraSlots({ quality: ["+4 espacios", "Lento"] }), 4);
 	assert.equal(readExtraSlots({ extraSlots: 6 }), 6);
 	assert.equal(readExtraSlots({ quality: ["Bulky"] }), 0);
+});
+
+test("starting gear written as text", () => {
+	const cases: [string, object][] = [
+		["3d6 gold pieces", { gold: "3d6" }],
+		["3d6 monedas de oro", { gold: "3d6" }],
+		["20gp", { gold: "20" }],
+		["Raciones (3 usos)", { name: "Raciones", uses: { count: 3, unit: "use" } }],
+		["Shovel (1d6)", { name: "Shovel", damage: { dice: ["1d6"] } }],
+		["Dagas (1d6 + 1d6, Voluminosas)", { name: "Dagas", damage: { dice: ["1d6", "1d6"] }, quality: ["bulky"] }],
+		["Shield (+1 Armor)", { name: "Shield", armor: { value: 1, bonus: true } }],
+		["Cota (Armadura 2)", { name: "Cota", armor: { value: 2 } }],
+		["Cart (+4 slots, bulky when pulled)", { name: "Cart", extraSlots: 4, note: "bulky when pulled" }],
+		["Orb (1 charge, glows, hums)", { name: "Orb", uses: { count: 1, unit: "charge" }, note: "glows, hums" }],
+		["Lantern", { name: "Lantern" }],
+	];
+	for (const [text, item] of cases) assert.deepEqual(readGearItem(text), item, text);
+	assert.deepEqual(readGearItem({ name: "Rope" }), { name: "Rope" });
 });
 
 test("damage, attacks and gear as text", () => {

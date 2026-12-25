@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addItem, changeQty, changeUses, readItem, readItems, removeItem } from "./items";
+import { getStrings } from "./i18n";
+import { addItem, changeQty, changeUses, newEntries, readItem, readItems, removeItem } from "./items";
 import { countSlots } from "./rules";
 
 const catalog: Record<string, Record<string, unknown>> = {
@@ -72,4 +73,18 @@ test("fields written in the item itself", () => {
 	assert.deepEqual(item.qualities, ["bulky"]);
 	assert.equal(item.damage, "1d4");
 	assert.deepEqual([item.uses, item.maxUses], [2, null]);
+});
+
+test("new items only write what the catalog doesn't say", () => {
+	const s = getStrings("en");
+	const torch = { name: "Torch", uses: { count: 3, unit: "use" as const } };
+	assert.deepEqual(newEntries([torch, { name: "Sword", damage: { dice: ["1d6"] } }, torch], lookup, s), [
+		{ name: "Torch", qty: 2, uses: 3 },
+		{ name: "Sword", qty: 1 },
+	]);
+	const helmet = { name: "Helmet", armor: { value: 1, bonus: true }, quality: ["petty" as const], note: "dim" };
+	assert.deepEqual(newEntries([helmet, { name: "Sword", damage: { dice: ["1d8"] } }], lookup, s), [
+		{ name: "Helmet", qty: 1, armor: "+1", quality: ["petty"], note: "dim" },
+		{ name: "Sword", qty: 1, damage: "1d8" },
+	]);
 });
