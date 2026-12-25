@@ -31,6 +31,7 @@ export default class CairnPlugin extends Plugin {
 	private reindexTimer: number | null = null;
 	private autoLinker: CairnAutoLinker = new CairnAutoLinker(this);
 	public diceRoller: DiceRoller = new DiceRoller();
+	unloaded = false; // tells open tooltips to close
 
 	strings(): CairnStrings {
 		return getStrings(this.settings.language);
@@ -136,6 +137,11 @@ export default class CairnPlugin extends Plugin {
 		this.registerEvent(this.app.metadataCache.on("changed", () => this.scheduleReindex()));
 		this.registerEvent(this.app.vault.on("delete", () => this.scheduleReindex()));
 		this.registerEvent(this.app.vault.on("rename", () => this.scheduleReindex()));
+	}
+
+	onunload() {
+		this.unloaded = true;
+		if (this.reindexTimer) window.clearTimeout(this.reindexTimer);
 	}
 
 	countEntries(): number {

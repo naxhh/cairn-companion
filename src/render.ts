@@ -876,6 +876,7 @@ export function createAutoLinkSpan(plugin: CairnPlugin, text: string, type: Cair
 	let tooltipEl: HTMLElement | null = null;
 	let showTimer: number | null = null;
 	let hideTimer: number | null = null;
+	let watchTimer: number | null = null;
 
 	const clearTimers = () => {
 		if (showTimer !== null) {
@@ -888,18 +889,26 @@ export function createAutoLinkSpan(plugin: CairnPlugin, text: string, type: Cair
 		}
 	};
 	const removeTooltip = () => {
+		if (watchTimer !== null) window.clearInterval(watchTimer);
+		watchTimer = null;
 		tooltipEl?.remove();
 		tooltipEl = null;
 	};
+	// There is no "mouseleave" when the note is redrawn under the mouse.
+	const isGone = () => !span.isConnected || plugin.unloaded;
 
 	span.addEventListener("mouseenter", () => {
 		clearTimers();
 		showTimer = window.setTimeout(() => {
 			void (async () => {
 				removeTooltip();
-				tooltipEl = document.body.createDiv({ cls: "cairn-tooltip" });
-				await renderTooltipContent(plugin, tooltipEl, type, canonicalName);
-				positionTooltip(tooltipEl, span);
+				if (isGone()) return;
+				const el = (tooltipEl = document.body.createDiv({ cls: "cairn-tooltip" }));
+				watchTimer = window.setInterval(() => {
+					if (isGone()) removeTooltip();
+				}, 200);
+				await renderTooltipContent(plugin, el, type, canonicalName);
+				if (el.isConnected) positionTooltip(el, span);
 			})();
 		}, 250);
 	});
