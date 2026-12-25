@@ -1,12 +1,13 @@
 import {
 	App,
+	Component,
 	Editor,
 	EditorPosition,
 	EditorSuggest,
 	EditorSuggestContext,
 	EditorSuggestTriggerInfo,
+	MarkdownRenderChild,
 	MarkdownRenderer,
-	Plugin,
 	TFile,
 } from "obsidian";
 
@@ -278,12 +279,88 @@ function renderFieldCell(td: HTMLElement, plugin: CairnPlugin, rollOutput: HTMLE
 	appendTextWithDiceButton(td, plugin, rollOutput, text, showAdvantage);
 }
 
-export async function renderEntryCard(
+/** A card on screen. Redraws itself when the entry it shows changes in the index. */
+export class CairnCard extends MarkdownRenderChild {
+	// Reused on every redraw, so a visible roll result is kept.
+	rollOutput = createDiv({ cls: "cairn-roll-output" });
+	// The character sheet's own copy of the frontmatter, updated as the user edits.
+	sheetFm: Record<string, unknown> | null = null;
+	private shown = { fm: "", rest: "" };
+	private redrawPending = false;
+	private content: Component | null = null;
+
+	constructor(
+		private plugin: CairnPlugin,
+		containerEl: HTMLElement,
+		private type: CairnType,
+		private name: string,
+		private overrides: Record<string, unknown>
+	) {
+		super(containerEl);
+	}
+
+	onload() {
+		this.plugin.cards.add(this);
+		this.register(() => this.plugin.cards.delete(this));
+		// Wait a bit: a click on a button of the sheet has to reach it first.
+		this.registerDomEvent(this.containerEl, "focusout", () => {
+			window.setTimeout(() => {
+				if (this.redrawPending) this.refresh();
+			}, 500);
+		});
+		this.draw();
+	}
+
+	/** Redraws the card if what it shows is outdated and the user isn't typing in it. */
+	refresh() {
+		if (!this.plugin.cards.has(this)) return;
+		const now = this.currentData();
+		// If the sheet already shows the new values, the change was its own.
+		const shownFm = this.sheetFm ? JSON.stringify(this.sheetFm) : this.shown.fm;
+		this.redrawPending = now.fm !== shownFm || now.rest !== this.shown.rest;
+		if (this.redrawPending && !this.isTyping()) this.draw();
+	}
+
+	private draw() {
+		if (this.content) this.removeChild(this.content);
+		this.content = this.addChild(new Component());
+		this.redrawPending = false;
+		this.sheetFm = null;
+		this.shown = this.currentData();
+		void renderEntryCard(this.plugin, this.containerEl, this.type, this.name, this.overrides, this, this.content);
+	}
+
+	private isTyping(): boolean {
+		const focused = this.containerEl.ownerDocument.activeElement;
+		if (focused?.matches("input, textarea") && this.containerEl.contains(focused)) return true;
+		// Damage typed but not applied yet.
+		return !!this.containerEl.querySelector<HTMLInputElement>(".cairn-dmg-row input")?.value;
+	}
+
+	private currentData() {
+		const { index, app, settings } = this.plugin;
+		const entry = index.find(this.type, this.name);
+		let fm = entry?.frontmatter ?? {};
+		let items: unknown[] = [];
+		if (this.type === "character") {
+			if (entry?.file) fm = app.metadataCache.getFileCache(entry.file)?.frontmatter ?? fm;
+			items = inventoryOf(fm).map((i) => index.find("object", i.name)?.frontmatter);
+		}
+		// The sheet doesn't show the note's body, only the other cards do.
+		const mtime = this.type === "character" ? 0 : entry?.file?.stat.mtime;
+		const rest = JSON.stringify([settings.language, entry?.source, entry?.file?.path, mtime, entry?.description, items]);
+		return { fm: JSON.stringify(fm), rest };
+	}
+}
+
+async function renderEntryCard(
 	plugin: CairnPlugin,
 	container: HTMLElement,
 	type: CairnType,
 	name: string,
-	overrides: Record<string, unknown>
+	overrides: Record<string, unknown>,
+	card: CairnCard,
+	content: Component
 ) {
 	const s = plugin.strings();
 	container.empty();
@@ -352,7 +429,7 @@ export async function renderEntryCard(
 		};
 	}
 
-	const rollOutput = container.createDiv({ cls: "cairn-roll-output" });
+	const rollOutput = container.appendChild(card.rollOutput);
 
 	if (type === "character") {
 		const freshFm =
@@ -362,7 +439,7 @@ export async function renderEntryCard(
 		if (mode === "small") {
 			renderCharacterSmallCard(container, entry, freshFm, s);
 		} else {
-			await renderCharacterSheet(plugin, container, entry, rollOutput);
+			await renderCharacterSheet(plugin, container, entry, rollOutput, card);
 		}
 	} else {
 		const fieldDefs = fieldDefsFor(s);
@@ -411,13 +488,13 @@ export async function renderEntryCard(
 		}
 		if (markdown) {
 			const renderer = MarkdownRenderer as unknown as {
-				render?: (app: App, md: string, el: HTMLElement, path: string, comp: Plugin) => Promise<void>;
-				renderMarkdown?: (md: string, el: HTMLElement, path: string, comp: Plugin) => Promise<void>;
+				render?: (app: App, md: string, el: HTMLElement, path: string, comp: Component) => Promise<void>;
+				renderMarkdown?: (md: string, el: HTMLElement, path: string, comp: Component) => Promise<void>;
 			};
 			if (renderer.render) {
-				await renderer.render(plugin.app, markdown, body, sourcePath, plugin);
+				await renderer.render(plugin.app, markdown, body, sourcePath, content);
 			} else if (renderer.renderMarkdown) {
-				await renderer.renderMarkdown(markdown, body, sourcePath, plugin);
+				await renderer.renderMarkdown(markdown, body, sourcePath, content);
 			}
 		} else {
 			body.remove();
@@ -564,7 +641,8 @@ async function renderCharacterSheet(
 	plugin: CairnPlugin,
 	container: HTMLElement,
 	entry: CairnEntry,
-	rollOutput: HTMLElement
+	rollOutput: HTMLElement,
+	card: CairnCard
 ) {
 	const s = plugin.strings();
 	const file = entry.file;
@@ -576,6 +654,7 @@ async function renderCharacterSheet(
 	const fm: Record<string, unknown> = {
 		...(plugin.app.metadataCache.getFileCache(file)?.frontmatter ?? entry.frontmatter),
 	};
+	card.sheetFm = fm;
 
 	const sheet = container.createDiv({ cls: "cairn-sheet" });
 	container.insertBefore(sheet, rollOutput);

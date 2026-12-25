@@ -4,7 +4,7 @@ import type { CairnType } from "./types";
 import { TYPE_ICONS, TYPES } from "./types";
 import type { CairnStrings } from "./i18n";
 import { yamlString } from "./utils";
-import { renderEntryCard } from "./render";
+import { CairnCard } from "./render";
 import type CairnPlugin from "./main";
 
 /* -------------------------------------------------------------------------- */
@@ -87,14 +87,17 @@ export class TextInputModal extends Modal {
 }
 
 export class EntryPreviewModal extends Modal {
+	private card: CairnCard;
 	constructor(app: App, private plugin: CairnPlugin, private type: CairnType, private name: string) {
 		super(app);
 	}
-	async onOpen() {
+	onOpen() {
 		this.contentEl.addClass("cairn-preview-modal");
-		await renderEntryCard(this.plugin, this.contentEl, this.type, this.name, {});
+		this.card = new CairnCard(this.plugin, this.contentEl, this.type, this.name, {});
+		this.card.load();
 	}
 	onClose() {
+		this.card.unload();
 		this.contentEl.empty();
 	}
 }
@@ -108,6 +111,7 @@ export function getActiveEditor(app: App): Editor | null {
 
 export class RandomEntryResultModal extends Modal {
 	private cardEl: HTMLElement;
+	private card: CairnCard | null = null;
 	private currentName: string | null = null;
 	private s: CairnStrings;
 
@@ -126,10 +130,11 @@ export class RandomEntryResultModal extends Modal {
 		const insertBtn = btnRow.createEl("button", { text: this.s.modals.insertIntoDocButton, cls: "mod-cta" });
 		insertBtn.onclick = () => this.insertIntoActiveEditor();
 
-		void this.renderRandom();
+		this.renderRandom();
 	}
 
-	private async renderRandom() {
+	private renderRandom() {
+		this.card?.unload();
 		const list = this.plugin.index.list(this.type);
 		if (list.length === 0) {
 			this.currentName = null;
@@ -139,7 +144,8 @@ export class RandomEntryResultModal extends Modal {
 		}
 		const pick = list[Math.floor(Math.random() * list.length)];
 		this.currentName = pick.name;
-		await renderEntryCard(this.plugin, this.cardEl, this.type, pick.name, {});
+		this.card = new CairnCard(this.plugin, this.cardEl, this.type, pick.name, {});
+		this.card.load();
 	}
 
 	private insertIntoActiveEditor() {
@@ -156,6 +162,7 @@ export class RandomEntryResultModal extends Modal {
 	}
 
 	onClose() {
+		this.card?.unload();
 		this.contentEl.empty();
 	}
 }

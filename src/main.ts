@@ -20,7 +20,7 @@ import { cairnMarkdownBlockProcessor, ParsedCairnBlock } from "./block";
 import { GuardianToolsModal, GuardianEventTables } from "./guardian";
 import { normalize } from "./utils";
 import { getStrings, CairnStrings } from "./i18n";
-import { renderEntryCard, templatesFor, CairnFieldSuggest, inventoryOf } from "./render";
+import { CairnCard, templatesFor, CairnFieldSuggest, inventoryOf } from "./render";
 import { TypePickerModal, TextInputModal, RandomEntryModal } from "./modals";
 import { createSamples as createExampleNotes } from "./examples";
 import { CairnAutoLinker } from "./autolink";
@@ -31,6 +31,7 @@ export default class CairnPlugin extends Plugin {
 	private reindexTimer: number | null = null;
 	private autoLinker: CairnAutoLinker = new CairnAutoLinker(this);
 	public diceRoller: DiceRoller = new DiceRoller();
+	cards: Set<CairnCard> = new Set(); // cards on screen, redrawn after a reindex
 	unloaded = false; // tells open tooltips to close
 
 	strings(): CairnStrings {
@@ -45,15 +46,23 @@ export default class CairnPlugin extends Plugin {
 		await this.loadSettings();
 		this.index = new CairnIndex(this.app, this.settings);
 
+		// Built-in entries are available right away. Notes are added once
+		// Obsidian has loaded the vault and parsed it.
+		this.reindex();
 		this.app.workspace.onLayoutReady(() => {
 			this.reindex();
 		});
+		const resolved = this.app.metadataCache.on("resolved", () => {
+			this.app.metadataCache.offref(resolved);
+			this.reindex();
+		});
+		this.registerEvent(resolved);
 
 		this.registerMarkdownCodeBlockProcessor("cairn", (source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
 			const parsed: ParsedCairnBlock | undefined = cairnMarkdownBlockProcessor(source, el, this.strings(), this.eventTables(), this.diceRoller);
 			if (!parsed || !(parsed.type && parsed.type !== "tools" && TYPES.includes(parsed.type))) return;
 
-			void renderEntryCard(this, el, parsed.type, parsed.name, parsed.overrides);
+			ctx.addChild(new CairnCard(this, el, parsed.type, parsed.name, parsed.overrides));
 		});
 
 		// Detects mentions of known names in plain text (reading view) and
@@ -141,6 +150,7 @@ export default class CairnPlugin extends Plugin {
 
 	onunload() {
 		this.unloaded = true;
+		this.cards.clear();
 		if (this.reindexTimer) window.clearTimeout(this.reindexTimer);
 	}
 
@@ -157,6 +167,7 @@ export default class CairnPlugin extends Plugin {
 	reindex() {
 		this.index.rebuild();
 		this.autoLinker.rebuild();
+		for (const card of this.cards) card.refresh();
 	}
 
 	async ensureFolder(path: string) {
@@ -230,14 +241,20 @@ export default class CairnPlugin extends Plugin {
 		}
 	}
 
+	private async writeFrontmatter(file: TFile, fn: (fm: Record<string, unknown>) => void) {
+		// Push back a pending reindex: it would redraw the sheet with the old value.
+		this.scheduleReindex();
+		await this.app.fileManager.processFrontMatter(file, fn);
+	}
+
 	async setCharField(file: TFile, key: string, value: unknown) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
 			fm[key] = value;
 		});
 	}
 
 	async addToList(file: TFile, field: "inventory" | "insignificant", itemName: string) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
 			const list = inventoryOf(fm, field);
 			const existing = list.find((i) => normalize(i.name) === normalize(itemName));
 			if (existing) existing.qty += 1;
@@ -247,7 +264,7 @@ export default class CairnPlugin extends Plugin {
 	}
 
 	async changeListQty(file: TFile, field: "inventory" | "insignificant", itemName: string, delta: number) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
 			let list = inventoryOf(fm, field);
 			const idx = list.findIndex((i) => normalize(i.name) === normalize(itemName));
 			if (idx >= 0) {
