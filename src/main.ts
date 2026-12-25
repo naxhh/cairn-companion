@@ -211,6 +211,7 @@ export default class CairnPlugin extends Plugin {
 		}
 		const fmObj: Record<string, unknown> = Object.assign(
 			{ cairn_type: entry.type, name: entry.name },
+			entry.aliases.length > 0 ? { aliases: entry.aliases } : {},
 			entry.frontmatter
 		);
 		try {

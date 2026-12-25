@@ -111,6 +111,13 @@ export class CairnIndex {
                 ? [rawAliases]
                 : [];
 
+            // Take over every name of the entry this one replaces, so its
+            // aliases don't keep pointing to the old one.
+            const replaced = this.find(type, name);
+            if (replaced && normalize(replaced.name) === normalize(name)) {
+                aliases.push(...replaced.aliases.filter((a) => this.find(type, a) === replaced && !aliases.includes(a)));
+            }
+
             const entry: CairnEntry = { type, name, file, frontmatter: fm, description: "", aliases, source: "vault" };
             this.entries[type].set(normalize(name), entry);
             for (const a of aliases) this.entries[type].set(normalize(a), entry);
