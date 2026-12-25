@@ -59,12 +59,15 @@ export class CairnFieldSuggest extends EditorSuggest<CairnSuggestion> {
 		const field = m[2].toLowerCase() as "type" | "name";
 		const startCh = m[0].length;
 		if (cursor.ch < startCh) return null;
+		const typed = line.slice(startCh, cursor.ch);
+		// Closed quotes: the value is done. Suggesting again would let Enter replace it.
+		if (/^(["']).*\1$/.test(typed)) return null;
 		this.field = field;
 		return {
 			start: { line: cursor.line, ch: startCh },
 			end: { line: cursor.line, ch: line.length },
 			// The value may be quoted (name: "Lob); selecting replaces the quotes too.
-			query: line.slice(startCh, cursor.ch).replace(/^["']|["']$/g, ""),
+			query: typed.replace(/^["']/, ""),
 		};
 	}
 
