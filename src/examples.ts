@@ -297,10 +297,6 @@ const USAGE_EXAMPLES: Record<Language, SampleNote> = {
 		content: [
 			"# Cairn Companion usage examples",
 			"",
-			"Note: the built-in catalog is currently only available in Spanish, so the",
-			"\"built-in\" examples below reference their Spanish catalog names — that's",
-			"expected, not a mistake.",
-			"",
 			"## Built-in object",
 			"```cairn",
 			"type: object",
