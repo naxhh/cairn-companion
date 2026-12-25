@@ -137,8 +137,10 @@ export function gearTexts(v: unknown, s: CairnStrings): string[] {
 		if (!isObject(g)) return asString(g);
 		const item = g as GearItem;
 		if (item.gold) return s.values.gold(item.gold);
+		const damage = item.damage ? damageParts(item.damage, s) : [];
+		if (item.damage?.stat) damage.splice(0, 2, `${damage[0]} ${damage[1]}`); // "4 to STR"
 		return withNotes(item.name ?? "", [
-			...(item.damage ? damageParts(item.damage, s) : []),
+			...damage,
 			...(item.armor ? [s.values.armor(armorText(item.armor))] : []),
 			...(item.note ? [item.note] : []),
 			...(item.extraSlots ? [s.values.slots(item.extraSlots)] : []),
