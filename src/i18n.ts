@@ -43,7 +43,7 @@ export interface CairnStrings {
 			abilities: string;
 		};
 		background: { names: string; gear: string };
-		hireling: { cost: string; role: string };
+		hireling: { cost: string; role: string; gear: string };
 	};
 
 	// Words for the catalog's language-neutral values, see values.ts.
@@ -315,7 +315,7 @@ export const es: CairnStrings = {
 			abilities: "Habilidades",
 		},
 		background: { names: "Nombres", gear: "Equipo inicial" },
-		hireling: { cost: "Coste por día", role: "Especialidad" },
+		hireling: { cost: "Coste por día", role: "Especialidad", gear: "Equipo" },
 	},
 
 	values: {
@@ -611,7 +611,7 @@ export const en: CairnStrings = {
 			abilities: "Abilities",
 		},
 		background: { names: "Names", gear: "Starting gear" },
-		hireling: { cost: "Cost per day", role: "Specialty" },
+		hireling: { cost: "Cost per day", role: "Specialty", gear: "Gear" },
 	},
 
 	values: {

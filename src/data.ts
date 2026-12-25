@@ -7,6 +7,7 @@
 import type { CairnType, RollTableEntry } from "./types";
 import type { BuiltinRaw } from "./indexer";
 import type { Language } from "./settings";
+import type { GearItem } from "./values";
 
 import esObjects from "../data/es/objects.json";
 import esSkills from "../data/es/skills.json";
@@ -36,6 +37,17 @@ import enScars from "../data/en/scars.json";
 import enDungeonEvents from "../data/en/dungeon-events.json";
 import enWildernessEvents from "../data/en/wilderness-events.json";
 
+/**
+ * The stats and gear of the hirelings aren't in the official Spanish books, so
+ * they use the English ones. The gear that is in the Spanish catalog has its name.
+ */
+const esObjectNames = new Map(esObjects.map((o) => [o.id, o.name]));
+const esFullHirelings: BuiltinRaw[] = esHirelings.map((es) => {
+	const en = enHirelings.find((h) => h.id === es.id);
+	const gear = (en?.gear as GearItem[] | undefined)?.map((g) => ({ ...g, name: esObjectNames.get(g.id ?? "") ?? g.name }));
+	return { ...en, ...es, gear };
+});
+
 export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "character">, BuiltinRaw[]>> = {
 	es: {
 		object: esObjects,
@@ -44,7 +56,7 @@ export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "chara
 		npc: esNpcs,
 		monster: esMonsters,
 		background: esBackgrounds,
-		hireling: esHirelings,
+		hireling: esFullHirelings,
 		bond: esBonds,
 		omen: esOmens,
 	},

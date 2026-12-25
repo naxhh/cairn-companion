@@ -34,7 +34,7 @@ export function templatesFor(s: CairnStrings): Record<CairnType, (name: string) 
 			s
 		),
 		background: simpleTemplate("background", "gear: []\n", s),
-		hireling: simpleTemplate("hireling", 'cost: ""\nrole: ""\n', s),
+		hireling: simpleTemplate("hireling", 'cost: ""\nrole: ""\nfue: ""\ndes: ""\nvol: ""\npg: ""\narmor: ""\ngear: []\n', s),
 		bond: simpleTemplate("bond", "", s),
 		omen: simpleTemplate("omen", "", s),
 		character: (n) =>

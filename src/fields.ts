@@ -62,6 +62,12 @@ export function fieldDefsFor(s: CairnStrings): Record<CairnType, FieldDef[]> {
 		hireling: [
 			{ key: "cost", label: s.fields.hireling.cost },
 			{ key: "role", label: s.fields.hireling.role },
+			{ key: "fue", label: s.fields.npc.fue },
+			{ key: "des", label: s.fields.npc.des },
+			{ key: "vol", label: s.fields.npc.vol },
+			{ key: "pg", label: s.fields.npc.pg },
+			{ key: "armor", label: s.fields.npc.armor },
+			{ key: "gear", label: s.fields.hireling.gear, format: (v) => gearTexts(v, s), bullets: true },
 		],
 		bond: [],
 		omen: [],

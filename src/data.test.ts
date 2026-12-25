@@ -79,7 +79,7 @@ const SHAPES: Record<(typeof DATA_TYPES)[number], Shape> = {
 		"gear!": listOf(gearItem),
 		"tables!": (v) => listOf(table)(v) && (v as unknown[]).length === 2,
 	},
-	hireling: { ...common, "cost!": text, "role!": text },
+	hireling: { ...common, ...stats, "cost!": text, "role!": text, "gear!": listOf(gearItem) },
 	bond: { ...described, ...grant },
 	omen: described,
 };
