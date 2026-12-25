@@ -85,8 +85,9 @@ export class CairnCard extends MarkdownRenderChild {
 		let items: unknown[] = [];
 		if (this.type === "character") {
 			if (entry?.file) fm = app.metadataCache.getFileCache(entry.file)?.frontmatter ?? fm;
-			// Both lists: what the sheet shows of each item comes from its entry.
-			items = [fm.inventory, fm.insignificant].flatMap((list) => readItems(list, this.plugin.objectLookup));
+			// What the sheet shows of each item comes from its catalog entry.
+			const { objectLookup } = this.plugin;
+			items = [fm.inventory, fm.insignificant].flatMap((l) => readItems(l, objectLookup).map((i) => objectLookup(i.name)));
 		}
 		// The sheet doesn't show the note's body, only the other cards do.
 		const mtime = this.type === "character" ? 0 : entry?.file?.stat.mtime;
