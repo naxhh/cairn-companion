@@ -18,13 +18,11 @@ import { CairnIndex, CairnEntry } from "./indexer";
 import { DiceRoller } from "./dice";
 import { cairnMarkdownBlockProcessor, ParsedCairnBlock } from "./block";
 import { GuardianToolsModal, GuardianEventTables } from "./guardian";
-import { normalize } from "./utils";
 import { getStrings, CairnStrings } from "./i18n";
 import { CairnCard } from "./card";
 import { fieldDefsFor } from "./fields";
 import { templatesFor } from "./templates";
 import { CairnFieldSuggest } from "./suggest";
-import { inventoryOf } from "./inventory";
 import { TypePickerModal, TextInputModal, RandomEntryModal } from "./modals";
 import { createSamples as createExampleNotes } from "./examples";
 import { CairnAutoLinker } from "./autolink";
@@ -37,6 +35,8 @@ export default class CairnPlugin extends Plugin {
 	public diceRoller: DiceRoller = new DiceRoller();
 	cards: Set<CairnCard> = new Set(); // cards on screen, redrawn after a reindex
 	unloaded = false; // tells open tooltips to close
+
+	objectLookup = (name: string) => this.index.find("object", name)?.frontmatter;
 
 	strings(): CairnStrings {
 		return getStrings(this.settings.language);
@@ -264,25 +264,9 @@ export default class CairnPlugin extends Plugin {
 		});
 	}
 
-	async addToList(file: TFile, field: "inventory" | "insignificant", itemName: string) {
+	async editList(file: TFile, field: "inventory" | "insignificant", fn: (list: unknown) => unknown[]) {
 		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
-			const list = inventoryOf(fm, field);
-			const existing = list.find((i) => normalize(i.name) === normalize(itemName));
-			if (existing) existing.qty += 1;
-			else list.push({ name: itemName, qty: 1 });
-			fm[field] = list;
-		});
-	}
-
-	async changeListQty(file: TFile, field: "inventory" | "insignificant", itemName: string, delta: number) {
-		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
-			let list = inventoryOf(fm, field);
-			const idx = list.findIndex((i) => normalize(i.name) === normalize(itemName));
-			if (idx >= 0) {
-				list[idx].qty += delta;
-				if (list[idx].qty <= 0) list = list.filter((_, i) => i !== idx);
-			}
-			fm[field] = list;
+			fm[field] = fn(fm[field]);
 		});
 	}
 

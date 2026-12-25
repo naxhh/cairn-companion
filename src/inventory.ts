@@ -1,41 +1,10 @@
 import type { TFile } from "obsidian";
 import type CairnPlugin from "./main";
 import { NamePickerModal } from "./modals";
-import { normalize } from "./utils";
-import { damageText, readQualities } from "./values";
-import { splitDiceText } from "./rules";
+import { addItem, changeQty, changeUses, readItems, removeItem } from "./items";
+import { countSlots, splitDiceText } from "./rules";
+import { damageText } from "./values";
 import { appendAdvantageButtons } from "./dice-buttons";
-
-export interface InventoryItem {
-	name: string;
-	qty: number;
-}
-
-export function inventoryOf(fm: Record<string, unknown>, field = "inventory"): InventoryItem[] {
-	const raw = fm[field];
-	if (!Array.isArray(raw)) return [];
-	return raw.map((item) => {
-		if (typeof item === "string") return { name: item, qty: 1 };
-		if (item && typeof item === "object") {
-			const o = item as Record<string, unknown>;
-			return { name: typeof o.name === "string" ? o.name : "", qty: Number(o.qty ?? 1) || 1 };
-		}
-		return { name: String(item), qty: 1 };
-	});
-}
-
-function computeSlots(plugin: CairnPlugin, inventory: InventoryItem[]): number {
-	// Each inventory line takes up one slot (0 if Insignificant, 2 if
-	// Bulky), regardless of quantity: "Oil can" with 6 uses is still a
-	// single object, not 6.
-	let total = 0;
-	for (const item of inventory) {
-		const objEntry = plugin.index.find("object", item.name);
-		const qualities = readQualities(objEntry?.frontmatter["quality"]);
-		total += qualities.includes("petty") ? 0 : qualities.includes("bulky") ? 2 : 1;
-	}
-	return total;
-}
 
 interface InventorySectionOptions {
 	field: "inventory" | "insignificant";
@@ -52,9 +21,12 @@ export function buildInventorySection(
 	opts: InventorySectionOptions
 ) {
 	const s = plugin.strings();
-	let items: InventoryItem[] = inventoryOf(fm, opts.field);
-	const syncToFm = () => {
-		fm[opts.field] = items.map((i) => ({ name: i.name, qty: i.qty }));
+	const lookup = plugin.objectLookup;
+	/** Applies a change on screen right away, and to the note. */
+	const change = async (fn: (list: unknown) => unknown[]) => {
+		fm[opts.field] = fn(fm[opts.field]);
+		draw();
+		await plugin.editList(file, opts.field, fn);
 	};
 
 	const section = sheet.createDiv({ cls: "cairn-inventory" });
@@ -65,8 +37,10 @@ export function buildInventorySection(
 	const list = section.createEl("ul", { cls: "cairn-inventory-list" });
 
 	function draw() {
+		const items = readItems(fm[opts.field], lookup);
 		if (opts.countSlots) {
-			infoSpan.setText(s.sheet.slotsSuffix(computeSlots(plugin, items)));
+			const { used, limit } = countSlots(items);
+			infoSpan.setText(s.sheet.slotsSuffix(used, limit));
 		} else {
 			infoSpan.setText(s.sheet.noSlotSuffix(items.length));
 		}
@@ -80,62 +54,38 @@ export function buildInventorySection(
 			li.createSpan({ text: plugin.index.displayName("object", item.name), cls: "cairn-inv-name" });
 			li.createSpan({ text: ` ×${item.qty}`, cls: "cairn-inv-qty" });
 
-			const objEntry = plugin.index.find("object", item.name);
-			if (objEntry) {
-				const dmg = objEntry.frontmatter["damage"];
-				if (dmg) {
-					for (const formula of splitDiceText(damageText(dmg, s)).flatMap((d) => d.formulas)) {
-						const rollBtn = li.createEl("button", {
-							text: "🎲",
-							cls: "cairn-dice-btn",
-							attr: { "aria-label": `${s.sheet.rollDamageAria} (${formula})` },
-						});
-						rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, item.name, plugin.settings.graphicalDice);
-					}
-					appendAdvantageButtons(li, plugin, rollOutput, item.name);
-				}
+			const formulas = splitDiceText(damageText(item.damage, s)).flatMap((d) => d.formulas);
+			for (const formula of formulas) {
+				const rollBtn = li.createEl("button", {
+					text: "🎲",
+					cls: "cairn-dice-btn",
+					attr: { "aria-label": `${s.sheet.rollDamageAria} (${formula})` },
+				});
+				rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, item.name, plugin.settings.graphicalDice);
 			}
+			if (formulas.length > 0) appendAdvantageButtons(li, plugin, rollOutput, item.name);
 
-			const minus = li.createEl("button", { text: "−", cls: "cairn-inv-btn" });
-			minus.onclick = async () => {
-				const idx = items.findIndex((i) => normalize(i.name) === normalize(item.name));
-				if (idx >= 0) {
-					items[idx].qty -= 1;
-					if (items[idx].qty <= 0) items.splice(idx, 1);
-				}
-				syncToFm();
-				draw();
-				await plugin.changeListQty(file, opts.field, item.name, -1);
+			const button = (text: string, fn: (list: unknown) => unknown[], label?: string) => {
+				const btn = li.createEl("button", { text, cls: "cairn-inv-btn", attr: label ? { "aria-label": label } : {} });
+				btn.onclick = () => change(fn);
 			};
-			const plus = li.createEl("button", { text: "+", cls: "cairn-inv-btn" });
-			plus.onclick = async () => {
-				const idx = items.findIndex((i) => normalize(i.name) === normalize(item.name));
-				if (idx >= 0) items[idx].qty += 1;
-				syncToFm();
-				draw();
-				await plugin.changeListQty(file, opts.field, item.name, 1);
-			};
-			const remove = li.createEl("button", { text: "🗑", cls: "cairn-inv-btn" });
-			remove.onclick = async () => {
-				const removedQty = item.qty;
-				items = items.filter((i) => normalize(i.name) !== normalize(item.name));
-				syncToFm();
-				draw();
-				await plugin.changeListQty(file, opts.field, item.name, -removedQty);
-			};
+			button("−", (l) => changeQty(l, item.name, -1, lookup));
+			button("+", (l) => changeQty(l, item.name, 1, lookup));
+			if (item.uses !== null) {
+				const left = s.values[item.usesUnit](item.maxUses ?? item.uses);
+				li.createSpan({ text: item.maxUses === null ? left : `${item.uses}/${left}`, cls: "cairn-inv-uses" });
+				button("−", (l) => changeUses(l, item.name, -1, lookup), s.sheet.spendUse);
+				button("+", (l) => changeUses(l, item.name, 1, lookup), s.sheet.recoverUse);
+			}
+			button("🗑", (l) => removeItem(l, item.name, lookup));
 		}
 	}
 	draw();
 
 	addBtn.onclick = () => {
 		const names = plugin.index.list("object").map((e) => e.name);
-		new NamePickerModal(plugin.app, names, s.sheet.searchToAdd(opts.title), async (chosen) => {
-			const idx = items.findIndex((i) => normalize(i.name) === normalize(chosen));
-			if (idx >= 0) items[idx].qty += 1;
-			else items.push({ name: chosen, qty: 1 });
-			syncToFm();
-			draw();
-			await plugin.addToList(file, opts.field, chosen);
-		}).open();
+		new NamePickerModal(plugin.app, names, s.sheet.searchToAdd(opts.title), (chosen) =>
+			change((l) => addItem(l, chosen, lookup))
+		).open();
 	};
 }

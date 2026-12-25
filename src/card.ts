@@ -5,7 +5,7 @@ import { asString, noteBody } from "./utils";
 import type CairnPlugin from "./main";
 import { FieldDef, fieldDefsFor, fieldText, isEmptyValue } from "./fields";
 import { appendTextWithDiceButton } from "./dice-buttons";
-import { inventoryOf } from "./inventory";
+import { readItems } from "./items";
 import { renderCharacterSheet, renderCharacterSmallCard } from "./sheet";
 
 function renderFieldCell(td: HTMLElement, plugin: CairnPlugin, rollOutput: HTMLElement, f: FieldDef, v: unknown) {
@@ -84,7 +84,8 @@ export class CairnCard extends MarkdownRenderChild {
 		let items: unknown[] = [];
 		if (this.type === "character") {
 			if (entry?.file) fm = app.metadataCache.getFileCache(entry.file)?.frontmatter ?? fm;
-			items = inventoryOf(fm).map((i) => index.find("object", i.name)?.frontmatter);
+			// Both lists: what the sheet shows of each item comes from its entry.
+			items = [fm.inventory, fm.insignificant].flatMap((list) => readItems(list, this.plugin.objectLookup));
 		}
 		// The sheet doesn't show the note's body, only the other cards do.
 		const mtime = this.type === "character" ? 0 : entry?.file?.stat.mtime;

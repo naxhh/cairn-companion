@@ -108,7 +108,9 @@ export interface CairnStrings {
 		searchToAdd: (title: string) => string;
 		noItemsYet: string;
 		rollDamageAria: string;
-		slotsSuffix: (count: number) => string;
+		slotsSuffix: (used: number, limit: number) => string;
+		spendUse: string;
+		recoverUse: string;
 		noSlotSuffix: (count: number) => string;
 		notesLabel: string;
 		small: { hp: string; armor: string };
@@ -349,7 +351,9 @@ export const es: CairnStrings = {
 		searchToAdd: (title) => `Buscar objeto para añadir a «${title}»…`,
 		noItemsYet: "Sin objetos todavía.",
 		rollDamageAria: "Tirar daño",
-		slotsSuffix: (count) => ` — ${count}/10 espacios`,
+		slotsSuffix: (used, limit) => ` — ${used}/${limit} espacios`,
+		spendUse: "Gastar un uso",
+		recoverUse: "Recuperar un uso",
 		noSlotSuffix: (count) => (count > 0 ? ` — ${count} línea${count === 1 ? "" : "s"}, no ocupan espacio` : ""),
 		notesLabel: "Notas rápidas",
 		small: { hp: "PG", armor: "Armadura" },
@@ -606,7 +610,9 @@ export const en: CairnStrings = {
 		searchToAdd: (title) => `Search for an object to add to "${title}"…`,
 		noItemsYet: "No items yet.",
 		rollDamageAria: "Roll damage",
-		slotsSuffix: (count) => ` — ${count}/10 slots`,
+		slotsSuffix: (used, limit) => ` — ${used}/${limit} slots`,
+		spendUse: "Spend a use",
+		recoverUse: "Recover a use",
 		noSlotSuffix: (count) => (count > 0 ? ` — ${count} line${count === 1 ? "" : "s"}, take up no space` : ""),
 		notesLabel: "Quick notes",
 		small: { hp: "HP", armor: "Armor" },

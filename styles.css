@@ -258,6 +258,7 @@
 
 .cairn-inventory-list li {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.35em;
 	padding: 0.15em 0;
@@ -267,7 +268,8 @@
 	flex: 1;
 }
 
-.cairn-inv-qty {
+.cairn-inv-qty,
+.cairn-inv-uses {
 	opacity: 0.7;
 }
 
