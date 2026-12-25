@@ -7,7 +7,7 @@ import { Lookup, newEntries } from "./items";
 import { Attributes, Named, NewCharacter, rollAttributes, rollCharacter, swapAttributes } from "./rules";
 import { cairnBodyBlock } from "./templates";
 import { asList, BackgroundTable, Grant, readGearItem } from "./values";
-import { asString } from "./utils";
+import { asString, noteBody } from "./utils";
 
 const SWAPS = ["fue-des", "fue-vol", "des-vol"] as const;
 
@@ -118,7 +118,7 @@ export class NewCharacterModal extends Modal {
 			return;
 		}
 		const { plugin } = this;
-		const content = characterNote(plugin, this.name, this.background, this.attributes(), this.youngest);
+		const content = await characterNote(plugin, this.name, this.background, this.attributes(), this.youngest);
 		const path = await plugin.findNoteOrFreePath("character", this.name);
 		if (path instanceof TFile) {
 			new Notice(this.s.newCharacter.exists(this.name));
@@ -139,27 +139,50 @@ export class NewCharacterModal extends Modal {
 	}
 }
 
+/** The text of an entry. If it's a note, its body without the title. */
+async function descriptionOf(plugin: CairnPlugin, entry: CairnEntry): Promise<string> {
+	if (!entry.file) return entry.description;
+	return noteBody(await plugin.app.vault.cachedRead(entry.file)).replace(/^# .*\n*/, "");
+}
+
+/** What an entry gives. Notes may write the gear as text. */
+function grantOf(entry: CairnEntry): Grant {
+	return { ...(entry.frontmatter as Grant), gear: asList(entry.frontmatter.gear).map(readGearItem) };
+}
+
 /** Rolls the rest of the character and writes its note. */
-function characterNote(plugin: CairnPlugin, name: string, background: CairnEntry, attributes: Attributes, youngest: boolean): string {
+async function characterNote(
+	plugin: CairnPlugin,
+	name: string,
+	background: CairnEntry,
+	attributes: Attributes,
+	youngest: boolean
+): Promise<string> {
 	const s = plugin.strings();
 	const { language } = plugin.settings;
-	const fm = background.frontmatter;
 	const named = (type: "bond" | "omen") =>
-		plugin.index.list(type).map((e): Named & Grant => ({ ...(e.frontmatter as Grant), name: e.name, description: e.description }));
+		Promise.all(
+			plugin.index.list(type).map(async (e): Promise<Named & Grant> => ({
+				...grantOf(e),
+				name: e.name,
+				description: await descriptionOf(plugin, e),
+			}))
+		);
 
-	const tables = asList(fm.tables) as BackgroundTable[];
+	const tables = asList(background.frontmatter.tables) as BackgroundTable[];
 	const character = rollCharacter(
 		{
-			background: { ...(fm as Grant), gear: asList(fm.gear).map(readGearItem), tables },
+			background: { ...grantOf(background), tables },
 			traits: BUILTIN_TRAITS[language],
-			bonds: named("bond"),
-			omens: named("omen"),
+			bonds: await named("bond"),
+			omens: await named("omen"),
 		},
 		youngest
 	);
+	const text = { name: background.name, description: await descriptionOf(plugin, background) };
 	return (
 		`---\n${stringifyYaml(characterFields(name, background.name, attributes, character, plugin.objectLookup, s))}---\n\n` +
-		`# ${name}\n\n${cairnBodyBlock("character", name)}\n\n${characterBody(background, tables, character, s)}\n`
+		`# ${name}\n\n${cairnBodyBlock("character", name)}\n\n${characterBody(text, tables, character, s)}\n`
 	);
 }
 
@@ -198,7 +221,7 @@ function characterFields(
 	};
 }
 
-function characterBody(background: CairnEntry, tables: BackgroundTable[], character: NewCharacter, s: CairnStrings): string {
+function characterBody(background: Named, tables: BackgroundTable[], character: NewCharacter, s: CairnStrings): string {
 	const section = (title: string, ...paragraphs: string[]) => [`## ${title}`, ...paragraphs.filter(Boolean)].join("\n\n");
 	const named = (list: Named[]) => list.map((x) => `**${x.name}**. ${x.description}`);
 	const traits = Object.entries(character.traits).map(([k, v]) => `- ${s.newCharacter.traits[k as TraitKey]}: ${v}`);
