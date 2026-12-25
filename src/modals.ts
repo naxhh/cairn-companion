@@ -3,6 +3,7 @@ import { App, Editor, FuzzySuggestModal, MarkdownView, Modal, Notice } from "obs
 import type { CairnType } from "./types";
 import { TYPE_ICONS, TYPES } from "./types";
 import type { CairnStrings } from "./i18n";
+import { yamlString } from "./utils";
 import { renderEntryCard } from "./render";
 import type CairnPlugin from "./main";
 
@@ -47,7 +48,7 @@ export class TypePickerModal extends FuzzySuggestModal<CairnType | "tools"> {
 		}
 		const names = this.plugin.index.list(item).map((e) => e.name);
 		new NamePickerModal(this.app, names, this.s.modals.insertReferenceSearchPrompt(this.s.types[item]), (name) => {
-			const block = `\`\`\`cairn\ntype: ${item}\nname: "${name}"\n\`\`\`\n`;
+			const block = `\`\`\`cairn\ntype: ${item}\nname: ${yamlString(name)}\n\`\`\`\n`;
 			this.editor.replaceSelection(block);
 		}).open();
 	}
@@ -148,7 +149,7 @@ export class RandomEntryResultModal extends Modal {
 			new Notice(this.s.modals.noActiveEditor);
 			return;
 		}
-		const block = `\`\`\`cairn\ntype: ${this.type}\nname: "${this.currentName}"\n\`\`\`\n`;
+		const block = `\`\`\`cairn\ntype: ${this.type}\nname: ${yamlString(this.currentName)}\n\`\`\`\n`;
 		editor.replaceSelection(block);
 		new Notice(this.s.modals.insertedNotice(this.currentName));
 		this.close();

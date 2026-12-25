@@ -13,7 +13,7 @@ import {
 import type { CairnType, RollTableEntry } from "./types";
 import { TYPE_ICONS, TYPES } from "./types";
 import type { CairnEntry } from "./indexer";
-import { normalize, asString } from "./utils";
+import { normalize, asString, noteBody, yamlString } from "./utils";
 import type { CairnStrings } from "./i18n";
 import { NamePickerModal, EntryPreviewModal } from "./modals";
 import type CairnPlugin from "./main";
@@ -77,12 +77,12 @@ export function fieldDefsFor(s: CairnStrings): Record<CairnType, FieldDef[]> {
 }
 
 function cairnBodyBlock(type: CairnType, name: string): string {
-	return ["```cairn", `type: ${type}`, `name: "${name}"`, "```"].join("\n");
+	return ["```cairn", `type: ${type}`, `name: ${yamlString(name)}`, "```"].join("\n");
 }
 
 function simpleTemplate(type: CairnType, extraFields: string, s: CairnStrings): (name: string) => string {
 	return (n: string) =>
-		`---\ncairn_type: ${type}\nname: "${n}"\n${extraFields}---\n\n# ${n}\n\n${cairnBodyBlock(
+		`---\ncairn_type: ${type}\nname: ${yamlString(n)}\n${extraFields}---\n\n# ${n}\n\n${cairnBodyBlock(
 			type,
 			n
 		)}\n\n${s.templates.descriptionPlaceholder(n)}\n`;
@@ -115,7 +115,7 @@ export function templatesFor(s: CairnStrings): Record<CairnType, (name: string) 
 			[
 				"---",
 				"cairn_type: character",
-				`name: "${n}"`,
+				`name: ${yamlString(n)}`,
 				'player: ""',
 				'background: ""',
 				'fue: ""',
@@ -393,17 +393,16 @@ export async function renderEntryCard(
 		let markdown = "";
 		let sourcePath = "";
 		if (entry.file) {
-			const raw = await plugin.app.vault.cachedRead(entry.file);
-			markdown = raw.replace(/^---\n[\s\S]*?\n---\n?/, "").trim();
+			markdown = await plugin.app.vault.cachedRead(entry.file);
 			sourcePath = entry.file.path;
 		} else {
-			markdown = entry.description.trim();
+			markdown = entry.description;
 		}
 		// Never re-render ```cairn blocks inside the description: this
 		// prevents a card (e.g. a character sheet) from re-rendering itself
 		// if its own body contains the block that generated it, which would
 		// hang Obsidian in an infinite render loop.
-		markdown = markdown.replace(/```cairn\b[\s\S]*?```/gi, "").trim();
+		markdown = noteBody(markdown);
 		if (type === "character") {
 			// The sheet has already been rendered above; the rest of the
 			// note's body (background, long notes, etc.) can be read by
@@ -796,7 +795,7 @@ export class CairnFieldSuggest extends EditorSuggest<CairnSuggestion> {
 	selectSuggestion(suggestion: CairnSuggestion): void {
 		if (!this.context) return;
 		const { editor, start, end } = this.context;
-		const value = this.field === "name" ? `"${suggestion.value}"` : suggestion.value;
+		const value = this.field === "name" ? yamlString(suggestion.value) : suggestion.value;
 		editor.replaceRange(value, start, end);
 		editor.setCursor({ line: start.line, ch: start.ch + value.length });
 	}
@@ -849,8 +848,7 @@ async function renderTooltipContent(plugin: CairnPlugin, container: HTMLElement,
 	let desc = "";
 	if (entry.file) {
 		try {
-			const raw = await plugin.app.vault.cachedRead(entry.file);
-			desc = raw.replace(/^---\n[\s\S]*?\n---\n?/, "").trim();
+			desc = noteBody(await plugin.app.vault.cachedRead(entry.file));
 		} catch {
 			/* ignore */
 		}
