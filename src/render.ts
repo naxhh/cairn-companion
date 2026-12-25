@@ -18,6 +18,7 @@ import { normalize, asString, noteBody, yamlString } from "./utils";
 import type { CairnStrings } from "./i18n";
 import { NamePickerModal, EntryPreviewModal } from "./modals";
 import type CairnPlugin from "./main";
+import { applyDamage, splitDiceText } from "./rules";
 
 /* -------------------------------------------------------------------------- */
 /*  Field definitions & note templates                                       */
@@ -153,8 +154,7 @@ export function templatesFor(s: CairnStrings): Record<CairnType, (name: string) 
 function renderScar(outputEl: HTMLElement, pgLost: number, s: CairnStrings, scars: RollTableEntry[]) {
 	const idx = Math.min(scars.length, Math.max(1, Math.round(pgLost))) - 1;
 	const c = scars[idx];
-	outputEl.empty();
-	outputEl.addClass("cairn-roll-output-active", "cairn-cicatriz");
+	outputEl.addClass("cairn-cicatriz");
 	outputEl.createSpan({ text: `⚠️ ${s.sheet.scarsWarning(pgLost)}`, cls: "cairn-roll-label" });
 	outputEl.createEl("strong", { text: c.title + ": " });
 	outputEl.createSpan({ text: c.effect });
@@ -244,25 +244,25 @@ function appendTextWithDiceButton(
 	showAdvantage = false
 ) {
 	const s = plugin.strings();
-	el.createSpan({ text });
-
-	const formula = plugin.diceRoller.getCleanedFormula(text)
-	if (formula === "") {
-		return;
+	for (const { label, separator, formulas } of splitDiceText(text)) {
+		const group = el.createSpan({ cls: "cairn-dice-group" });
+		group.createSpan({ text: label });
+		if (formulas.length === 0) continue;
+		const buttons = group.createSpan({ cls: "cairn-dice-buttons" });
+		for (const formula of formulas) {
+			const btn = buttons.createEl("button", {
+				text: "🎲",
+				cls: "cairn-dice-btn",
+				attr: { "aria-label": s.dice.rollAria(formula) },
+			});
+			btn.onclick = (ev: MouseEvent) => {
+				ev.preventDefault();
+				void plugin.diceRoller.roll(rollOutput, formula, label, plugin.settings.graphicalDice);
+			};
+		}
+		if (showAdvantage) appendAdvantageButtons(buttons, plugin, rollOutput, label);
+		if (separator) buttons.createSpan({ text: separator });
 	}
-
-	const label = text;
-	const btn = el.createEl("button", {
-		text: "🎲",
-		cls: "cairn-dice-btn",
-		attr: { "aria-label": s.dice.rollAria(formula) },
-	});
-	btn.onclick = (ev: MouseEvent) => {
-		ev.preventDefault();
-		void plugin.diceRoller.roll(rollOutput, text, label, plugin.settings.graphicalDice);
-	};
-
-	if (showAdvantage) appendAdvantageButtons(el, plugin, rollOutput, label);
 }
 
 function renderFieldCell(td: HTMLElement, plugin: CairnPlugin, rollOutput: HTMLElement, f: FieldDef, v: unknown) {
@@ -583,12 +583,14 @@ function buildInventorySection(
 			if (objEntry) {
 				const dmg = objEntry.frontmatter["damage"];
 				if (dmg) {
-					const rollBtn = li.createEl("button", {
-						text: "🎲",
-						cls: "cairn-dice-btn",
-						attr: { "aria-label": s.sheet.rollDamageAria },
-					});
-					rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, asString(dmg), item.name, plugin.settings.graphicalDice);
+					for (const formula of splitDiceText(asString(dmg)).flatMap((d) => d.formulas)) {
+						const rollBtn = li.createEl("button", {
+							text: "🎲",
+							cls: "cairn-dice-btn",
+							attr: { "aria-label": `${s.sheet.rollDamageAria} (${formula})` },
+						});
+						rollBtn.onclick = () => plugin.diceRoller.roll(rollOutput, formula, item.name, plugin.settings.graphicalDice);
+					}
 					appendAdvantageButtons(li, plugin, rollOutput, item.name);
 				}
 			}
@@ -678,6 +680,7 @@ async function renderCharacterSheet(
 		void plugin.setCharField(file, "pg_max", v);
 	};
 
+	const statInputs: Record<string, HTMLInputElement> = {};
 	const dmgRow = pgBox.createDiv({ cls: "cairn-dmg-row" });
 	const dmgInput = dmgRow.createEl("input", {
 		type: "number",
@@ -688,13 +691,32 @@ async function renderCharacterSheet(
 	dmgBtn.onclick = async () => {
 		const dmg = Number(dmgInput.value) || 0;
 		if (dmg <= 0) return;
-		const current = Number(fm.pg ?? 0) || 0;
-		const next = Math.max(0, current - dmg);
-		fm.pg = next;
-		pgCur.value = String(next);
+		rollOutput.empty();
+		rollOutput.addClass("cairn-roll-output-active");
+		rollOutput.removeClass("cairn-cicatriz");
+		const hp = numOrEmpty(asString(fm.pg));
+		const str = numOrEmpty(asString(fm.fue));
+		if (hp === "" || str === "") {
+			rollOutput.createSpan({ text: s.sheet.damageNeedsStats });
+			return;
+		}
+		const result = applyDamage({ hp, str, armor: Number(fm.armor) || 0 }, dmg);
+		fm.pg = result.hp;
+		fm.fue = result.str;
+		pgCur.value = String(result.hp);
+		statInputs.fue.value = String(result.str);
 		dmgInput.value = "";
-		if (next === 0) renderScar(rollOutput, dmg, s, plugin.index.scars);
-		await plugin.setCharField(file, "pg", next);
+
+		rollOutput.createDiv({ text: s.sheet.damageSummary(dmg, result) });
+		if (result.scar !== null) renderScar(rollOutput, result.scar, s, plugin.index.scars);
+		if (result.dead) rollOutput.createEl("strong", { text: s.sheet.death, cls: "cairn-fail" });
+		if (result.criticalSave) {
+			rollOutput.createEl("strong", { text: s.sheet.criticalSave });
+			const saveBtn = rollOutput.createEl("button", { text: s.sheet.save, cls: "cairn-dice-btn" });
+			saveBtn.onclick = () =>
+				plugin.diceRoller.rollSave(rollOutput, result.str, s.sheet.saveOf(s.sheet.fue), s, plugin.settings.graphicalDice);
+		}
+		await plugin.setCharFields(file, { pg: result.hp, fue: result.str });
 	};
 	const restBtn = pgBox.createEl("button", { text: s.sheet.rest, cls: "cairn-rest-btn" });
 	restBtn.onclick = async () => {
@@ -714,6 +736,7 @@ async function renderCharacterSheet(
 		box.createDiv({ cls: "cairn-stat-label", text: label });
 		const row = box.createDiv({ cls: "cairn-stat-inputs" });
 		const cur = row.createEl("input", { type: "number", cls: "cairn-input-sm" });
+		statInputs[key] = cur;
 		cur.value = asString(fm[key]);
 		cur.onchange = () => {
 			const v = numOrEmpty(cur.value);

@@ -1,5 +1,6 @@
 import type { CairnType } from "./types";
 import type { Language } from "./settings";
+import type { DamageResult } from "./rules";
 
 export interface CairnStrings {
 	types: Record<CairnType, string>;
@@ -94,6 +95,10 @@ export interface CairnStrings {
 		notesLabel: string;
 		small: { hp: string; armor: string };
 		scarsWarning: (pgLost: number) => string;
+		damageNeedsStats: string;
+		damageSummary: (damage: number, r: DamageResult) => string;
+		criticalSave: string;
+		death: string;
 	};
 
 	dice: {
@@ -315,6 +320,12 @@ export const es: CairnStrings = {
 		notesLabel: "Notas rápidas",
 		small: { hp: "PG", armor: "Armadura" },
 		scarsWarning: (pgLost) => `PG a 0 (perdiste ${pgLost}) — `,
+		damageNeedsStats: "Rellena PG y FUE antes de aplicar daño.",
+		damageSummary: (damage, r) =>
+			`Daño ${damage} − ${r.absorbed} de armadura = ${damage - r.absorbed}. PG −${r.hpLost} (quedan ${r.hp})` +
+			(r.strLost > 0 ? `, FUE −${r.strLost} (quedan ${r.str})` : ""),
+		criticalSave: "Haz una salvación de FUE para evitar el daño crítico:",
+		death: "☠️ FUE a 0: el personaje muere.",
 	},
 
 	dice: {
@@ -550,6 +561,12 @@ export const en: CairnStrings = {
 		notesLabel: "Quick notes",
 		small: { hp: "HP", armor: "Armor" },
 		scarsWarning: (pgLost) => `HP hit 0 (lost ${pgLost}) — `,
+		damageNeedsStats: "Fill in HP and STR before applying damage.",
+		damageSummary: (damage, r) =>
+			`${damage} damage − ${r.absorbed} armor = ${damage - r.absorbed}. HP −${r.hpLost} (${r.hp} left)` +
+			(r.strLost > 0 ? `, STR −${r.strLost} (${r.str} left)` : ""),
+		criticalSave: "Make a STR save to avoid critical damage:",
+		death: "☠️ STR is 0: the character dies.",
 	},
 
 	dice: {

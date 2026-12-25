@@ -8,7 +8,8 @@
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
 		"package": "npm run build && rm -rf dist cairn-companion.zip && mkdir -p dist/cairn-companion && cp main.js manifest.json styles.css dist/cairn-companion/ && cd dist && zip -r ../cairn-companion.zip cairn-companion",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
-		"lint": "eslint ."
+		"lint": "eslint .",
+		"test": "esbuild src/*.test.ts --bundle --platform=node --outdir=dist/test --log-level=warning && node --test dist/test/*.test.js"
 	},
 	"keywords": [
 		"obsidian",

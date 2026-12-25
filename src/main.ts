@@ -248,8 +248,12 @@ export default class CairnPlugin extends Plugin {
 	}
 
 	async setCharField(file: TFile, key: string, value: unknown) {
+		await this.setCharFields(file, { [key]: value });
+	}
+
+	async setCharFields(file: TFile, values: Record<string, unknown>) {
 		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
-			fm[key] = value;
+			Object.assign(fm, values);
 		});
 	}
 

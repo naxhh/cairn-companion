@@ -28,5 +28,13 @@ export default defineConfig(
 			},
 		},
 	},
-	...obsidianmd.configs.recommended
+	...obsidianmd.configs.recommended,
+	{
+		// Tests run in Node and are never bundled into the plugin.
+		files: ["src/**/*.test.ts"],
+		rules: {
+			"obsidianmd/no-nodejs-modules": "off",
+			"@typescript-eslint/no-floating-promises": "off",
+		},
+	}
 );

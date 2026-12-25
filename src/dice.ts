@@ -1,4 +1,5 @@
 import type { CairnStrings } from "./i18n";
+import { combineRolls, parseFormula, rollDice } from "./rules";
 
 /**
  * External dice roller API. Based on the TTRPG-Community dice-roller plugin
@@ -31,31 +32,21 @@ export class DiceRoller {
 		return (typeof window.DiceRoller?.getRoller === 'function');
 	}
 
-	getCleanedFormula(formula: string): string {
-		return cleanedFormula(formula);
-	}
-
 	rollAndGet(formula: string): number {
-		const result = this.roller.getRoller(formula).rollSync();
-		if (typeof result === 'string') {
-			return parseInt(result);
-		} else {
-			return result;
-		}
+		const { dice, modifier } = parseFormula(formula);
+		return combineRolls(dice.map((d) => Number(this.roller.getRoller(d).rollSync())), modifier);
 	}
 
-	async roll(outputEl: HTMLElement, text: string, label?: string, graphical = false) {
-		const formula = cleanedFormula(text);
-		if (formula === "") {
-			return;
-		}
-
+	async roll(outputEl: HTMLElement, formula: string, label?: string, graphical = false) {
 		outputEl.empty();
 		outputEl.addClass("cairn-roll-output-active");
 		
 		try {
-			const roller = this.roller.getRoller(formula);
-			const total = await roller.roll(graphical);
+			// One roller per dice term: the Dice Roller plugin would add d8+d8 up.
+			const { dice, modifier } = parseFormula(formula);
+			const rolls: number[] = [];
+			for (const d of dice) rolls.push(Number(await this.roller.getRoller(d).roll(graphical)));
+			const total = combineRolls(rolls, modifier);
 			
 			if (label) outputEl.createSpan({ text: `${label}: `, cls: "cairn-roll-label" });
 			outputEl.createSpan({ text: `${formula} → ${total}` });
@@ -93,35 +84,13 @@ class FallbackDiceRollerProvider implements DiceRollerProvider {
 }
 
 class FallbackDiceRoller implements DiceRollerApi {
-	// We assume the formula is always correct because the plugins also does so.
 	constructor(private formula: string) {}
 
-	rollSync(): number | string {
-		const tokens = this.formula.match(/[+-]?[^+-]+/g) || [this.formula];
-		let total = 0;
-		for (const tok of tokens) {
-			const sign = tok.startsWith("-") ? -1 : 1;
-			const body = tok.replace(/^[+-]/, "");
-			const diceMatch = body.match(/^(\d*)d(\d+)$/i);
-			if (diceMatch) {
-				const num = parseInt(diceMatch[1] || "1", 10);
-				const sides = parseInt(diceMatch[2], 10);
-				for (let i = 0; i < num; i++) total += sign * (1 + Math.floor(Math.random() * sides));
-			} else if (/^\d+$/.test(body)) {
-				total += sign * parseInt(body, 10);
-			}
-		}
-
-		return total;
+	rollSync(): number {
+		return rollDice(this.formula);
 	}
 
-	roll(render?: boolean): Promise<number | string> {
+	roll(): Promise<number> {
 		return Promise.resolve(this.rollSync());
 	}
 }
-
-function cleanedFormula(formula: string): string {
-	const m = formula.match(/\d+d\d+(?:\s*\+\s*\d+d\d+)*(?:\s*[+-]\s*\d+)?/i);
-	return m ? m[0].replace(/\s+/g, "") : "";
-}
-
