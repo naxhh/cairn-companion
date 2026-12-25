@@ -766,7 +766,8 @@ export class CairnFieldSuggest extends EditorSuggest<CairnSuggestion> {
 		return {
 			start: { line: cursor.line, ch: startCh },
 			end: { line: cursor.line, ch: line.length },
-			query: line.slice(startCh, cursor.ch),
+			// The value may be quoted (name: "Lob); selecting replaces the quotes too.
+			query: line.slice(startCh, cursor.ch).replace(/^["']|["']$/g, ""),
 		};
 	}
 
