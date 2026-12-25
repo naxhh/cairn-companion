@@ -21,6 +21,7 @@ import { GuardianToolsModal, GuardianEventTables } from "./guardian";
 import { normalize } from "./utils";
 import { getStrings, CairnStrings } from "./i18n";
 import { CairnCard } from "./card";
+import { fieldDefsFor } from "./fields";
 import { templatesFor } from "./templates";
 import { CairnFieldSuggest } from "./suggest";
 import { inventoryOf } from "./inventory";
@@ -229,11 +230,14 @@ export default class CairnPlugin extends Plugin {
 			new Notice(this.strings().notices.copyExists);
 			return path;
 		}
-		const fmObj: Record<string, unknown> = Object.assign(
-			{ cairn_type: entry.type, name: entry.name },
-			entry.aliases.length > 0 ? { aliases: entry.aliases } : {},
-			entry.frontmatter
-		);
+		const fmObj: Record<string, unknown> = { cairn_type: entry.type, name: entry.name };
+		if (entry.aliases.length > 0) fmObj.aliases = entry.aliases;
+		// Structured values are written as text, which is easier to edit.
+		const defs = fieldDefsFor(this.strings())[entry.type];
+		for (const [key, value] of Object.entries(entry.frontmatter)) {
+			const format = value && typeof value === "object" ? defs.find((f) => f.key === key)?.format : undefined;
+			fmObj[key] = format ? format(value) : value;
+		}
 		try {
 			const yamlStr = stringifyYaml(fmObj);
 			const content = `---\n${yamlStr}---\n\n${entry.description || ""}\n`;

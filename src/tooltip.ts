@@ -2,8 +2,8 @@ import type { CairnType } from "./types";
 import { TYPE_ICONS } from "./types";
 import type CairnPlugin from "./main";
 import { EntryPreviewModal } from "./modals";
-import { fieldDefsFor } from "./fields";
-import { asString, noteBody } from "./utils";
+import { fieldDefsFor, fieldText, isEmptyValue } from "./fields";
+import { noteBody } from "./utils";
 
 // Automatic mentions in text: the link and its hover preview
 
@@ -39,10 +39,11 @@ async function renderTooltipContent(plugin: CairnPlugin, container: HTMLElement,
 	for (const f of fieldDefsFor(s)[type]) {
 		if (shown >= 6) break;
 		const v = entry.frontmatter[f.key];
-		if (v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)) continue;
+		if (isEmptyValue(v)) continue;
 		const row = table.createEl("tr");
 		row.createEl("th", { text: f.label });
-		row.createEl("td", { text: f.format ? f.format(v) : asString(v) });
+		const text = fieldText(f, v);
+		row.createEl("td", { text: Array.isArray(text) ? text.join(", ") : text });
 		shown++;
 	}
 	if (table.childElementCount === 0) table.remove();

@@ -3,23 +3,20 @@ import type { CairnType } from "./types";
 import { TYPE_ICONS } from "./types";
 import { asString, noteBody } from "./utils";
 import type CairnPlugin from "./main";
-import { FieldDef, fieldDefsFor } from "./fields";
+import { FieldDef, fieldDefsFor, fieldText, isEmptyValue } from "./fields";
 import { appendTextWithDiceButton } from "./dice-buttons";
 import { inventoryOf } from "./inventory";
 import { renderCharacterSheet, renderCharacterSmallCard } from "./sheet";
 
 function renderFieldCell(td: HTMLElement, plugin: CairnPlugin, rollOutput: HTMLElement, f: FieldDef, v: unknown) {
 	const showAdvantage = f.key === "attacks" || f.key === "damage";
-	if (Array.isArray(v) && (f.key === "attacks" || f.key === "gear")) {
+	const text = fieldText(f, v);
+	if (Array.isArray(text) && f.bullets) {
 		const ul = td.createEl("ul", { cls: "cairn-field-list" });
-		for (const raw of v as unknown[]) {
-			const li = ul.createEl("li");
-			appendTextWithDiceButton(li, plugin, rollOutput, String(raw), showAdvantage);
-		}
+		for (const line of text) appendTextWithDiceButton(ul.createEl("li"), plugin, rollOutput, line, showAdvantage);
 		return;
 	}
-	const text = f.format ? f.format(v) : String(v);
-	appendTextWithDiceButton(td, plugin, rollOutput, text, showAdvantage);
+	appendTextWithDiceButton(td, plugin, rollOutput, Array.isArray(text) ? text.join(", ") : text, showAdvantage);
 }
 
 /** A card on screen. Redraws itself when the entry it shows changes in the index. */
@@ -190,7 +187,7 @@ async function renderEntryCard(
 		const table = container.createEl("table", { cls: "cairn-stats" });
 		for (const f of fieldDefs[type]) {
 			const v = data[f.key];
-			if (v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)) continue;
+			if (isEmptyValue(v)) continue;
 			const row = table.createEl("tr");
 			row.createEl("th", { text: f.label });
 			const td = row.createEl("td");

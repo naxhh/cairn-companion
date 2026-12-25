@@ -1,6 +1,7 @@
 import type { CairnType } from "./types";
 import type { Language } from "./settings";
 import type { DamageResult } from "./rules";
+import type { Quality } from "./values";
 
 export interface CairnStrings {
 	types: Record<CairnType, string>;
@@ -13,6 +14,7 @@ export interface CairnStrings {
 			cost: string;
 			slot: string;
 			quality: string;
+			extraSlots: string;
 			uses: string;
 			recharge: string;
 		};
@@ -36,10 +38,26 @@ export interface CairnStrings {
 			armor: string;
 			attacks: string;
 			moral: string;
+			detachment: string;
 			abilities: string;
 		};
 		background: { gear: string };
 		hireling: { cost: string; role: string };
+	};
+
+	// Words for the catalog's language-neutral values, see values.ts.
+	values: {
+		quality: Record<Quality, string>;
+		blast: string;
+		ignoresArmor: string;
+		toStat: (stat: string) => string;
+		or: string;
+		use: (n: number) => string;
+		charge: (n: number) => string;
+		slots: (n: number) => string;
+		armor: (value: string) => string;
+		gold: (amount: string) => string;
+		yes: string;
 	};
 
 	templates: {
@@ -238,6 +256,7 @@ export const es: CairnStrings = {
 			cost: "Coste",
 			slot: "Espacio",
 			quality: "Cualidad",
+			extraSlots: "Espacios extra",
 			uses: "Usos",
 			recharge: "Recarga",
 		},
@@ -261,10 +280,25 @@ export const es: CairnStrings = {
 			armor: "Armadura",
 			attacks: "Ataques",
 			moral: "Moral",
+			detachment: "Destacamento",
 			abilities: "Habilidades",
 		},
 		background: { gear: "Equipo inicial" },
 		hireling: { cost: "Coste por día", role: "Especialidad" },
+	},
+
+	values: {
+		quality: { petty: "Insignificante", bulky: "Voluminoso", relic: "Reliquia", slow: "Lento" },
+		blast: "estallido",
+		ignoresArmor: "ignora la armadura",
+		toStat: (stat) => `a ${stat}`,
+		or: "o",
+		use: (n) => `${n} uso${n === 1 ? "" : "s"}`,
+		charge: (n) => `${n} carga${n === 1 ? "" : "s"}`,
+		slots: (n) => `+${n} espacio${n === 1 ? "" : "s"}`,
+		armor: (value) => `${value} de Armadura`,
+		gold: (amount) => `${amount} monedas de oro`,
+		yes: "Sí",
 	},
 
 	templates: {
@@ -479,6 +513,7 @@ export const en: CairnStrings = {
 			cost: "Cost",
 			slot: "Slot",
 			quality: "Quality",
+			extraSlots: "Extra slots",
 			uses: "Uses",
 			recharge: "Recharge",
 		},
@@ -502,10 +537,25 @@ export const en: CairnStrings = {
 			armor: "Armor",
 			attacks: "Attacks",
 			moral: "Morale",
+			detachment: "Detachment",
 			abilities: "Abilities",
 		},
 		background: { gear: "Starting gear" },
 		hireling: { cost: "Cost per day", role: "Specialty" },
+	},
+
+	values: {
+		quality: { petty: "Petty", bulky: "Bulky", relic: "Relic", slow: "Slow" },
+		blast: "blast",
+		ignoresArmor: "ignores armor",
+		toStat: (stat) => `to ${stat}`,
+		or: "or",
+		use: (n) => `${n} use${n === 1 ? "" : "s"}`,
+		charge: (n) => `${n} charge${n === 1 ? "" : "s"}`,
+		slots: (n) => `+${n} slot${n === 1 ? "" : "s"}`,
+		armor: (value) => `${value} Armor`,
+		gold: (amount) => `${amount} Gold Pieces`,
+		yes: "Yes",
 	},
 
 	templates: {

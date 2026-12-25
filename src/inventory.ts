@@ -1,7 +1,8 @@
 import type { TFile } from "obsidian";
 import type CairnPlugin from "./main";
 import { NamePickerModal } from "./modals";
-import { asString, normalize } from "./utils";
+import { normalize } from "./utils";
+import { damageText, readQualities } from "./values";
 import { splitDiceText } from "./rules";
 import { appendAdvantageButtons } from "./dice-buttons";
 
@@ -30,12 +31,8 @@ function computeSlots(plugin: CairnPlugin, inventory: InventoryItem[]): number {
 	let total = 0;
 	for (const item of inventory) {
 		const objEntry = plugin.index.find("object", item.name);
-		const quality = objEntry ? objEntry.frontmatter["quality"] : undefined;
-		const qArr: string[] = Array.isArray(quality) ? quality.map((s) => String(s).toLowerCase()) : [];
-		let perUnit = 1;
-		if (qArr.some((q) => q.includes("insignificante") || q.includes("insignificant") || q.includes("petty"))) perUnit = 0;
-		else if (qArr.some((q) => q.includes("voluminos") || q.includes("bulky"))) perUnit = 2;
-		total += perUnit;
+		const qualities = readQualities(objEntry?.frontmatter["quality"]);
+		total += qualities.includes("petty") ? 0 : qualities.includes("bulky") ? 2 : 1;
 	}
 	return total;
 }
@@ -87,7 +84,7 @@ export function buildInventorySection(
 			if (objEntry) {
 				const dmg = objEntry.frontmatter["damage"];
 				if (dmg) {
-					for (const formula of splitDiceText(asString(dmg)).flatMap((d) => d.formulas)) {
+					for (const formula of splitDiceText(damageText(dmg, s)).flatMap((d) => d.formulas)) {
 						const rollBtn = li.createEl("button", {
 							text: "🎲",
 							cls: "cairn-dice-btn",
