@@ -10,8 +10,10 @@ interface InventorySectionOptions {
 	field: "inventory" | "insignificant";
 	title: string;
 	countSlots: boolean;
+	onChange: () => void; // called after every change
 }
 
+/** Adds the section to the sheet. Returns a function that draws it again. */
 export function buildInventorySection(
 	sheet: HTMLElement,
 	plugin: CairnPlugin,
@@ -19,13 +21,14 @@ export function buildInventorySection(
 	fm: Record<string, unknown>,
 	rollOutput: HTMLElement,
 	opts: InventorySectionOptions
-) {
+): () => void {
 	const s = plugin.strings();
 	const lookup = plugin.objectLookup;
 	/** Applies a change on screen right away, and to the note. */
 	const change = async (fn: (list: unknown) => unknown[]) => {
 		fm[opts.field] = fn(fm[opts.field]);
 		draw();
+		opts.onChange();
 		await plugin.editList(file, opts.field, fn);
 	};
 
@@ -39,7 +42,7 @@ export function buildInventorySection(
 	function draw() {
 		const items = readItems(fm[opts.field], lookup);
 		if (opts.countSlots) {
-			const { used, limit } = countSlots(items);
+			const { used, limit } = countSlots(items, Number(fm.fatigue) || 0);
 			infoSpan.setText(s.sheet.slotsSuffix(used, limit));
 		} else {
 			infoSpan.setText(s.sheet.noSlotSuffix(items.length));
@@ -89,4 +92,5 @@ export function buildInventorySection(
 			change((l) => addItem(l, chosen, lookup))
 		).open();
 	};
+	return draw;
 }

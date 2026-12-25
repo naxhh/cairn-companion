@@ -101,6 +101,17 @@ export interface CairnStrings {
 		damagePlaceholder: string;
 		rest: string;
 		armor: string;
+		armorFromItems: (armor: number) => string;
+		fatigue: string;
+		addFatigue: string;
+		removeFatigue: string;
+		deprived: string;
+		critical: string;
+		criticalWarning: string;
+		deprivedNoRest: string;
+		fullInventory: (used: number, limit: number) => string;
+		overloaded: (used: number, limit: number) => string;
+		setHpToZero: string;
 		gold: string;
 		age: string;
 		inventoryTitle: string;
@@ -361,6 +372,17 @@ export const es: CairnStrings = {
 		damagePlaceholder: "daño",
 		rest: "Descansar (recuperar PG)",
 		armor: "Armadura",
+		armorFromItems: (armor) => `(objetos: ${armor})`,
+		fatigue: "Fatiga",
+		addFatigue: "Añadir una Fatiga",
+		removeFatigue: "Quitar una Fatiga",
+		deprived: "Exhausto",
+		critical: "Daño Crítico",
+		criticalWarning: "Daño Crítico: solo puede arrastrarse, y muere en una hora si nadie le presta ayuda.",
+		deprivedNoRest: "Exhausto: no puede recuperar PG, atributos ni espacios de Fatiga.",
+		fullInventory: (used, limit) => `Inventario lleno (${used}/${limit}): la PG se reduce a 0.`,
+		overloaded: (used, limit) => `No caben ${used} espacios en ${limit}: hay que soltar algo.`,
+		setHpToZero: "Poner PG a 0",
 		gold: "Oro",
 		age: "Edad",
 		inventoryTitle: "Inventario",
@@ -646,6 +668,17 @@ export const en: CairnStrings = {
 		damagePlaceholder: "damage",
 		rest: "Rest (restore HP)",
 		armor: "Armor",
+		armorFromItems: (armor) => `(items: ${armor})`,
+		fatigue: "Fatigue",
+		addFatigue: "Add a Fatigue",
+		removeFatigue: "Remove a Fatigue",
+		deprived: "Deprived",
+		critical: "Critical damage",
+		criticalWarning: "Critical damage: can only crawl, and dies within the hour without aid.",
+		deprivedNoRest: "Deprived: can't recover HP, attributes or slots taken by Fatigue.",
+		fullInventory: (used, limit) => `Full inventory (${used}/${limit}): HP is reduced to 0.`,
+		overloaded: (used, limit) => `${used} slots don't fit in ${limit}: something has to be dropped.`,
+		setHpToZero: "Set HP to 0",
 		gold: "Gold",
 		age: "Age",
 		inventoryTitle: "Inventory",

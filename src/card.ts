@@ -73,7 +73,7 @@ export class CairnCard extends MarkdownRenderChild {
 
 	private isTyping(): boolean {
 		const focused = this.containerEl.ownerDocument.activeElement;
-		if (focused?.matches("input, textarea") && this.containerEl.contains(focused)) return true;
+		if (focused?.matches("input:not([type=checkbox]), textarea") && this.containerEl.contains(focused)) return true;
 		// Damage typed but not applied yet.
 		return !!this.containerEl.querySelector<HTMLInputElement>(".cairn-dmg-row input")?.value;
 	}
@@ -180,7 +180,7 @@ async function renderEntryCard(
 			entry.frontmatter;
 		const mode = asString(overrides["mode"] ?? (freshFm as Record<string, unknown>)["mode"], "all").toLowerCase();
 		if (mode === "small") {
-			renderCharacterSmallCard(container, entry, freshFm, s);
+			renderCharacterSmallCard(plugin, container, freshFm);
 		} else {
 			await renderCharacterSheet(plugin, container, entry, rollOutput, card);
 		}
