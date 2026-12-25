@@ -55,8 +55,8 @@ export class CairnAutoLinker {
 		const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 		// \b only knows ASCII letters. The character before the name is captured
 		// because iOS < 16.4 doesn't support lookbehind.
-		const wordChar = "[\\p{L}\\p{M}\\p{N}_]";
-		this.regex = new RegExp(`(^|(?!${wordChar}).)(${escaped.join("|")})(?!${wordChar})`, "gisu");
+		const wordChars = "\\p{L}\\p{M}\\p{N}_";
+		this.regex = new RegExp(`(^|[^${wordChars}])(${escaped.join("|")})(?![${wordChars}])`, "giu");
 	}
 
 	linkElement(root: HTMLElement): void {
