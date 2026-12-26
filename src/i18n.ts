@@ -1,6 +1,7 @@
 import type { CairnType } from "./types";
 import type { Language } from "./settings";
 import type { DamageResult } from "./rules";
+import type { TraitKey } from "./data";
 import type { Quality } from "./values";
 
 export interface CairnStrings {
@@ -41,8 +42,8 @@ export interface CairnStrings {
 			detachment: string;
 			abilities: string;
 		};
-		background: { gear: string };
-		hireling: { cost: string; role: string };
+		background: { names: string; gear: string };
+		hireling: { cost: string; role: string; gear: string };
 	};
 
 	// Words for the catalog's language-neutral values, see values.ts.
@@ -100,6 +101,17 @@ export interface CairnStrings {
 		damagePlaceholder: string;
 		rest: string;
 		armor: string;
+		armorFromItems: (armor: number) => string;
+		fatigue: string;
+		addFatigue: string;
+		removeFatigue: string;
+		deprived: string;
+		critical: string;
+		criticalWarning: string;
+		deprivedNoRest: string;
+		fullInventory: (used: number, limit: number) => string;
+		overloaded: (used: number, limit: number) => string;
+		setHpToZero: string;
 		gold: string;
 		age: string;
 		inventoryTitle: string;
@@ -174,6 +186,22 @@ export interface CairnStrings {
 		insertedNotice: (name: string) => string;
 	};
 
+	newCharacter: {
+		title: string;
+		reroll: string;
+		name: string;
+		nameNeeded: string;
+		exists: (name: string) => string;
+		attributes: string;
+		noSwap: string;
+		swap: (one: string, other: string) => string;
+		youngest: string;
+		youngestDesc: string;
+		traitsTitle: string;
+		traits: Record<TraitKey, string>;
+		secretOmen: string;
+	};
+
 	settings: {
 		languageName: string;
 		languageDesc: string;
@@ -215,6 +243,7 @@ export interface CairnStrings {
 		randomEntry: string;
 		guardianTools: string;
 		newCharacter: string;
+		rollCharacter: string;
 	};
 
 	notices: {
@@ -285,8 +314,8 @@ export const es: CairnStrings = {
 			detachment: "Destacamento",
 			abilities: "Habilidades",
 		},
-		background: { gear: "Equipo inicial" },
-		hireling: { cost: "Coste por día", role: "Especialidad" },
+		background: { names: "Nombres", gear: "Equipo inicial" },
+		hireling: { cost: "Coste por día", role: "Especialidad", gear: "Equipo" },
 	},
 
 	values: {
@@ -343,6 +372,17 @@ export const es: CairnStrings = {
 		damagePlaceholder: "daño",
 		rest: "Descansar (recuperar PG)",
 		armor: "Armadura",
+		armorFromItems: (armor) => `(objetos: ${armor})`,
+		fatigue: "Fatiga",
+		addFatigue: "Añadir una Fatiga",
+		removeFatigue: "Quitar una Fatiga",
+		deprived: "Exhausto",
+		critical: "Daño Crítico",
+		criticalWarning: "Daño Crítico: solo puede arrastrarse, y muere en una hora si nadie le presta ayuda.",
+		deprivedNoRest: "Exhausto: no puede recuperar PG, atributos ni espacios de Fatiga.",
+		fullInventory: (used, limit) => `Inventario lleno (${used}/${limit}): la PG se reduce a 0.`,
+		overloaded: (used, limit) => `No caben ${used} espacios en ${limit}: hay que soltar algo.`,
+		setHpToZero: "Poner PG a 0",
 		gold: "Oro",
 		age: "Edad",
 		inventoryTitle: "Inventario",
@@ -419,6 +459,31 @@ export const es: CairnStrings = {
 		insertedNotice: (name) => `Insertado: ${name}`,
 	},
 
+	newCharacter: {
+		title: "Crear personaje",
+		reroll: "Al azar",
+		name: "Nombre",
+		nameNeeded: "Escribe un nombre para el personaje.",
+		exists: (name) => `Ya hay un personaje llamado «${name}».`,
+		attributes: "Características",
+		noSwap: "Sin intercambiar",
+		swap: (one, other) => `Intercambiar ${one} y ${other}`,
+		youngest: "Es el personaje más joven",
+		youngestDesc: "Solo el personaje más joven del grupo tira en la tabla de Presagios.",
+		traitsTitle: "Rasgos",
+		traits: {
+			physique: "Físico",
+			skin: "Piel",
+			hair: "Cabello",
+			face: "Rostro",
+			speech: "Voz",
+			clothing: "Vestimenta",
+			virtue: "Virtud",
+			vice: "Defecto",
+		},
+		secretOmen: "Presagio (en secreto)",
+	},
+
 	settings: {
 		languageName: "Idioma de los datos incorporados",
 		languageDesc:
@@ -474,6 +539,7 @@ export const es: CairnStrings = {
 		randomEntry: "Entrada aleatoria",
 		guardianTools: "Herramientas del Guardián (Destino, Reacción, Clima, Eventos)",
 		newCharacter: "Nueva ficha de personaje",
+		rollCharacter: "Crear personaje con tiradas",
 	},
 
 	notices: {
@@ -544,8 +610,8 @@ export const en: CairnStrings = {
 			detachment: "Detachment",
 			abilities: "Abilities",
 		},
-		background: { gear: "Starting gear" },
-		hireling: { cost: "Cost per day", role: "Specialty" },
+		background: { names: "Names", gear: "Starting gear" },
+		hireling: { cost: "Cost per day", role: "Specialty", gear: "Gear" },
 	},
 
 	values: {
@@ -602,6 +668,17 @@ export const en: CairnStrings = {
 		damagePlaceholder: "damage",
 		rest: "Rest (restore HP)",
 		armor: "Armor",
+		armorFromItems: (armor) => `(items: ${armor})`,
+		fatigue: "Fatigue",
+		addFatigue: "Add a Fatigue",
+		removeFatigue: "Remove a Fatigue",
+		deprived: "Deprived",
+		critical: "Critical damage",
+		criticalWarning: "Critical damage: can only crawl, and dies within the hour without aid.",
+		deprivedNoRest: "Deprived: can't recover HP, attributes or slots taken by Fatigue.",
+		fullInventory: (used, limit) => `Full inventory (${used}/${limit}): HP is reduced to 0.`,
+		overloaded: (used, limit) => `${used} slots don't fit in ${limit}: something has to be dropped.`,
+		setHpToZero: "Set HP to 0",
 		gold: "Gold",
 		age: "Age",
 		inventoryTitle: "Inventory",
@@ -678,6 +755,31 @@ export const en: CairnStrings = {
 		insertedNotice: (name) => `Inserted: ${name}`,
 	},
 
+	newCharacter: {
+		title: "Create a character",
+		reroll: "Random",
+		name: "Name",
+		nameNeeded: "Write a name for the character.",
+		exists: (name) => `There is already a character called "${name}".`,
+		attributes: "Attributes",
+		noSwap: "Don't swap",
+		swap: (one, other) => `Swap ${one} and ${other}`,
+		youngest: "This is the youngest character",
+		youngestDesc: "Only the youngest character of the group rolls on the Omens table.",
+		traitsTitle: "Traits",
+		traits: {
+			physique: "Physique",
+			skin: "Skin",
+			hair: "Hair",
+			face: "Face",
+			speech: "Speech",
+			clothing: "Clothing",
+			virtue: "Virtue",
+			vice: "Vice",
+		},
+		secretOmen: "Omen (keep it private)",
+	},
+
 	settings: {
 		languageName: "Built-in data language",
 		languageDesc:
@@ -733,6 +835,7 @@ export const en: CairnStrings = {
 		randomEntry: "Random entry",
 		guardianTools: "Warden tools (Fate, Reaction, Weather, Events)",
 		newCharacter: "New character sheet",
+		rollCharacter: "Roll a new character",
 	},
 
 	notices: {

@@ -1,11 +1,11 @@
-import type { TFile } from "obsidian";
 import type { RollTableEntry } from "./types";
 import type { CairnEntry } from "./indexer";
 import type { CairnStrings } from "./i18n";
 import type CairnPlugin from "./main";
 import type { CairnCard } from "./card";
 import { asString } from "./utils";
-import { applyDamage } from "./rules";
+import { applyDamage, countSlots } from "./rules";
+import { characterArmor, readItems } from "./items";
 import { buildInventorySection } from "./inventory";
 
 function renderScar(outputEl: HTMLElement, pgLost: number, s: CairnStrings, scars: RollTableEntry[]) {
@@ -27,7 +27,13 @@ function statOrDash(v: unknown): string {
 	return v === undefined || v === null || v === "" ? "—" : asString(v, "—");
 }
 
-export function renderCharacterSmallCard(container: HTMLElement, entry: CairnEntry, fm: Record<string, unknown>, s: CairnStrings) {
+/** A yes/no field, which may be written as text in a note. */
+function isOn(v: unknown): boolean {
+	return v === true || asString(v).toLowerCase() === "true";
+}
+
+export function renderCharacterSmallCard(plugin: CairnPlugin, container: HTMLElement, fm: Record<string, unknown>) {
+	const s = plugin.strings();
 	const small = container.createDiv({ cls: "cairn-sheet-small" });
 
 	const stats = small.createDiv({ cls: "cairn-small-stats" });
@@ -47,7 +53,8 @@ export function renderCharacterSmallCard(container: HTMLElement, entry: CairnEnt
 	hpBox.createDiv({ cls: "cairn-small-stat-label", text: s.sheet.small.hp });
 
 	const armorBox = bottom.createDiv({ cls: "cairn-small-stat" });
-	armorBox.createDiv({ cls: "cairn-small-stat-value", text: statOrDash(fm["armor"]) });
+	const { armor } = characterArmor(fm, plugin.objectLookup);
+	armorBox.createDiv({ cls: "cairn-small-stat-value", text: String(armor) });
 	armorBox.createDiv({ cls: "cairn-small-stat-label", text: s.sheet.small.armor });
 }
 
@@ -61,7 +68,6 @@ export async function renderCharacterSheet(
 	const s = plugin.strings();
 	const file = entry.file;
 	if (!file) return; // characters always live in their own note
-	const charFile: TFile = file; // non-null alias, stable inside nested closures
 
 	// Local mutable copy: the UI updates instantly from here, without
 	// waiting for Obsidian to re-read the file or the plugin to reindex.
@@ -70,29 +76,37 @@ export async function renderCharacterSheet(
 	};
 	card.sheetFm = fm;
 
+	/** Changes a field on screen right away, and in the note. */
+	const set = async (values: Record<string, unknown>) => {
+		Object.assign(fm, values);
+		drawState();
+		await plugin.setCharFields(file, values);
+	};
+	const inputs: Record<string, HTMLInputElement> = {};
+	const numberInput = (parent: HTMLElement, key: string) => {
+		const input = parent.createEl("input", { type: "number", cls: "cairn-input-sm" });
+		input.value = asString(fm[key]);
+		input.onchange = () => void set({ [key]: numOrEmpty(input.value) });
+		inputs[key] = input;
+		return input;
+	};
+	const showMessage = () => {
+		rollOutput.empty();
+		rollOutput.addClass("cairn-roll-output-active");
+		rollOutput.removeClass("cairn-cicatriz");
+	};
+
 	const sheet = container.createDiv({ cls: "cairn-sheet" });
 	container.insertBefore(sheet, rollOutput);
+	const warnings = sheet.createDiv({ cls: "cairn-warnings" });
 
 	const pgBox = sheet.createDiv({ cls: "cairn-stat-box cairn-pg-box" });
 	pgBox.createDiv({ cls: "cairn-stat-label", text: s.sheet.hp });
 	const pgRow = pgBox.createDiv({ cls: "cairn-stat-inputs" });
-	const pgCur = pgRow.createEl("input", { type: "number", cls: "cairn-input-sm" });
-	pgCur.value = asString(fm.pg);
-	pgCur.onchange = () => {
-		const v = numOrEmpty(pgCur.value);
-		fm.pg = v;
-		void plugin.setCharField(file, "pg", v);
-	};
+	numberInput(pgRow, "pg");
 	pgRow.createSpan({ text: "/" });
-	const pgMax = pgRow.createEl("input", { type: "number", cls: "cairn-input-sm" });
-	pgMax.value = asString(fm.pg_max);
-	pgMax.onchange = () => {
-		const v = numOrEmpty(pgMax.value);
-		fm.pg_max = v;
-		void plugin.setCharField(file, "pg_max", v);
-	};
+	numberInput(pgRow, "pg_max");
 
-	const statInputs: Record<string, HTMLInputElement> = {};
 	const dmgRow = pgBox.createDiv({ cls: "cairn-dmg-row" });
 	const dmgInput = dmgRow.createEl("input", {
 		type: "number",
@@ -103,20 +117,17 @@ export async function renderCharacterSheet(
 	dmgBtn.onclick = async () => {
 		const dmg = Number(dmgInput.value) || 0;
 		if (dmg <= 0) return;
-		rollOutput.empty();
-		rollOutput.addClass("cairn-roll-output-active");
-		rollOutput.removeClass("cairn-cicatriz");
+		showMessage();
 		const hp = numOrEmpty(asString(fm.pg));
 		const str = numOrEmpty(asString(fm.fue));
 		if (hp === "" || str === "") {
 			rollOutput.createSpan({ text: s.sheet.damageNeedsStats });
 			return;
 		}
-		const result = applyDamage({ hp, str, armor: Number(fm.armor) || 0 }, dmg);
-		fm.pg = result.hp;
-		fm.fue = result.str;
-		pgCur.value = String(result.hp);
-		statInputs.fue.value = String(result.str);
+		const { armor } = characterArmor(fm, plugin.objectLookup);
+		const result = applyDamage({ hp, str, armor }, dmg);
+		inputs.pg.value = String(result.hp);
+		inputs.fue.value = String(result.str);
 		dmgInput.value = "";
 
 		rollOutput.createDiv({ text: s.sheet.damageSummary(dmg, result) });
@@ -125,17 +136,24 @@ export async function renderCharacterSheet(
 		if (result.criticalSave) {
 			rollOutput.createEl("strong", { text: s.sheet.criticalSave });
 			const saveBtn = rollOutput.createEl("button", { text: s.sheet.save, cls: "cairn-dice-btn" });
-			saveBtn.onclick = () =>
-				plugin.diceRoller.rollSave(rollOutput, result.str, s.sheet.saveOf(s.sheet.fue), s, plugin.settings.graphicalDice);
+			saveBtn.onclick = async () => {
+				const label = s.sheet.saveOf(s.sheet.fue);
+				const saved = await plugin.diceRoller.rollSave(rollOutput, result.str, label, s, plugin.settings.graphicalDice);
+				if (saved === false) await set({ critical: true });
+			};
 		}
-		await plugin.setCharFields(file, { pg: result.hp, fue: result.str });
+		await set({ pg: result.hp, fue: result.str });
 	};
 	const restBtn = pgBox.createEl("button", { text: s.sheet.rest, cls: "cairn-rest-btn" });
 	restBtn.onclick = async () => {
+		if (isOn(fm.deprived)) {
+			showMessage();
+			rollOutput.createSpan({ text: s.sheet.deprivedNoRest });
+			return;
+		}
 		const maxVal = fm.pg_max !== undefined && fm.pg_max !== "" ? fm.pg_max : fm.pg ?? "";
-		fm.pg = maxVal;
-		pgCur.value = asString(maxVal);
-		await plugin.setCharField(file, "pg", maxVal);
+		inputs.pg.value = asString(maxVal);
+		await set({ pg: maxVal });
 	};
 
 	const statsRow = sheet.createDiv({ cls: "cairn-sheet-stats" });
@@ -147,74 +165,92 @@ export async function renderCharacterSheet(
 		const box = statsRow.createDiv({ cls: "cairn-stat-box" });
 		box.createDiv({ cls: "cairn-stat-label", text: label });
 		const row = box.createDiv({ cls: "cairn-stat-inputs" });
-		const cur = row.createEl("input", { type: "number", cls: "cairn-input-sm" });
-		statInputs[key] = cur;
-		cur.value = asString(fm[key]);
-		cur.onchange = () => {
-			const v = numOrEmpty(cur.value);
-			fm[key] = v;
-			void plugin.setCharField(file, key, v);
-		};
+		numberInput(row, key);
 		row.createSpan({ text: "/" });
-		const max = row.createEl("input", { type: "number", cls: "cairn-input-sm" });
-		const maxKey = `${key}_max`;
-		max.value = asString(fm[maxKey]);
-		max.onchange = () => {
-			const v = numOrEmpty(max.value);
-			fm[maxKey] = v;
-			void plugin.setCharField(file, maxKey, v);
-		};
+		numberInput(row, `${key}_max`);
 		const rollBtn = box.createEl("button", { text: s.sheet.save, cls: "cairn-dice-btn" });
 		rollBtn.onclick = () => plugin.diceRoller.rollSave(rollOutput, Number(fm[key] ?? 0) || 0, s.sheet.saveOf(label), s, plugin.settings.graphicalDice);
+	}
+
+	const stateRow = sheet.createDiv({ cls: "cairn-misc-row" });
+	const fatigueWrap = stateRow.createDiv({ cls: "cairn-misc-field" });
+	fatigueWrap.createSpan({ text: s.sheet.fatigue });
+	const fatigueValue = fatigueWrap.createEl("strong");
+	for (const [text, label, delta] of [
+		["−", s.sheet.removeFatigue, -1],
+		["+", s.sheet.addFatigue, 1],
+	] as const) {
+		const btn = fatigueWrap.createEl("button", { text, cls: "cairn-inv-btn", attr: { "aria-label": label } });
+		btn.onclick = async () => {
+			const saved = set({ fatigue: Math.max(0, (Number(fm.fatigue) || 0) + delta) });
+			drawInventory();
+			await saved;
+		};
+	}
+	for (const key of ["deprived", "critical"] as const) {
+		const label = stateRow.createEl("label", { cls: "cairn-misc-field" });
+		const box = label.createEl("input", { type: "checkbox" });
+		box.onchange = () => void set({ [key]: box.checked });
+		inputs[key] = box;
+		label.createSpan({ text: s.sheet[key] });
 	}
 
 	const miscRow = sheet.createDiv({ cls: "cairn-misc-row" });
 	const armorWrap = miscRow.createDiv({ cls: "cairn-misc-field" });
 	armorWrap.createEl("label", { text: s.sheet.armor });
-	const armorInput = armorWrap.createEl("input", { type: "number", cls: "cairn-input-sm" });
-	armorInput.value = asString(fm.armor);
-	armorInput.onchange = () => {
-		const v = numOrEmpty(armorInput.value);
-		fm.armor = v;
-		void plugin.setCharField(file, "armor", v);
-	};
+	numberInput(armorWrap, "armor");
+	const armorHint = armorWrap.createSpan({ cls: "cairn-misc-hint" });
 
 	const goldWrap = miscRow.createDiv({ cls: "cairn-misc-field" });
 	goldWrap.createEl("label", { text: s.sheet.gold });
-	const goldInput = goldWrap.createEl("input", { type: "number", cls: "cairn-input-sm" });
-	goldInput.value = asString(fm.gold);
-	goldInput.onchange = () => {
-		const v = numOrEmpty(goldInput.value);
-		fm.gold = v;
-		void plugin.setCharField(file, "gold", v);
-	};
+	numberInput(goldWrap, "gold");
 
 	const ageWrap = miscRow.createDiv({ cls: "cairn-misc-field" });
 	ageWrap.createEl("label", { text: s.sheet.age });
 	const ageInput = ageWrap.createEl("input", { type: "text", cls: "cairn-input-sm" });
 	ageInput.value = asString(fm.age);
-	ageInput.onchange = () => {
-		fm.age = ageInput.value;
-		void plugin.setCharField(file, "age", ageInput.value);
-	};
+	ageInput.onchange = () => void set({ age: ageInput.value });
 
-	buildInventorySection(sheet, plugin, charFile, fm, rollOutput, {
+	/** Shows what is worked out from the other fields. */
+	function drawState() {
+		fatigueValue.setText(String(Number(fm.fatigue) || 0));
+		for (const key of ["deprived", "critical"]) inputs[key].checked = isOn(fm[key]);
+		const { fromItems } = characterArmor(fm, plugin.objectLookup);
+		inputs.armor.placeholder = String(fromItems);
+		armorHint.setText(s.sheet.armorFromItems(fromItems));
+
+		warnings.empty();
+		if (isOn(fm.critical)) warnings.createDiv({ text: s.sheet.criticalWarning });
+		if (isOn(fm.deprived)) warnings.createDiv({ text: s.sheet.deprivedNoRest });
+		const { used, limit } = countSlots(readItems(fm.inventory, plugin.objectLookup), Number(fm.fatigue) || 0);
+		if (used > limit) warnings.createDiv({ text: s.sheet.overloaded(used, limit) });
+		if (used >= limit && Number(fm.pg) > 0) {
+			const full = warnings.createDiv({ text: s.sheet.fullInventory(used, limit) });
+			const btn = full.createEl("button", { text: s.sheet.setHpToZero });
+			btn.onclick = () => {
+				inputs.pg.value = "0";
+				void set({ pg: 0 });
+			};
+		}
+	}
+	drawState();
+
+	const drawInventory = buildInventorySection(sheet, plugin, file, fm, rollOutput, {
 		field: "inventory",
 		title: s.sheet.inventoryTitle,
 		countSlots: true,
+		onChange: drawState,
 	});
-	buildInventorySection(sheet, plugin, charFile, fm, rollOutput, {
+	buildInventorySection(sheet, plugin, file, fm, rollOutput, {
 		field: "insignificant",
 		title: s.sheet.insignificantTitle,
 		countSlots: false,
+		onChange: drawState,
 	});
 
 	const notesBox = sheet.createDiv({ cls: "cairn-notes-box" });
 	notesBox.createEl("label", { text: s.sheet.notesLabel });
 	const notesArea = notesBox.createEl("textarea");
 	notesArea.value = asString(fm.notes);
-	notesArea.onchange = () => {
-		fm.notes = notesArea.value;
-		void plugin.setCharField(file, "notes", notesArea.value);
-	};
+	notesArea.onchange = () => void set({ notes: notesArea.value });
 }

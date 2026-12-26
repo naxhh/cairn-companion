@@ -1,5 +1,7 @@
 import { asString, normalize } from "./utils";
-import { Armor, Quality, readArmor, readExtraSlots, readQualities, readUses } from "./values";
+import type { CairnStrings } from "./i18n";
+import { armorFromItems } from "./rules";
+import { Armor, armorText, damageText, GearItem, Quality, readArmor, readExtraSlots, readQualities, readUses } from "./values";
 
 // Inventory lists as they are in a character's frontmatter:
 //   - {name: "Torch", qty: 2, uses: 3}
@@ -24,6 +26,7 @@ export interface Item {
 	armor: Armor | null;
 	qualities: Quality[];
 	extraSlots: number;
+	note: string;
 }
 
 export function asEntries(list: unknown): unknown[] {
@@ -48,11 +51,47 @@ export function readItem(raw: unknown, lookup: Lookup): Item {
 		armor: readArmor(fields.armor),
 		qualities: readQualities(fields.quality),
 		extraSlots: readExtraSlots(fields),
+		note: asString(own.note),
 	};
 }
 
 export function readItems(list: unknown, lookup: Lookup): Item[] {
 	return asEntries(list).map((raw) => readItem(raw, lookup));
+}
+
+/** A character's armor: what the note says, or what the carried items give if it says nothing. */
+export function characterArmor(fm: Record<string, unknown>, lookup: Lookup): { armor: number; fromItems: number } {
+	const fromItems = armorFromItems([fm.inventory, fm.insignificant].flatMap((list) => readItems(list, lookup)));
+	return { armor: asString(fm.armor) === "" ? fromItems : Number(fm.armor) || 0, fromItems };
+}
+
+/** The entry of a new item. What its catalog object doesn't say is written in the entry itself. */
+export function newEntry(item: GearItem, lookup: Lookup, s: CairnStrings): Record<string, unknown> {
+	const catalog = lookup(item.name ?? "") ?? {};
+	const entry: Record<string, unknown> = { name: item.name, qty: 1 };
+	const uses = item.uses ?? readUses(catalog.uses);
+	if (uses) entry.uses = uses.count;
+	const damage = item.damage && damageText(item.damage, s);
+	if (damage && damage !== damageText(catalog.damage, s)) entry.damage = damage;
+	const armor = item.armor && armorText(item.armor);
+	if (armor && armor !== armorText(readArmor(catalog.armor))) entry.armor = armor;
+	if (item.quality?.some((q) => !readQualities(catalog.quality).includes(q))) entry.quality = item.quality;
+	if (item.extraSlots && item.extraSlots !== readExtraSlots(catalog)) entry.extraSlots = item.extraSlots;
+	if (item.note) entry.note = item.note;
+	return entry;
+}
+
+/** Puts new items in a list, joining the ones that are the same. */
+export function newEntries(items: GearItem[], lookup: Lookup, s: CairnStrings): Record<string, unknown>[] {
+	const byText = new Map<string, Record<string, unknown>>();
+	for (const item of items) {
+		const entry = newEntry(item, lookup, s);
+		const key = JSON.stringify(entry);
+		const same = byText.get(key);
+		if (same) same.qty = Number(same.qty) + 1;
+		else byText.set(key, entry);
+	}
+	return [...byText.values()];
 }
 
 /* Changes: each returns a new list where only the item called `name` differs. */

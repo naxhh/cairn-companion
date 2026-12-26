@@ -3,72 +3,588 @@
     "id": "alchemist",
     "name": "Alchemist",
     "cost": "30 gp",
-    "role": "Brewing potions and substances"
+    "role": "Brewing potions and substances",
+    "fue": 8,
+    "des": 10,
+    "vol": 14,
+    "pg": 2,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "name": "Acid"
+      },
+      {
+        "name": "Lens"
+      },
+      {
+        "id": "gloves",
+        "name": "Gloves",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "animal-handler",
     "name": "Animal Handler",
     "cost": "5 gp",
-    "role": "Handling and training animals"
+    "role": "Handling and training animals",
+    "fue": 9,
+    "des": 14,
+    "vol": 12,
+    "pg": 3,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "name": "Cage"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "note": "25ft"
+      },
+      {
+        "name": "Hawk",
+        "note": "2 HP, 5 STR, 16 DEX, 5 WIL, claws 1d4+1d4"
+      }
+    ]
   },
   {
     "id": "blacksmith",
     "name": "Blacksmith",
     "cost": "15 gp",
-    "role": "Repairing and forging equipment"
+    "role": "Repairing and forging equipment",
+    "fue": 14,
+    "des": 9,
+    "vol": 8,
+    "pg": 3,
+    "armor": 1,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "hammer",
+        "name": "Hammer",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "name": "Iron Tongs"
+      },
+      {
+        "id": "gambeson",
+        "name": "Gambeson",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        }
+      }
+    ]
   },
   {
     "id": "bodyguard",
     "name": "Bodyguard",
     "cost": "10 gp",
-    "role": "Protection on the road"
+    "role": "Protection on the road",
+    "fue": 13,
+    "des": 11,
+    "vol": 9,
+    "pg": 4,
+    "armor": 1,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "sword",
+        "name": "Sword",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "helmet",
+        "name": "Helmet",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        }
+      }
+    ]
   },
   {
     "id": "local-guide",
     "name": "Local Guide",
     "cost": "5 gp",
-    "role": "Guidance through known terrain"
+    "role": "Guidance through known terrain",
+    "fue": 10,
+    "des": 13,
+    "vol": 11,
+    "pg": 3,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "compass",
+        "name": "Compass"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "note": "25ft"
+      },
+      {
+        "name": "Shovel"
+      }
+    ]
   },
   {
     "id": "lockpick",
     "name": "Lockpick",
     "cost": "10 gp",
-    "role": "Opening locks and vaults"
+    "role": "Opening locks and vaults",
+    "fue": 9,
+    "des": 14,
+    "vol": 11,
+    "pg": 2,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "cudgel",
+        "name": "Cudgel",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "lockpicks",
+        "name": "Lockpick"
+      },
+      {
+        "name": "Metal File"
+      }
+    ]
   },
   {
     "id": "navigator",
     "name": "Navigator",
     "cost": "10 gp",
-    "role": "Sea and river routes"
+    "role": "Sea and river routes",
+    "fue": 8,
+    "des": 12,
+    "vol": 13,
+    "pg": 3,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "compass",
+        "name": "Compass"
+      },
+      {
+        "name": "Sextant"
+      }
+    ]
   },
   {
     "id": "sailor",
     "name": "Sailor",
     "cost": "5 gp",
-    "role": "Handling boats and ships"
+    "role": "Handling boats and ships",
+    "fue": 12,
+    "des": 11,
+    "vol": 9,
+    "pg": 2,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "lantern",
+        "name": "Lantern"
+      },
+      {
+        "id": "oil-can",
+        "name": "Oil Can",
+        "uses": {
+          "count": 6,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "sling",
+        "name": "Sling",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "id": "spyglass",
+        "name": "Spyglass"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "note": "25ft"
+      }
+    ]
   },
   {
     "id": "scholar",
     "name": "Scholar",
     "cost": "20 gp",
-    "role": "Knowledge, translation, research"
+    "role": "Knowledge, translation, research",
+    "fue": 7,
+    "des": 11,
+    "vol": 15,
+    "pg": 2,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "name": "Candle",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        },
+        "note": "dim"
+      },
+      {
+        "name": "Parchment & Ink",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "name": "Stylus"
+      },
+      {
+        "id": "staff",
+        "name": "Staff",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        }
+      },
+      {
+        "name": "Robes",
+        "quality": [
+          "petty"
+        ]
+      }
+    ]
   },
   {
     "id": "tracker",
     "name": "Tracker",
     "cost": "5 gp",
-    "role": "Following trails and tracks"
+    "role": "Following trails and tracks",
+    "fue": 12,
+    "des": 13,
+    "vol": 10,
+    "pg": 4,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "crossbow",
+        "name": "Crossbow",
+        "damage": {
+          "dice": [
+            "1d8"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "chain",
+        "name": "Chains",
+        "note": "10ft"
+      }
+    ]
   },
   {
     "id": "trapper",
     "name": "Trapper",
     "cost": "5 gp",
-    "role": "Setting and spotting traps"
+    "role": "Setting and spotting traps",
+    "fue": 11,
+    "des": 12,
+    "vol": 10,
+    "pg": 3,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "bow",
+        "name": "Bow",
+        "damage": {
+          "dice": [
+            "1d6"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "trap",
+        "name": "Trap",
+        "damage": {
+          "dice": [
+            "1d6"
+          ],
+          "stat": "fue"
+        }
+      },
+      {
+        "name": "Sack"
+      }
+    ]
   },
   {
     "id": "veteran-bodyguard",
     "name": "Veteran Bodyguard",
     "cost": "20 gp",
-    "role": "Combat-hardened protection"
+    "role": "Combat-hardened protection",
+    "fue": 14,
+    "des": 12,
+    "vol": 11,
+    "pg": 6,
+    "armor": 2,
+    "gear": [
+      {
+        "id": "rations",
+        "name": "Rations",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "torch",
+        "name": "Torch",
+        "uses": {
+          "count": 3,
+          "unit": "use"
+        }
+      },
+      {
+        "id": "long-sword",
+        "name": "Long Sword",
+        "damage": {
+          "dice": [
+            "1d10"
+          ]
+        },
+        "quality": [
+          "bulky"
+        ]
+      },
+      {
+        "id": "helmet",
+        "name": "Helmet",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        }
+      },
+      {
+        "id": "gambeson",
+        "name": "Gambeson",
+        "armor": {
+          "value": 1,
+          "bonus": true
+        }
+      }
+    ]
   }
 ]
