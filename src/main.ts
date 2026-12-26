@@ -325,7 +325,7 @@ export default class CairnPlugin extends Plugin {
 const USAGE_EXAMPLE: Record<Language, string> = {
 	es:
 		'```cairn\ntype: object\nname: "Espada larga"\n```\n\n' +
-		'```cairn\ntype: npc\nname: "Aldric el Comerciante"\nactitud: Amable\nnotas: Debe 40 mo al grupo\n```',
+		'```cairn\ntype: npc\nname: "Aldric el Comerciante"\nattitude: Amable\nnotas: Debe 40 mo al grupo\n```',
 	en:
 		'```cairn\ntype: object\nname: "Long sword"\n```\n\n' +
 		'```cairn\ntype: npc\nname: "Aldric the Merchant"\nattitude: Friendly\nnotes: Owes the party 40gp\n```',
