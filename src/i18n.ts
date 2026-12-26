@@ -514,7 +514,7 @@ export const es: CairnStrings = {
 		reloadNotice: (n) => `Datos recargados: ${n} entradas.`,
 		createSamplesName: "Crear ejemplos personalizados",
 		createSamplesDesc:
-			"Añade una nota de ejemplo por tipo en tus carpetas (incluida una ficha de personaje ya rellena) " +
+			"Añade una nota de ejemplo por tipo en «cairn-examples» (incluida una ficha de personaje ya rellena) " +
 			"y una nota «cairn-examples/Ejemplos de uso» con todos los bloques.",
 		createSamplesButton: "Crear ejemplos",
 		createSamplesNotice: "Ejemplos creados.",
@@ -527,8 +527,8 @@ export const es: CairnStrings = {
 		usageIntro:
 			"Utiliza el bloque de código cairn para referenciar entradas.",
 		usageExtraFields:
-			"Cualquier campo extra dentro del bloque, aparte de type y name, se muestra como «Notas de la " +
-			"partida» sin modificar la ficha original.",
+			"Los demás campos del bloque nunca modifican la entrada original: los propios de ese tipo sustituyen " +
+			"al valor de la ficha, y el resto se muestra como «Notas de la partida».",
 		usageCommands:
 			"Utiliza los comandos (ctrl+p) buscando «Cairn» para crear nuevas entradas, insertar referencias, abrir herramientas del Guardián o generar una entrada aleatoria.",
 	},
@@ -810,7 +810,7 @@ export const en: CairnStrings = {
 		reloadNotice: (n) => `Data reloaded: ${n} entries.`,
 		createSamplesName: "Create custom examples",
 		createSamplesDesc:
-			"Adds one sample note per type in your folders (including an already-filled-in character sheet) " +
+			"Adds one sample note per type in \"cairn-examples\" (including an already-filled-in character sheet) " +
 			"and a \"cairn-examples/Usage examples\" note with every block.",
 		createSamplesButton: "Create examples",
 		createSamplesNotice: "Examples created.",
@@ -823,8 +823,8 @@ export const en: CairnStrings = {
 		usageIntro:
 			"Use the cairn code block to reference entries.",
 		usageExtraFields:
-			"Any extra field inside the block, besides type and name, is shown as \"Session notes\" without " +
-			"modifying the original entry.",
+			"Other fields in the block never modify the original entry: the ones of that type replace the value " +
+			"on the card, and the rest are shown as \"Session notes\".",
 		usageCommands:
 			"Use the commands (ctrl+p) searching for \"Cairn\" to create new entries, insert references, open Warden tools, or generate a random entry.",
 	},

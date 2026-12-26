@@ -343,7 +343,7 @@ const USAGE_EXAMPLES: Record<Language, SampleNote> = {
 			"## Built-in hireling",
 			"```cairn",
 			"type: hireling",
-			'name: "Trusty tracking dog"',
+			'name: "Tracker"',
 			"```",
 			"",
 			"## Built-in bond (starting inspiration)",

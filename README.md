@@ -56,9 +56,8 @@ name: "Long sword"
 
 While you type inside the block, **both fields autocomplete** to ease your experience.
 
-Any extra field inside the block, besides `type` and `name`, is parsed as
-YAML and shown as "Session notes" without modifying
-the original entry:
+Any other field you write inside the block only affects that block, never the original entry. The fields of
+that type (`attitude`, `armor`...) replace the value shown in the card, and the rest are shown as "Session notes":
 
 ````
 ```cairn
@@ -89,7 +88,7 @@ Their names are in the plugin's language; after changing it, restart Obsidian to
 
 ## Create examples
 
-Sometimes is easier to see how it works that to read this guide. For that go to the plugin settings and click "Create custom examples".
+Sometimes it's easier to see how it works than to read this guide. For that, go to the plugin settings and click "Create examples".
 
 It will generate one sample note per type, plus an
 already-filled-in character sheet and a note showing every block in action.
@@ -147,13 +146,13 @@ description and rendered as normal markdown inside the card.
 If you type the name of a catalog entry inside a normal sentence:
 
 ```
-Under the tree there was a "Ghost light".
+Under the tree they found a scroll of Detect Magic.
 ```
 
 Hovering over it in **reading view** mode shows a floating summary card; clicking it opens the note if the entry has one, or a full preview with the same buttons as the block if it's a built-in entry.
 
 Single words need at least 6 characters by default, which is configurable. Names of several words are always detected.
-It can also be disabled with the option "Automatically detect mentions"
+It can also be disabled with the option "Detect mentions automatically".
 
 
 ## Creating a character
@@ -208,7 +207,7 @@ quantity again in the sheet. Your notes aren't changed until you edit that objec
 
 ## Dice
 
-Any value with dice notation has a 🎲 button next to it: an object's damage, a background's "3d6 gold", a
+Any value with dice notation in a card's fields has a 🎲 button next to it: an object's damage, a background's "3d6 gold", a
 character sheet's saves... When a monster has several attacks, each one has its own.
 
 Dice joined with a plus (`d8+d8`) are rolled together and only the highest counts, as in the
