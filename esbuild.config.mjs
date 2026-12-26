@@ -1,7 +1,8 @@
 import esbuild from "esbuild";
 import process from "process";
 import { builtinModules } from "node:module";
-import { existsSync, mkdirSync, copyFileSync } from "fs";
+import { existsSync, mkdirSync, copyFileSync, writeFileSync } from "fs";
+import { resolve } from "path";
 
 const banner = `/*
 Cairn Companion - Obsidian plugin
@@ -16,13 +17,18 @@ const outDir = prod ? "." : devOutDir || ".";
 if (!prod && devOutDir && !existsSync(devOutDir)) {
 	mkdirSync(devOutDir, { recursive: true });
 }
+if (!prod && devOutDir) writeFileSync(`${devOutDir}/.hotreload`, ""); // enables the Hot Reload plugin
+
+const staticAssets = ["manifest.json", "styles.css"];
 
 const copyStaticAssets = {
 	name: "copy-static-assets",
 	setup(build) {
+		// Watch them along with main.ts, so editing one triggers a rebuild.
+		build.onLoad({ filter: /[\\/]src[\\/]main\.ts$/ }, () => ({ watchFiles: staticAssets.map((f) => resolve(f)) }));
 		build.onEnd((result) => {
 			if (outDir === "." || result.errors.length > 0) return;
-			for (const f of ["manifest.json", "styles.css"]) {
+			for (const f of staticAssets) {
 				try {
 					copyFileSync(f, `${outDir}/${f}`);
 				} catch (e) {

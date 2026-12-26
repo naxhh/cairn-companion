@@ -6,7 +6,9 @@ import {
 	Plugin,
 	PluginSettingTab,
 	SettingDefinitionItem,
+	TAbstractFile,
 	TFile,
+	normalizePath,
 	stringifyYaml,
 	getLanguage,
 } from "obsidian";
@@ -17,9 +19,11 @@ import { CairnIndex, CairnEntry } from "./indexer";
 import { DiceRoller } from "./dice";
 import { cairnMarkdownBlockProcessor, ParsedCairnBlock } from "./block";
 import { GuardianToolsModal, GuardianEventTables } from "./guardian";
-import { normalize } from "./utils";
 import { getStrings, CairnStrings } from "./i18n";
-import { renderEntryCard, templatesFor, CairnFieldSuggest, inventoryOf } from "./render";
+import { CairnCard } from "./card";
+import { fieldDefsFor } from "./fields";
+import { templatesFor } from "./templates";
+import { CairnFieldSuggest } from "./suggest";
 import { TypePickerModal, TextInputModal, RandomEntryModal } from "./modals";
 import { createSamples as createExampleNotes } from "./examples";
 import { CairnAutoLinker } from "./autolink";
@@ -28,8 +32,13 @@ export default class CairnPlugin extends Plugin {
 	settings: CairnSettings;
 	index: CairnIndex;
 	private reindexTimer: number | null = null;
+	private changedFiles = new Set<TFile>(); // to be read by the next reindex
 	private autoLinker: CairnAutoLinker = new CairnAutoLinker(this);
 	public diceRoller: DiceRoller = new DiceRoller();
+	cards: Set<CairnCard> = new Set(); // cards on screen, redrawn after a reindex
+	unloaded = false; // tells open tooltips to close
+
+	objectLookup = (name: string) => this.index.find("object", name)?.frontmatter;
 
 	strings(): CairnStrings {
 		return getStrings(this.settings.language);
@@ -43,15 +52,23 @@ export default class CairnPlugin extends Plugin {
 		await this.loadSettings();
 		this.index = new CairnIndex(this.app, this.settings);
 
+		// Built-in entries are available right away. Notes are added once
+		// Obsidian has loaded the vault and parsed it.
+		this.reindex();
 		this.app.workspace.onLayoutReady(() => {
 			this.reindex();
 		});
+		const resolved = this.app.metadataCache.on("resolved", () => {
+			this.app.metadataCache.offref(resolved);
+			this.reindex();
+		});
+		this.registerEvent(resolved);
 
 		this.registerMarkdownCodeBlockProcessor("cairn", (source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
 			const parsed: ParsedCairnBlock | undefined = cairnMarkdownBlockProcessor(source, el, this.strings(), this.eventTables(), this.diceRoller);
 			if (!parsed || !(parsed.type && parsed.type !== "tools" && TYPES.includes(parsed.type))) return;
 
-			void renderEntryCard(this, el, parsed.type, parsed.name, parsed.overrides);
+			ctx.addChild(new CairnCard(this, el, parsed.type, parsed.name, parsed.overrides));
 		});
 
 		// Detects mentions of known names in plain text (reading view) and
@@ -132,24 +149,47 @@ export default class CairnPlugin extends Plugin {
 
 		this.addSettingTab(new CairnSettingTab(this.app, this, this.diceRoller));
 
-		this.registerEvent(this.app.metadataCache.on("changed", () => this.scheduleReindex()));
-		this.registerEvent(this.app.vault.on("delete", () => this.scheduleReindex()));
-		this.registerEvent(this.app.vault.on("rename", () => this.scheduleReindex()));
+		// Deleting or moving a folder also sends an event for each file in it.
+		const onChange = (file: TAbstractFile) => {
+			if (file instanceof TFile) this.scheduleReindex(file);
+		};
+		this.registerEvent(this.app.metadataCache.on("changed", onChange));
+		this.registerEvent(this.app.vault.on("delete", onChange));
+		this.registerEvent(this.app.vault.on("rename", onChange));
+	}
+
+	onunload() {
+		this.unloaded = true;
+		this.cards.clear();
+		if (this.reindexTimer) window.clearTimeout(this.reindexTimer);
 	}
 
 	countEntries(): number {
 		return TYPES.reduce((n, t) => n + this.index.list(t).length, 0);
 	}
 
-	scheduleReindex() {
+	/** Reads a changed note again, once there have been no changes for a moment. */
+	scheduleReindex(file?: TFile) {
 		if (!this.settings.autoReindex) return;
+		if (file) this.changedFiles.add(file);
 		if (this.reindexTimer) window.clearTimeout(this.reindexTimer);
-		this.reindexTimer = window.setTimeout(() => this.reindex(), 500);
+		this.reindexTimer = window.setTimeout(() => {
+			const changed = [...this.changedFiles].filter((f) => this.index.update(f));
+			this.changedFiles.clear();
+			if (changed.length > 0) this.afterIndexChange();
+		}, 500);
 	}
 
+	/** Reads the whole vault again. */
 	reindex() {
+		this.changedFiles.clear();
 		this.index.rebuild();
+		this.afterIndexChange();
+	}
+
+	private afterIndexChange() {
 		this.autoLinker.rebuild();
+		for (const card of this.cards) card.refresh();
 	}
 
 	async ensureFolder(path: string) {
@@ -167,13 +207,33 @@ export default class CairnPlugin extends Plugin {
 		}
 	}
 
-	async createEntryNote(type: CairnType, name: string): Promise<TFile | null> {
+	/** The note that already holds this entry, or a free path to create it at. */
+	private async findNoteOrFreePath(type: CairnType, name: string): Promise<TFile | string> {
 		const folderPath = this.settings.defaultFolder;
 		await this.ensureFolder(folderPath);
-		const safeName = name.replace(/[\\/:*?"<>|]/g, "-");
-		const path = `${folderPath}/${safeName}.md`;
-		const existing = this.app.vault.getAbstractFileByPath(path);
-		if (existing instanceof TFile) return existing;
+		const label = this.strings().types[type];
+		for (let i = 0; ; i++) {
+			const suffix = i === 0 ? "" : i === 1 ? ` (${label})` : ` (${label} ${i})`;
+			const safeName = (name + suffix).replace(/[\\/:*?"<>|]/g, "-");
+			const path = normalizePath(`${folderPath}/${safeName}.md`);
+			// Ignore case: "Shield.md" and "shield.md" are the same file on Windows and macOS.
+			const existing = this.app.vault.getMarkdownFiles().find((f) => f.path.toLowerCase() === path.toLowerCase());
+			if (!existing) return path;
+			if ((await this.noteType(existing)) === type) return existing;
+		}
+	}
+
+	private async noteType(file: TFile): Promise<unknown> {
+		const cache = this.app.metadataCache.getFileCache(file);
+		if (cache) return cache.frontmatter?.["cairn_type"];
+		// Just created, not parsed by Obsidian yet.
+		const raw = await this.app.vault.cachedRead(file);
+		return raw.match(/^cairn_type:\s*["']?(\w+)/m)?.[1];
+	}
+
+	async createEntryNote(type: CairnType, name: string): Promise<TFile | null> {
+		const path = await this.findNoteOrFreePath(type, name);
+		if (path instanceof TFile) return path;
 		try {
 			return await this.app.vault.create(path, templatesFor(this.strings())[type](name));
 		} catch (e) {
@@ -183,19 +243,19 @@ export default class CairnPlugin extends Plugin {
 	}
 
 	async materializeBuiltin(entry: CairnEntry): Promise<TFile | null> {
-		const folderPath = this.settings.defaultFolder;
-		await this.ensureFolder(folderPath);
-		const safeName = entry.name.replace(/[\\/:*?"<>|]/g, "-");
-		const path = `${folderPath}/${safeName}.md`;
-		const existing = this.app.vault.getAbstractFileByPath(path);
-		if (existing instanceof TFile) {
+		const path = await this.findNoteOrFreePath(entry.type, entry.name);
+		if (path instanceof TFile) {
 			new Notice(this.strings().notices.copyExists);
-			return existing;
+			return path;
 		}
-		const fmObj: Record<string, unknown> = Object.assign(
-			{ cairn_type: entry.type, name: entry.name },
-			entry.frontmatter
-		);
+		const fmObj: Record<string, unknown> = { cairn_type: entry.type, name: entry.name };
+		if (entry.aliases.length > 0) fmObj.aliases = entry.aliases;
+		// Structured values are written as text, which is easier to edit.
+		const defs = fieldDefsFor(this.strings())[entry.type];
+		for (const [key, value] of Object.entries(entry.frontmatter)) {
+			const format = value && typeof value === "object" ? defs.find((f) => f.key === key)?.format : undefined;
+			fmObj[key] = format ? format(value) : value;
+		}
 		try {
 			const yamlStr = stringifyYaml(fmObj);
 			const content = `---\n${yamlStr}---\n\n${entry.description || ""}\n`;
@@ -206,35 +266,25 @@ export default class CairnPlugin extends Plugin {
 		}
 	}
 
+	private async writeFrontmatter(file: TFile, fn: (fm: Record<string, unknown>) => void) {
+		// Push back a pending reindex: it would redraw the sheet with the old value.
+		this.scheduleReindex();
+		await this.app.fileManager.processFrontMatter(file, fn);
+	}
+
 	async setCharField(file: TFile, key: string, value: unknown) {
 		await this.setCharFields(file, { [key]: value });
 	}
 
 	async setCharFields(file: TFile, values: Record<string, unknown>) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
 			Object.assign(fm, values);
 		});
 	}
 
-	async addToList(file: TFile, field: "inventory" | "insignificant", itemName: string) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
-			const list = inventoryOf(fm, field);
-			const existing = list.find((i) => normalize(i.name) === normalize(itemName));
-			if (existing) existing.qty += 1;
-			else list.push({ name: itemName, qty: 1 });
-			fm[field] = list;
-		});
-	}
-
-	async changeListQty(file: TFile, field: "inventory" | "insignificant", itemName: string, delta: number) {
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
-			let list = inventoryOf(fm, field);
-			const idx = list.findIndex((i) => normalize(i.name) === normalize(itemName));
-			if (idx >= 0) {
-				list[idx].qty += delta;
-				if (list[idx].qty <= 0) list = list.filter((_, i) => i !== idx);
-			}
-			fm[field] = list;
+	async editList(file: TFile, field: "inventory" | "insignificant", fn: (list: unknown) => unknown[]) {
+		await this.writeFrontmatter(file, (fm: Record<string, unknown>) => {
+			fm[field] = fn(fm[field]);
 		});
 	}
 

@@ -1,7 +1,7 @@
 import type { CairnType } from "./types";
 import { TYPES } from "./types";
 import { normalize } from "./utils";
-import { createAutoLinkSpan } from "./render";
+import { createAutoLinkSpan } from "./tooltip";
 import type CairnPlugin from "./main";
 
 /* -------------------------------------------------------------------------- */
@@ -53,7 +53,10 @@ export class CairnAutoLinker {
 			return;
 		}
 		const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-		this.regex = new RegExp(`\\b(${escaped.join("|")})\\b`, "gi");
+		// \b only knows ASCII letters. The character before the name is captured
+		// because iOS < 16.4 doesn't support lookbehind.
+		const wordChars = "\\p{L}\\p{M}\\p{N}_";
+		this.regex = new RegExp(`(^|[^${wordChars}])(${escaped.join("|")})(?![${wordChars}])`, "giu");
 	}
 
 	linkElement(root: HTMLElement): void {
@@ -91,8 +94,8 @@ export class CairnAutoLinker {
 			let lastIndex = 0;
 			let match: RegExpExecArray | null;
 			while ((match = regex.exec(text))) {
-				const matched = match[0];
-				const start = match.index;
+				const matched = match[2];
+				const start = match.index + match[1].length;
 				if (start > lastIndex) frag.appendChild(document.createTextNode(text.slice(lastIndex, start)));
 				const info = this.map.get(normalize(matched));
 				if (info) {

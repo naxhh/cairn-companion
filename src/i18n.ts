@@ -1,6 +1,7 @@
 import type { CairnType } from "./types";
 import type { Language } from "./settings";
 import type { DamageResult } from "./rules";
+import type { Quality } from "./values";
 
 export interface CairnStrings {
 	types: Record<CairnType, string>;
@@ -13,6 +14,7 @@ export interface CairnStrings {
 			cost: string;
 			slot: string;
 			quality: string;
+			extraSlots: string;
 			uses: string;
 			recharge: string;
 		};
@@ -36,10 +38,26 @@ export interface CairnStrings {
 			armor: string;
 			attacks: string;
 			moral: string;
+			detachment: string;
 			abilities: string;
 		};
 		background: { gear: string };
 		hireling: { cost: string; role: string };
+	};
+
+	// Words for the catalog's language-neutral values, see values.ts.
+	values: {
+		quality: Record<Quality, string>;
+		blast: string;
+		ignoresArmor: string;
+		toStat: (stat: string) => string;
+		or: string;
+		use: (n: number) => string;
+		charge: (n: number) => string;
+		slots: (n: number) => string;
+		armor: (value: string) => string;
+		gold: (amount: string) => string;
+		yes: string;
 	};
 
 	templates: {
@@ -90,7 +108,9 @@ export interface CairnStrings {
 		searchToAdd: (title: string) => string;
 		noItemsYet: string;
 		rollDamageAria: string;
-		slotsSuffix: (count: number) => string;
+		slotsSuffix: (used: number, limit: number) => string;
+		spendUse: string;
+		recoverUse: string;
 		noSlotSuffix: (count: number) => string;
 		notesLabel: string;
 		small: { hp: string; armor: string };
@@ -238,6 +258,7 @@ export const es: CairnStrings = {
 			cost: "Coste",
 			slot: "Espacio",
 			quality: "Cualidad",
+			extraSlots: "Espacios extra",
 			uses: "Usos",
 			recharge: "Recarga",
 		},
@@ -261,10 +282,25 @@ export const es: CairnStrings = {
 			armor: "Armadura",
 			attacks: "Ataques",
 			moral: "Moral",
+			detachment: "Destacamento",
 			abilities: "Habilidades",
 		},
 		background: { gear: "Equipo inicial" },
 		hireling: { cost: "Coste por día", role: "Especialidad" },
+	},
+
+	values: {
+		quality: { petty: "Insignificante", bulky: "Voluminoso", relic: "Reliquia", slow: "Lento" },
+		blast: "estallido",
+		ignoresArmor: "ignora la armadura",
+		toStat: (stat) => `a ${stat}`,
+		or: "o",
+		use: (n) => `${n} uso${n === 1 ? "" : "s"}`,
+		charge: (n) => `${n} carga${n === 1 ? "" : "s"}`,
+		slots: (n) => `+${n} espacio${n === 1 ? "" : "s"}`,
+		armor: (value) => `${value} de Armadura`,
+		gold: (amount) => `${amount} monedas de oro`,
+		yes: "Sí",
 	},
 
 	templates: {
@@ -315,7 +351,9 @@ export const es: CairnStrings = {
 		searchToAdd: (title) => `Buscar objeto para añadir a «${title}»…`,
 		noItemsYet: "Sin objetos todavía.",
 		rollDamageAria: "Tirar daño",
-		slotsSuffix: (count) => ` — ${count}/10 espacios`,
+		slotsSuffix: (used, limit) => ` — ${used}/${limit} espacios`,
+		spendUse: "Gastar un uso",
+		recoverUse: "Recuperar un uso",
 		noSlotSuffix: (count) => (count > 0 ? ` — ${count} línea${count === 1 ? "" : "s"}, no ocupan espacio` : ""),
 		notesLabel: "Notas rápidas",
 		small: { hp: "PG", armor: "Armadura" },
@@ -479,6 +517,7 @@ export const en: CairnStrings = {
 			cost: "Cost",
 			slot: "Slot",
 			quality: "Quality",
+			extraSlots: "Extra slots",
 			uses: "Uses",
 			recharge: "Recharge",
 		},
@@ -502,10 +541,25 @@ export const en: CairnStrings = {
 			armor: "Armor",
 			attacks: "Attacks",
 			moral: "Morale",
+			detachment: "Detachment",
 			abilities: "Abilities",
 		},
 		background: { gear: "Starting gear" },
 		hireling: { cost: "Cost per day", role: "Specialty" },
+	},
+
+	values: {
+		quality: { petty: "Petty", bulky: "Bulky", relic: "Relic", slow: "Slow" },
+		blast: "blast",
+		ignoresArmor: "ignores armor",
+		toStat: (stat) => `to ${stat}`,
+		or: "or",
+		use: (n) => `${n} use${n === 1 ? "" : "s"}`,
+		charge: (n) => `${n} charge${n === 1 ? "" : "s"}`,
+		slots: (n) => `+${n} slot${n === 1 ? "" : "s"}`,
+		armor: (value) => `${value} Armor`,
+		gold: (amount) => `${amount} Gold Pieces`,
+		yes: "Yes",
 	},
 
 	templates: {
@@ -556,7 +610,9 @@ export const en: CairnStrings = {
 		searchToAdd: (title) => `Search for an object to add to "${title}"…`,
 		noItemsYet: "No items yet.",
 		rollDamageAria: "Roll damage",
-		slotsSuffix: (count) => ` — ${count}/10 slots`,
+		slotsSuffix: (used, limit) => ` — ${used}/${limit} slots`,
+		spendUse: "Spend a use",
+		recoverUse: "Recover a use",
 		noSlotSuffix: (count) => (count > 0 ? ` — ${count} line${count === 1 ? "" : "s"}, take up no space` : ""),
 		notesLabel: "Quick notes",
 		small: { hp: "HP", armor: "Armor" },

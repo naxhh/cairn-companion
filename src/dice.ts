@@ -22,7 +22,11 @@ declare global {
 
 export class DiceRoller {
 	private fallbackRoller: FallbackDiceRollerProvider = new FallbackDiceRollerProvider();
-	private roller: DiceRollerProvider = this.hasRollerPlugin() ? window.DiceRoller! : this.fallbackRoller;
+
+	// Checked on every roll: Dice Roller may load after this plugin.
+	private get roller(): DiceRollerProvider {
+		return this.hasRollerPlugin() ? window.DiceRoller! : this.fallbackRoller;
+	}
 
 	hasRollerPlugin(): boolean {
 		return (typeof window.DiceRoller?.getRoller === 'function');

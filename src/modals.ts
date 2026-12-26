@@ -3,7 +3,8 @@ import { App, Editor, FuzzySuggestModal, MarkdownView, Modal, Notice } from "obs
 import type { CairnType } from "./types";
 import { TYPE_ICONS, TYPES } from "./types";
 import type { CairnStrings } from "./i18n";
-import { renderEntryCard } from "./render";
+import { yamlString } from "./utils";
+import { CairnCard } from "./card";
 import type CairnPlugin from "./main";
 
 /* -------------------------------------------------------------------------- */
@@ -47,7 +48,7 @@ export class TypePickerModal extends FuzzySuggestModal<CairnType | "tools"> {
 		}
 		const names = this.plugin.index.list(item).map((e) => e.name);
 		new NamePickerModal(this.app, names, this.s.modals.insertReferenceSearchPrompt(this.s.types[item]), (name) => {
-			const block = `\`\`\`cairn\ntype: ${item}\nname: "${name}"\n\`\`\`\n`;
+			const block = `\`\`\`cairn\ntype: ${item}\nname: ${yamlString(name)}\n\`\`\`\n`;
 			this.editor.replaceSelection(block);
 		}).open();
 	}
@@ -86,14 +87,17 @@ export class TextInputModal extends Modal {
 }
 
 export class EntryPreviewModal extends Modal {
+	private card: CairnCard;
 	constructor(app: App, private plugin: CairnPlugin, private type: CairnType, private name: string) {
 		super(app);
 	}
-	async onOpen() {
+	onOpen() {
 		this.contentEl.addClass("cairn-preview-modal");
-		await renderEntryCard(this.plugin, this.contentEl, this.type, this.name, {});
+		this.card = new CairnCard(this.plugin, this.contentEl, this.type, this.name, {});
+		this.card.load();
 	}
 	onClose() {
+		this.card.unload();
 		this.contentEl.empty();
 	}
 }
@@ -107,6 +111,7 @@ export function getActiveEditor(app: App): Editor | null {
 
 export class RandomEntryResultModal extends Modal {
 	private cardEl: HTMLElement;
+	private card: CairnCard | null = null;
 	private currentName: string | null = null;
 	private s: CairnStrings;
 
@@ -125,10 +130,11 @@ export class RandomEntryResultModal extends Modal {
 		const insertBtn = btnRow.createEl("button", { text: this.s.modals.insertIntoDocButton, cls: "mod-cta" });
 		insertBtn.onclick = () => this.insertIntoActiveEditor();
 
-		void this.renderRandom();
+		this.renderRandom();
 	}
 
-	private async renderRandom() {
+	private renderRandom() {
+		this.card?.unload();
 		const list = this.plugin.index.list(this.type);
 		if (list.length === 0) {
 			this.currentName = null;
@@ -138,7 +144,8 @@ export class RandomEntryResultModal extends Modal {
 		}
 		const pick = list[Math.floor(Math.random() * list.length)];
 		this.currentName = pick.name;
-		await renderEntryCard(this.plugin, this.cardEl, this.type, pick.name, {});
+		this.card = new CairnCard(this.plugin, this.cardEl, this.type, pick.name, {});
+		this.card.load();
 	}
 
 	private insertIntoActiveEditor() {
@@ -148,13 +155,14 @@ export class RandomEntryResultModal extends Modal {
 			new Notice(this.s.modals.noActiveEditor);
 			return;
 		}
-		const block = `\`\`\`cairn\ntype: ${this.type}\nname: "${this.currentName}"\n\`\`\`\n`;
+		const block = `\`\`\`cairn\ntype: ${this.type}\nname: ${yamlString(this.currentName)}\n\`\`\`\n`;
 		editor.replaceSelection(block);
 		new Notice(this.s.modals.insertedNotice(this.currentName));
 		this.close();
 	}
 
 	onClose() {
+		this.card?.unload();
 		this.contentEl.empty();
 	}
 }
