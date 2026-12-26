@@ -4,6 +4,7 @@ import { TYPE_ICONS } from "./types";
 import { asString, noteBody } from "./utils";
 import type CairnPlugin from "./main";
 import { FieldDef, fieldDefsFor, fieldText, isEmptyValue } from "./fields";
+import { renderBackgroundTables } from "./background";
 import { appendTextWithDiceButton } from "./dice-buttons";
 import { readItems } from "./items";
 import { renderCharacterSheet, renderCharacterSmallCard } from "./sheet";
@@ -72,7 +73,7 @@ export class CairnCard extends MarkdownRenderChild {
 
 	private isTyping(): boolean {
 		const focused = this.containerEl.ownerDocument.activeElement;
-		if (focused?.matches("input, textarea") && this.containerEl.contains(focused)) return true;
+		if (focused?.matches("input:not([type=checkbox]), textarea") && this.containerEl.contains(focused)) return true;
 		// Damage typed but not applied yet.
 		return !!this.containerEl.querySelector<HTMLInputElement>(".cairn-dmg-row input")?.value;
 	}
@@ -179,7 +180,7 @@ async function renderEntryCard(
 			entry.frontmatter;
 		const mode = asString(overrides["mode"] ?? (freshFm as Record<string, unknown>)["mode"], "all").toLowerCase();
 		if (mode === "small") {
-			renderCharacterSmallCard(container, entry, freshFm, s);
+			renderCharacterSmallCard(plugin, container, freshFm);
 		} else {
 			await renderCharacterSheet(plugin, container, entry, rollOutput, card);
 		}
@@ -244,4 +245,6 @@ async function renderEntryCard(
 	} catch {
 		/* if reading fails, the description is skipped */
 	}
+
+	if (type === "background") renderBackgroundTables(container, plugin, rollOutput, entry.frontmatter.tables);
 }

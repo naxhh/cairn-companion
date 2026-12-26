@@ -7,6 +7,7 @@
 import type { CairnType, RollTableEntry } from "./types";
 import type { BuiltinRaw } from "./indexer";
 import type { Language } from "./settings";
+import type { GearItem } from "./values";
 
 import esObjects from "../data/es/objects.json";
 import esSkills from "../data/es/skills.json";
@@ -17,6 +18,7 @@ import esBackgrounds from "../data/es/backgrounds.json";
 import esHirelings from "../data/es/hirelings.json";
 import esBonds from "../data/es/bonds.json";
 import esOmens from "../data/es/omens.json";
+import esTraits from "../data/es/traits.json";
 import esScars from "../data/es/scars.json";
 import esDungeonEvents from "../data/es/dungeon-events.json";
 import esWildernessEvents from "../data/es/wilderness-events.json";
@@ -30,9 +32,21 @@ import enBackgrounds from "../data/en/backgrounds.json";
 import enHirelings from "../data/en/hirelings.json";
 import enBonds from "../data/en/bonds.json";
 import enOmens from "../data/en/omens.json";
+import enTraits from "../data/en/traits.json";
 import enScars from "../data/en/scars.json";
 import enDungeonEvents from "../data/en/dungeon-events.json";
 import enWildernessEvents from "../data/en/wilderness-events.json";
+
+/**
+ * The stats and gear of the hirelings aren't in the official Spanish books, so
+ * they use the English ones. The gear that is in the Spanish catalog has its name.
+ */
+const esObjectNames = new Map(esObjects.map((o) => [o.id, o.name]));
+const esFullHirelings: BuiltinRaw[] = esHirelings.map((es) => {
+	const en = enHirelings.find((h) => h.id === es.id);
+	const gear = (en?.gear as GearItem[] | undefined)?.map((g) => ({ ...g, name: esObjectNames.get(g.id ?? "") ?? g.name }));
+	return { ...en, ...es, gear };
+});
 
 export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "character">, BuiltinRaw[]>> = {
 	es: {
@@ -42,7 +56,7 @@ export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "chara
 		npc: esNpcs,
 		monster: esMonsters,
 		background: esBackgrounds,
-		hireling: esHirelings,
+		hireling: esFullHirelings,
 		bond: esBonds,
 		omen: esOmens,
 	},
@@ -58,6 +72,10 @@ export const BUILTIN_CATALOGS: Record<Language, Record<Exclude<CairnType, "chara
 		omen: enOmens,
 	},
 };
+
+// Ten options for each of a character's traits.
+export const BUILTIN_TRAITS = { es: esTraits, en: enTraits };
+export type TraitKey = keyof typeof enTraits;
 
 export interface BuiltinRollTables {
 	scars: RollTableEntry[];

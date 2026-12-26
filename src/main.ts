@@ -24,6 +24,7 @@ import { CairnCard } from "./card";
 import { fieldDefsFor } from "./fields";
 import { templatesFor } from "./templates";
 import { CairnFieldSuggest } from "./suggest";
+import { NewCharacterModal } from "./new-character";
 import { TypePickerModal, TextInputModal, RandomEntryModal } from "./modals";
 import { createSamples as createExampleNotes } from "./examples";
 import { CairnAutoLinker } from "./autolink";
@@ -129,6 +130,14 @@ export default class CairnPlugin extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: "cairn-roll-character",
+			name: this.strings().commands.rollCharacter,
+			callback: () => {
+				new NewCharacterModal(this.app, this).open();
+			},
+		});
+
 		for (const type of DATA_TYPES) {
 			this.addCommand({
 				id: `cairn-new-${type}`,
@@ -208,7 +217,7 @@ export default class CairnPlugin extends Plugin {
 	}
 
 	/** The note that already holds this entry, or a free path to create it at. */
-	private async findNoteOrFreePath(type: CairnType, name: string): Promise<TFile | string> {
+	async findNoteOrFreePath(type: CairnType, name: string): Promise<TFile | string> {
 		const folderPath = this.settings.defaultFolder;
 		await this.ensureFolder(folderPath);
 		const label = this.strings().types[type];

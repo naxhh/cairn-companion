@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addItem, changeQty, changeUses, readItem, readItems, removeItem } from "./items";
+import { getStrings } from "./i18n";
+import { addItem, changeQty, characterArmor, changeUses, newEntries, readItem, readItems, removeItem } from "./items";
 import { countSlots } from "./rules";
 
 const catalog: Record<string, Record<string, unknown>> = {
@@ -11,6 +12,8 @@ const catalog: Record<string, Record<string, unknown>> = {
 	ring: { quality: ["petty"] },
 	cart: { extraSlots: 4, quality: ["bulky"] },
 	horse: { extraSlots: 4 },
+	mail: { armor: { value: 2 }, quality: ["bulky"] },
+	helm: { armor: { value: 1, bonus: true } },
 };
 const lookup = (name: string) => catalog[name.toLowerCase()];
 const slots = (list: unknown[], fatigue = 0) => countSlots(readItems(list, lookup), fatigue);
@@ -32,6 +35,16 @@ test("quantity takes slots, uses don't", () => {
 test("carts and mounts add slots", () => {
 	assert.deepEqual(slots([{ name: "Horse", qty: 1 }, "Sword"]), { used: 1, limit: 14 });
 	assert.deepEqual(slots(["Cart"]), { used: 2, limit: 14 });
+});
+
+test("armor comes from what is carried unless the note says another", () => {
+	const inventory = ["Mail", { name: "Helm", qty: 2 }, { name: "Odd charm", armor: "+1" }];
+	const armor = (fm: Record<string, unknown>) => characterArmor(fm, lookup);
+	assert.deepEqual(armor({ inventory: ["Mail"] }), { armor: 2, fromItems: 2 });
+	assert.deepEqual(armor({ armor: "", inventory: ["Mail"], insignificant: ["Helm"] }), { armor: 3, fromItems: 3 });
+	assert.deepEqual(armor({ armor: 0, inventory }), { armor: 0, fromItems: 3 });
+	assert.deepEqual(armor({ armor: "1", inventory: [{ name: "Helm", qty: 2 }] }), { armor: 1, fromItems: 1 });
+	assert.deepEqual(armor({}), { armor: 0, fromItems: 0 });
 });
 
 test("older notes counted uses in qty", () => {
@@ -80,4 +93,18 @@ test("fields written in the item itself", () => {
 	assert.deepEqual(item.qualities, ["bulky"]);
 	assert.equal(item.damage, "1d4");
 	assert.deepEqual([item.uses, item.maxUses], [2, null]);
+});
+
+test("new items only write what the catalog doesn't say", () => {
+	const s = getStrings("en");
+	const torch = { name: "Torch", uses: { count: 3, unit: "use" as const } };
+	assert.deepEqual(newEntries([torch, { name: "Sword", damage: { dice: ["1d6"] } }, torch], lookup, s), [
+		{ name: "Torch", qty: 2, uses: 3 },
+		{ name: "Sword", qty: 1 },
+	]);
+	const helmet = { name: "Helmet", armor: { value: 1, bonus: true }, quality: ["petty" as const], note: "dim" };
+	assert.deepEqual(newEntries([helmet, { name: "Sword", damage: { dice: ["1d8"] } }], lookup, s), [
+		{ name: "Helmet", qty: 1, armor: "+1", quality: ["petty"], note: "dim" },
+		{ name: "Sword", qty: 1, damage: "1d8" },
+	]);
 });

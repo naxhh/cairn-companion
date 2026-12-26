@@ -1,0 +1,98 @@
+{
+  "physique": [
+    "Atlético",
+    "Bajo",
+    "Enorme",
+    "Escuálido",
+    "Escultural",
+    "Flácido",
+    "Gordo",
+    "Larguirucho",
+    "Musculoso",
+    "Robusto"
+  ],
+  "skin": [
+    "Bronceada",
+    "Con alguna mancha",
+    "Con cicatrices",
+    "Con marca de nacimiento",
+    "Dedos palmeados",
+    "Envejecida",
+    "Grasosa",
+    "Rosácea",
+    "Tatuada",
+    "Tersa"
+  ],
+  "hair": [
+    "Calvo",
+    "Encrespado",
+    "Graso",
+    "Largo",
+    "Ondulado",
+    "Escaso",
+    "Rizado",
+    "Sucio",
+    "Suntuoso",
+    "Trenzado"
+  ],
+  "face": [
+    "Afilado",
+    "Alargado",
+    "Cincelado",
+    "Cuadrado",
+    "De mejillas hundidas",
+    "Desfigurado",
+    "Huesudo",
+    "Pálido",
+    "Perfecto",
+    "Ratonil"
+  ],
+  "speech": [
+    "Cavernosa",
+    "Clara",
+    "Directa",
+    "Enigmática",
+    "Estridente",
+    "Formal",
+    "Monótona",
+    "Resonante",
+    "Susurrante",
+    "Tartamuda"
+  ],
+  "clothing": [
+    "Anticuada",
+    "Asquerosa",
+    "De otro lugar",
+    "Desaliñada",
+    "Deshilachada",
+    "Elegante",
+    "Ensangrentada",
+    "Maloliente",
+    "Manchada",
+    "De uniforme"
+  ],
+  "virtue": [
+    "Ambicioso",
+    "Disciplinado",
+    "Honorable",
+    "Humilde",
+    "Misericordioso",
+    "Precavido",
+    "Sereno",
+    "Sociable",
+    "Tolerante",
+    "Valiente"
+  ],
+  "vice": [
+    "Agresivo",
+    "Amargado",
+    "Avaricioso",
+    "Codicioso",
+    "Engreído",
+    "Mentiroso",
+    "Nervioso",
+    "Perezoso",
+    "Rudo",
+    "Vengativo"
+  ]
+}

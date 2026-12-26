@@ -248,6 +248,36 @@
 	gap: 0.4em;
 }
 
+.cairn-misc-hint {
+	opacity: 0.7;
+	font-size: 0.85em;
+}
+
+.cairn-warnings {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	padding-left: 0.6em;
+	border-left: 3px solid var(--text-warning);
+	font-size: 0.9em;
+}
+
+.cairn-warnings:empty {
+	display: none;
+}
+
+.cairn-warnings button {
+	margin-left: 0.5em;
+}
+
+.cairn-background-table {
+	margin-top: 0.6em;
+}
+
+.cairn-background-table ol {
+	margin: 0.2em 0;
+}
+
 .cairn-inventory-header {
 	display: flex;
 	align-items: center;
@@ -279,6 +309,12 @@
 
 .cairn-inv-name {
 	flex: 1;
+}
+
+.cairn-inv-note {
+	flex: 2;
+	opacity: 0.7;
+	font-size: 0.85em;
 }
 
 .cairn-inv-group {

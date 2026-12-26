@@ -2,7 +2,7 @@ import type { CairnType } from "./types";
 import type { CairnStrings } from "./i18n";
 import { yamlString } from "./utils";
 
-function cairnBodyBlock(type: CairnType, name: string): string {
+export function cairnBodyBlock(type: CairnType, name: string): string {
 	return ["```cairn", `type: ${type}`, `name: ${yamlString(name)}`, "```"].join("\n");
 }
 
@@ -34,7 +34,7 @@ export function templatesFor(s: CairnStrings): Record<CairnType, (name: string) 
 			s
 		),
 		background: simpleTemplate("background", "gear: []\n", s),
-		hireling: simpleTemplate("hireling", 'cost: ""\nrole: ""\n', s),
+		hireling: simpleTemplate("hireling", 'cost: ""\nrole: ""\nfue: ""\ndes: ""\nvol: ""\npg: ""\narmor: ""\ngear: []\n', s),
 		bond: simpleTemplate("bond", "", s),
 		omen: simpleTemplate("omen", "", s),
 		character: (n) =>
@@ -53,6 +53,9 @@ export function templatesFor(s: CairnStrings): Record<CairnType, (name: string) 
 				'pg: ""',
 				'pg_max: ""',
 				'armor: ""',
+				"fatigue: 0",
+				"deprived: false",
+				"critical: false",
 				'gold: ""',
 				'age: ""',
 				"inventory: []",
