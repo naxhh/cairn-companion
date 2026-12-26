@@ -1,60 +1,72 @@
 [
   {
+    "id": "alchemist",
     "name": "Alchemist",
     "cost": "30 gp",
     "role": "Brewing potions and substances"
   },
   {
+    "id": "animal-handler",
     "name": "Animal Handler",
     "cost": "5 gp",
     "role": "Handling and training animals"
   },
   {
+    "id": "blacksmith",
     "name": "Blacksmith",
     "cost": "15 gp",
     "role": "Repairing and forging equipment"
   },
   {
+    "id": "bodyguard",
     "name": "Bodyguard",
     "cost": "10 gp",
     "role": "Protection on the road"
   },
   {
+    "id": "local-guide",
     "name": "Local Guide",
     "cost": "5 gp",
     "role": "Guidance through known terrain"
   },
   {
+    "id": "lockpick",
     "name": "Lockpick",
     "cost": "10 gp",
     "role": "Opening locks and vaults"
   },
   {
+    "id": "navigator",
     "name": "Navigator",
     "cost": "10 gp",
     "role": "Sea and river routes"
   },
   {
+    "id": "sailor",
     "name": "Sailor",
     "cost": "5 gp",
     "role": "Handling boats and ships"
   },
   {
+    "id": "scholar",
     "name": "Scholar",
     "cost": "20 gp",
     "role": "Knowledge, translation, research"
   },
   {
+    "id": "tracker",
     "name": "Tracker",
     "cost": "5 gp",
     "role": "Following trails and tracks"
   },
   {
+    "id": "trapper",
     "name": "Trapper",
     "cost": "5 gp",
     "role": "Setting and spotting traps"
   },
   {
+    "id": "veteran-bodyguard",
     "name": "Veteran Bodyguard",
     "cost": "20 gp",
     "role": "Combat-hardened protection"

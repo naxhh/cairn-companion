@@ -61,6 +61,28 @@ export function rollDice(term: string, random: () => number = Math.random): numb
 	return total;
 }
 
+/* Inventory */
+
+const SLOTS = 10;
+
+export interface Carried {
+	qty: number;
+	qualities: string[];
+	extraSlots: number;
+}
+
+/** Slots taken and slots available. Mounts and carts add slots; they only take some if bulky. */
+export function countSlots(items: Carried[], fatigue = 0): { used: number; limit: number } {
+	let used = fatigue;
+	let limit = SLOTS;
+	for (const { qty, qualities, extraSlots } of items) {
+		const each = qualities.includes("petty") ? 0 : qualities.includes("bulky") ? 2 : extraSlots > 0 ? 0 : 1;
+		used += qty * each;
+		limit += qty * extraSlots;
+	}
+	return { used, limit };
+}
+
 /* Damage */
 
 const MAX_ARMOR = 3;

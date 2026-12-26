@@ -1,60 +1,72 @@
 [
   {
+    "id": "alchemist",
     "name": "Alquimista",
     "cost": "30 mo",
     "role": "Elaboración de pociones y sustancias"
   },
   {
+    "id": "lockpick",
     "name": "Cerrajero",
     "cost": "5 mo",
     "role": "Abrir cerraduras y cámaras acorazadas"
   },
   {
+    "id": "animal-handler",
     "name": "Domador de bestias",
     "cost": "5 mo",
     "role": "Manejo y doma de animales"
   },
   {
+    "id": "scholar",
     "name": "Erudito",
     "cost": "20 mo",
     "role": "Conocimientos, traducción, investigación"
   },
   {
+    "id": "bodyguard",
     "name": "Escolta",
     "cost": "10 mo",
     "role": "Protección en el camino"
   },
   {
+    "id": "veteran-bodyguard",
     "name": "Escolta veterano",
     "cost": "20 mo",
     "role": "Protección experimentada en combate"
   },
   {
+    "id": "local-guide",
     "name": "Guía local",
     "cost": "5 mo",
     "role": "Orientación en el terreno conocido"
   },
   {
+    "id": "blacksmith",
     "name": "Herrero",
     "cost": "15 mo",
     "role": "Reparación y forja de equipo"
   },
   {
+    "id": "sailor",
     "name": "Marinero",
     "cost": "5 mo",
     "role": "Manejo de embarcaciones"
   },
   {
+    "id": "navigator",
     "name": "Navegante",
     "cost": "10 mo",
     "role": "Rutas marítimas y fluviales"
   },
   {
+    "id": "tracker",
     "name": "Rastreador",
     "cost": "5 mo",
     "role": "Seguir rastros y huellas"
   },
   {
+    "id": "trapper",
     "name": "Trampero",
     "cost": "5 mo",
     "role": "Tender y detectar trampas"
