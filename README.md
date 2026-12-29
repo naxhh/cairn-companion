@@ -215,7 +215,7 @@ rules. `2d6` adds both dice up, and `1d6+1` adds the 1.
 
 Damage also has buttons to roll it enhanced (**▲**, 1d12) or impaired (**▼**, 1d4).
 
-Uses [Dice Roller](https://community.obsidian.md/plugins/obsidian-dice-roller) if installed. Defaults to a less sophisticated custom implementation if not.
+Rolls with [Dice Roller](https://community.obsidian.md/plugins/obsidian-dice-roller) if it's installed. If not, the plugin uses its own simpler roller.
 
 
 ## Guardian tools
